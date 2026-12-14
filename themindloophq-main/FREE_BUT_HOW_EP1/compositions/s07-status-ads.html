@@ -1,0 +1,182 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    .scn { position: absolute; inset: 0; overflow: hidden; color: #F4F1EA; font-family: 'Inter', sans-serif; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(900px 1000px at 50% 56%, rgba(42,49,64,.75) 0%, rgba(20,24,31,.35) 45%, rgba(10,12,16,0) 72%), #0A0C10; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(244,241,234,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.028) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(700px 800px at 50% 55%, #000 0%, transparent 75%); mask-image: radial-gradient(700px 800px at 50% 55%, #000 0%, transparent 75%); }
+    .pool { position: absolute; left: 140px; top: 1180px; width: 800px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(56,225,211,.10), rgba(56,225,211,0)); }
+    .hl { position: absolute; left: 96px; width: 888px; text-align: center; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 84px; line-height: 88px; letter-spacing: -.01em; color: #F4F1EA; }
+    .hl .c { color: #38E1D3; } .hl .e { color: #FFB23E; }
+    .mono { position: absolute; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 28px; letter-spacing: .12em; color: #8E97A8; white-space: nowrap; }
+    .qual { position: absolute; left: 96px; width: 888px; text-align: center; font-family: 'Inter', sans-serif; font-size: 28px; line-height: 36px; color: #8E97A8; }
+    .w { display: inline-block; white-space: nowrap; }
+    /* phone: 380 x 780 native */
+    .ph { position: absolute; width: 380px; height: 780px; border-radius: 58px; background: linear-gradient(150deg, #3b424e 0%, #1b2028 34%, #0f1217 100%); box-shadow: inset 0 0 0 2px #4a5260, inset 0 0 0 8px #10141a, -16px 0 40px -18px rgba(56,225,211,.55), 0 50px 90px rgba(0,0,0,.65); transform-origin: 50% 0; }
+    .ph .scr { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 12px; border-radius: 47px; background: #0B0F16; overflow: hidden; }
+    .ph .isl { position: absolute; left: 50%; top: 14px; width: 96px; height: 28px; margin-left: -48px; border-radius: 14px; background: #000; z-index: 5; }
+    .ph .glare { position: absolute; inset: 0; border-radius: 47px; background: linear-gradient(118deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 34%); pointer-events: none; z-index: 6; }
+    .bar { position: absolute; left: 0; right: 0; top: 0; height: 118px; background: #121821; border-bottom: 1px solid #1f2733; }
+    .bar .av { position: absolute; left: 22px; top: 56px; width: 48px; height: 48px; border-radius: 14px; background: #2A3140; }
+    .bar .nm { position: absolute; left: 84px; top: 64px; font: 700 28px/32px 'Inter', sans-serif; color: #F4F1EA; white-space: nowrap; }
+    .bar .sb { position: absolute; left: 84px; top: 70px; width: 150px; height: 18px; border-radius: 9px; background: rgba(244,241,234,.55); }
+    .bb { position: absolute; border-radius: 22px; padding: 18px 20px; font: 400 28px/34px 'Inter', sans-serif; color: #F4F1EA; }
+    .bb.in { left: 16px; background: #1B222D; border-bottom-left-radius: 8px; }
+    .bb.out { right: 16px; background: rgba(56,225,211,.16); border: 1.5px solid rgba(56,225,211,.5); border-bottom-right-radius: 8px; }
+    .ln { height: 14px; border-radius: 7px; background: rgba(244,241,234,.38); margin: 6px 0; }
+    .out .ln { background: rgba(56,225,211,.6); }
+    .inp { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 64px; border-radius: 32px; background: #161C25; border: 1px solid #232b37; }
+    .lock-t { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font: 300 100px/100px 'Outfit', sans-serif; color: #F4F1EA; letter-spacing: -.02em; }
+    .lock-d { position: absolute; left: 0; right: 0; top: 204px; text-align: center; font: 400 28px/32px 'Inter', sans-serif; color: #8E97A8; }
+    .nt { position: absolute; left: 12px; width: 332px; border-radius: 24px; background: rgba(27,34,45,.96); border: 1px solid #263040; padding: 20px 18px 20px 86px; min-height: 118px; }
+    .nt .ic { position: absolute; left: 18px; top: 22px; width: 52px; height: 52px; border-radius: 14px; background: #2A3140; }
+    .nt .ln { margin: 10px 0; }
+    .panel { position: absolute; background: #14181F; border: 2px solid #2A3140; border-radius: 26px; }
+    .cm { position: absolute; width: 34px; height: 34px; border-color: #38E1D3; border-style: solid; border-width: 0; }
+    .cm.tl { left: -2px; top: -2px; border-left-width: 4px; border-top-width: 4px; border-top-left-radius: 26px; }
+    .cm.tr { right: -2px; top: -2px; border-right-width: 4px; border-top-width: 4px; border-top-right-radius: 26px; }
+    .cm.bl { left: -2px; bottom: -2px; border-left-width: 4px; border-bottom-width: 4px; border-bottom-left-radius: 26px; }
+    .cm.br { right: -2px; bottom: -2px; border-right-width: 4px; border-bottom-width: 4px; border-bottom-right-radius: 26px; }
+    .store { position: absolute; width: 360px; height: 200px; }
+    .store .awn { position: absolute; left: 40px; top: 26px; width: 280px; height: 46px; border-radius: 10px 10px 4px 4px; background: repeating-linear-gradient(90deg, #F4F1EA 0 35px, #2A3140 35px 70px); }
+    .store .shop { position: absolute; left: 56px; top: 72px; width: 248px; height: 54px; border: 2px solid #2A3140; border-top: 0; border-radius: 0 0 8px 8px; }
+    .store .door { position: absolute; left: 160px; top: 84px; width: 40px; height: 42px; background: #2A3140; border-radius: 6px 6px 0 0; }
+    .store .lbl { position: absolute; left: 0; right: 0; top: 142px; text-align: center; font: 700 28px/32px 'Inter', sans-serif; letter-spacing: .06em; color: #F4F1EA; white-space: nowrap; }
+    .coin { position: absolute; border-radius: 28px; border: 3px solid #FFB23E; background: rgba(255,178,62,.10); color: #FFB23E; font: 800 80px/1 'Outfit', sans-serif; display: flex; align-items: center; justify-content: center; }
+    .amt { position: absolute; font-family: 'Outfit', sans-serif; font-weight: 800; color: #FFB23E; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .vline { position: absolute; width: 5px; border-radius: 3px; transform-origin: 50% 0; }
+
+    /* ---- WhatsApp-style dark UI (illustrative) ---- */
+    .ph[data-wa] .scr { background: #0B141A; }
+    .wa-top { position: absolute; left: 0; right: 0; top: 0; height: 118px; background: #1F2C34; }
+    .wa-top svg { position: absolute; width: 26px; height: 26px; fill: none; stroke: #AEBAC1; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .wa-av { position: absolute; width: 46px; height: 46px; border-radius: 50%; font: 700 21px/46px 'Inter', sans-serif; text-align: center; color: #fff; }
+    .wa-top .wa-av { left: 40px; top: 58px; }
+    .wa-nm { position: absolute; left: 96px; top: 57px; font: 700 22px/28px 'Inter', sans-serif; color: #E9EDEF; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+    .wa-ver { width: 18px; height: 18px; border-radius: 50%; background: #00A884; display: inline-flex; align-items: center; justify-content: center; }
+    .wa-ver svg { position: static; width: 12px; height: 12px; stroke: #0B141A; stroke-width: 3.2; }
+    .wa-sub { position: absolute; left: 96px; top: 86px; font: 400 16px/20px 'Inter', sans-serif; color: #8696A0; white-space: nowrap; }
+    .wa-body { position: absolute; left: 0; right: 0; top: 118px; bottom: 0; background-color: #0B141A; background-image: radial-gradient(circle at 12px 14px, rgba(233,237,239,.045) 2.5px, transparent 3px), radial-gradient(circle at 44px 40px, rgba(233,237,239,.035) 4px, transparent 4.5px); background-size: 58px 58px, 74px 74px; overflow: hidden; }
+    .wa-day { position: absolute; left: 0; right: 0; text-align: center; } .wa-day span { display: inline-block; padding: 5px 12px; border-radius: 8px; background: #182229; font: 400 16px/20px 'Inter', sans-serif; color: #8696A0; }
+    .wa-b { position: absolute; max-width: 262px; padding: 10px 14px 26px; border-radius: 14px; font: 400 22px/28px 'Inter', sans-serif; color: #E9EDEF; box-shadow: 0 1px 1px rgba(0,0,0,.3); }
+    .wa-b.in { left: 12px; background: #202C33; border-top-left-radius: 4px; }
+    .wa-b.out { right: 12px; background: #005C4B; border-top-right-radius: 4px; }
+    .wa-b .tm { position: absolute; right: 10px; bottom: 5px; font: 400 14px/16px 'Inter', sans-serif; color: rgba(233,237,239,.62); white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+    .wa-b .tm svg { width: 18px; height: 12px; fill: none; stroke: #53BDEB; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .wa-tpl { position: absolute; left: 12px; width: 262px; }
+    .wa-tpl .wa-b { position: relative; left: 0; max-width: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .wa-btn { height: 46px; background: #202C33; border-top: 1px solid #2A3942; border-radius: 0 0 14px 14px; font: 700 19px/46px 'Inter', sans-serif; color: #00A884; text-align: center; }
+    .wa-inp { position: absolute; left: 10px; right: 76px; bottom: 16px; height: 56px; border-radius: 28px; background: #1F2C34; font: 400 21px/56px 'Inter', sans-serif; color: #8696A0; padding-left: 54px; }
+    .wa-inp i { position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; border-radius: 50%; border: 2.2px solid #8696A0; }
+    .wa-mic { position: absolute; right: 10px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; background: #00A884; }
+    .wa-mic svg { position: absolute; left: 15px; top: 15px; width: 26px; height: 26px; fill: none; stroke: #0B141A; stroke-width: 2.4; stroke-linecap: round; }
+    .wa-lock { position: absolute; inset: 0; background: linear-gradient(165deg, #17364c 0%, #0f2133 45%, #0a0f17 100%); }
+    .wn { position: absolute; left: 10px; width: 336px; border-radius: 22px; background: rgba(46,54,66,.9); border: 1px solid rgba(255,255,255,.06); padding: 14px 16px 16px; }
+    .wn .hd { display: flex; align-items: center; gap: 8px; font: 700 14px/18px 'Inter', sans-serif; letter-spacing: .06em; color: #b9c1cc; }
+    .wn .hd img { width: 26px; height: 26px; border-radius: 7px; }
+    .wn .hd em { margin-left: auto; font-style: normal; font-weight: 400; letter-spacing: 0; }
+    .wn .ti { margin-top: 8px; font: 700 21px/26px 'Inter', sans-serif; color: #fff; white-space: nowrap; }
+    .wn .bo { margin-top: 2px; font: 400 20px/26px 'Inter', sans-serif; color: #dde2e8; }
+    .tri { position: absolute; width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 18px solid #38E1D3; }
+    #s7z { top: 396px; font-size: 104px; line-height: 108px; color: #F4F1EA; }
+    #s7zt { position: relative; display: inline-block; }
+    #s7strike { position: absolute; left: 0; top: 52px; width: 84%; height: 8px; border-radius: 4px; background: #38E1D3; transform-origin: 0 50%; }
+    #s7out { position: absolute; left: 0; width: 1080px; justify-content: center; top: 520px; display: flex; align-items: center; gap: 16px; font: 700 44px/48px 'Inter', sans-serif; letter-spacing: .14em; color: #38E1D3; white-space: nowrap; }
+    #s7out i { width: 6px; height: 46px; border-radius: 3px; background: #38E1D3; }
+    #s7h { top: 404px; font-size: 64px; line-height: 72px; white-space: nowrap; }
+    #s7date { left: 0; width: 1080px; text-align: center; top: 490px; color: #8E97A8; font-size: 30px; }
+    #s7cam { position: absolute; inset: 0; }
+    #s7ph { left: 350px; top: 640px; transform-origin: 50% 15%; }
+    #s7ph .ut { position: absolute; left: 18px; top: 58px; font: 700 32px/38px 'Inter', sans-serif; color: #E9EDEF; }
+    #s7ph .tic svg { position: absolute; width: 26px; height: 26px; fill: none; stroke: #AEBAC1; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    #s7ph .tic i { position: absolute; right: 22px; top: 64px; width: 5px; height: 5px; border-radius: 50%; background: #AEBAC1; box-shadow: 0 9px 0 #AEBAC1, 0 18px 0 #AEBAC1; }
+    #s7ph .sec { position: absolute; left: 18px; font: 700 23px/28px 'Inter', sans-serif; color: #E9EDEF; }
+    #s7ph .exp { position: absolute; right: 18px; top: 352px; font: 700 18px/22px 'Inter', sans-serif; color: #00A884; }
+    #s7row { position: absolute; left: 0; top: 168px; width: 900px; height: 160px; }
+    .st { position: absolute; top: 0; width: 96px; text-align: center; }
+    .st .ring { position: relative; width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; border: 3px solid #00A884; padding: 4px; }
+    .st.me .ring { border-color: transparent; }
+    .st .pic { width: 70px; height: 70px; border-radius: 50%; font: 700 28px/70px 'Inter', sans-serif; color: #fff; }
+    .st .ring b { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; border-radius: 50%; background: #00A884; border: 3px solid #0B141A; font: 700 20px/20px 'Inter', sans-serif; color: #0B141A; }
+    .st span { display: block; margin-top: 8px; font: 400 16px/20px 'Inter', sans-serif; color: #E9EDEF; white-space: nowrap; }
+    #s7sp { position: absolute; left: 14px; top: 160px; width: 196px; height: 150px; border-radius: 18px; background: linear-gradient(150deg, #FFB23E 0%, #C46A2B 55%, #5a2d1a 100%); border: 3px solid #38E1D3; overflow: visible; }
+    #s7sp .bx { position: absolute; left: 22px; top: 20px; width: 62px; height: 52px; border-radius: 6px; background: linear-gradient(180deg, #E3BA86, #B98C5A); box-shadow: 0 6px 12px rgba(0,0,0,.35); }
+    #s7sp .sl { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; padding: 8px 12px; border-radius: 0 0 15px 15px; background: rgba(11,20,26,.82); }
+    #s7sp .sl b { display: block; font: 700 18px/22px 'Inter', sans-serif; color: #fff; }
+    #s7sp .sl i { display: block; font: 400 15px/20px 'Inter', sans-serif; font-style: normal; color: #38E1D3; }
+    #s7sp .tag { position: absolute; right: 10px; top: 10px; padding: 3px 8px; border-radius: 8px; background: rgba(11,20,26,.75); font: 700 14px/18px 'Inter', sans-serif; color: #E9EDEF; }
+    .chn { position: absolute; left: 0; right: 0; height: 64px; }
+    .cn1 { position: absolute; left: 80px; top: 6px; font: 700 19px/24px 'Inter', sans-serif; color: #E9EDEF; white-space: nowrap; }
+    .cn2 { position: absolute; left: 80px; top: 32px; width: 200px; font: 400 16px/20px 'Inter', sans-serif; color: #8696A0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cn3 { position: absolute; right: 16px; top: 8px; font: 400 14px/18px 'Inter', sans-serif; color: #00A884; }
+    .cn4 { position: absolute; right: 16px; top: 32px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #00A884; font: 700 14px/24px 'Inter', sans-serif; color: #0B141A; text-align: center; }
+    #s7tab { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; background: #0B141A; border-top: 1px solid #1F2C34; }
+    .nav { position: absolute; top: 12px; width: 89px; text-align: center; }
+    .nav .pill { width: 60px; height: 34px; margin: 0 auto; border-radius: 17px; position: relative; }
+    .nav.on .pill { background: #103529; }
+    .nav svg { position: absolute; left: 17px; top: 4px; width: 26px; height: 26px; fill: none; stroke: #AEBAC1; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .nav.on svg { stroke: #E9EDEF; }
+    .nav span { display: block; margin-top: 6px; font: 400 14px/18px 'Inter', sans-serif; color: #AEBAC1; }
+    .nav.on span { font-weight: 700; color: #E9EDEF; }
+    #s7lock { position: absolute; left: -12px; top: -12px; right: -12px; bottom: -12px; }
+    #s7lock .cm { width: 30px; height: 30px; }
+    #s7lab { left: 0; width: 1080px; text-align: center; top: 536px; font-size: 28px; }
+    #s7lab span { background: rgba(20,24,31,.9); border: 2px solid #2A3140; border-radius: 26px; padding: 8px 22px; color: #8E97A8; display: inline-block; }
+    #s7wm { position: absolute; left: 0; width: 1080px; justify-content: center; top: 318px; display: flex; align-items: center; gap: 18px; }
+    #s7wm .mk { position: relative; width: 40px; height: 40px; border: 6px solid #F4F1EA; border-radius: 6px; }
+    #s7wm .mk i { position: absolute; right: -6px; top: -6px; width: 14px; height: 14px; background: #38E1D3; }
+    #s7wm span { font: 700 32px/36px 'Outfit', sans-serif; letter-spacing: .18em; color: #F4F1EA; white-space: nowrap; }
+  </style>
+  <div id="s07-status-ads-root" data-composition-id="s07-status-ads" data-width="1080" data-height="1920" data-duration="10.3">
+    <div class="scn" id="s07-status-ads-scn"><div class="bg"></div><div class="grid"></div><div class="pool"></div>
+      <div class="hl" id="s7z"><span id="s7zt">&ldquo;ZERO ADS&rdquo;?<i id="s7strike"></i></span></div>
+      <div id="s7out"><i></i><span>OUTDATED.</span></div>
+      <div class="hl" id="s7h"><span class="w">STATUS</span> <span class="w">ADS</span> <span class="w c">ANNOUNCED</span></div>
+      <div class="mono" id="s7date">JUNE 2025</div>
+      <div id="s7cam">
+        <div class="ph" data-wa data-layout-ignore id="s7ph" style=""><div class="isl"></div><div class="scr"><div class="ut">Updates</div><div class="tic"><svg viewBox="0 0 24 24" style="right:96px;top:62px"><path d="M3.5 8h4l2-3h5l2 3h4v11h-17z"/><circle cx="12" cy="13" r="3.6"/></svg><svg viewBox="0 0 24 24" style="right:52px;top:62px"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><i></i></div>
+          <div class="sec" style="top:124px">Status</div>
+          <div id="s7row" data-layout-allow-overflow><div class="st me" style="left:14px"><div class="ring"><div class="pic" style="background:#2A3942">Y</div><b>+</b></div><span>My status</span></div><div class="st" style="left:120px"><div class="ring"><div class="pic" style="background:#3B6EA5">A</div></div><span>Aarav</span></div><div class="st" style="left:226px"><div class="ring"><div class="pic" style="background:#A5527A">M</div></div><span>Meera</span></div><div class="st" style="left:332px"><div class="ring"><div class="pic" style="background:#4E8A5E">K</div></div><span>Kabir</span></div><div class="st" style="left:438px"><div class="ring"><div class="pic" style="background:#9A7B3C">Z</div></div><span>Zoya</span></div><div class="st" style="left:544px"><div class="ring"><div class="pic" style="background:#5B5FA8">D</div></div><span>Dev</span></div></div>
+          <div id="s7sp"><div class="bx"></div><div class="tag">Ad</div><div class="sl"><b>Northline</b><i>Sponsored</i></div><div id="s7lock"><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i></div></div>
+          <div class="sec" style="top:350px">Channels</div><div class="exp">Explore</div>
+          <div class="chn" style="top:398px"><div class="wa-av" style="background:#2F6F8F;left:16px;top:6px;width:50px;height:50px;line-height:50px">T</div><div class="cn1">Tech Daily</div><div class="cn2">New phones launching this week</div><div class="cn3">9:12</div><div class="cn4">3</div></div><div class="chn" style="top:476px"><div class="wa-av" style="background:#3F7D4E;left:16px;top:6px;width:50px;height:50px;line-height:50px">C</div><div class="cn1">Cricket Live</div><div class="cn2">India need 42 runs from 30 balls</div><div class="cn3">9:30</div><div class="cn4">12</div></div><div class="chn" style="top:554px"><div class="wa-av" style="background:#8A5A3C;left:16px;top:6px;width:50px;height:50px;line-height:50px">T</div><div class="cn1">Travel Diaries</div><div class="cn2">Top 10 beaches to visit in 2026</div><div class="cn3">8:05</div></div>
+          <div id="s7tab"><div class="nav" style="left:0px"><div class="pill"><svg viewBox="0 0 24 24" style=""><path d="M4 5h16v11H9l-5 4z"/></svg></div><span>Chats</span></div><div class="nav on" style="left:89px"><div class="pill"><svg viewBox="0 0 24 24" style=""><circle cx="12" cy="12" r="8" stroke-dasharray="4 2.2"/><circle cx="12" cy="12" r="3.2"/></svg></div><span>Updates</span></div><div class="nav" style="left:178px"><div class="pill"><svg viewBox="0 0 24 24" style=""><circle cx="12" cy="8" r="3.2"/><circle cx="5.5" cy="10" r="2.4"/><circle cx="18.5" cy="10" r="2.4"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0M1.5 18a4 4 0 0 1 5-3.6M22.5 18a4 4 0 0 0-5-3.6"/></svg></div><span>Communities</span></div><div class="nav" style="left:267px"><div class="pill"><svg viewBox="0 0 24 24" style=""><path d="M5 3.5h3.5l1.5 4.5-2.3 1.4a11 11 0 0 0 5.4 5.4l1.4-2.3 4.5 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10 20 4 14 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/></svg></div><span>Calls</span></div></div></div><div class="glare"></div></div>
+      </div>
+      <div class="mono" id="s7lab"><span>UPDATES TAB · ILLUSTRATIVE INTERFACE</span></div>
+      <div id="s7wm"><div class="mk"><i></i></div><span>THE MIND LOOP</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+    const IN = (tl, sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 12, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: o.d ?? 0.3, ease: 'power3.out', stagger: o.s ?? 0.06 }, t);
+    const OUTF = (tl, sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d, ease: 'power2.in' }, t);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s07-status-ads-scn', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0);
+    tl.set(['#s7date', '#s7sp', '#s7lock', '#s7lab', '#s7wm'], { opacity: 0 }, 0);
+    tl.set('#s7strike', { scaleX: 0 }, 0);
+    tl.fromTo('#s7ph', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.05);
+    IN(tl, '#s7z', 0.35, { d: 0.35 });
+    // "outdated" tick
+    tl.to('#s7strike', { scaleX: 1, duration: 0.25, ease: 'power2.out' }, 1.1);
+    tl.to('#s7z', { color: '#8E97A8', duration: 0.2 }, 1.1);
+    IN(tl, '#s7out', 1.15, { d: 0.25 });
+    // replaced by the announcement on "Status ads"
+    OUTF(tl, ['#s7z', '#s7out'], 2.45, 0.2);
+    IN(tl, '#s7h .w', 2.6, { s: 0.08 });
+    IN(tl, '#s7date', 2.95);
+    // push toward the Updates tab; a sponsored card joins the status row
+    tl.to('#s7ph', { scale: 1.22, duration: 0.9, ease: 'power2.inOut' }, 4.1);
+    tl.to('#s7row', { x: 212, duration: 0.5, ease: 'power2.inOut' }, 4.6);
+    tl.fromTo('#s7sp', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: 'expo.out' }, 4.75);
+    IN(tl, '#s7lab', 5.2);
+    // lock onto the sponsored card on "you might soon start seeing ads"
+    tl.fromTo('#s7lock', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.4)' }, 7.45);
+    // small Mind Loop wordmark in the final half-second
+    IN(tl, '#s7wm', 9.8, { d: 0.3 });
+    window.__timelines['s07-status-ads'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,134 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    .scn { position: absolute; inset: 0; overflow: hidden; color: #F4F1EA; font-family: 'Inter', sans-serif; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(900px 1000px at 50% 56%, rgba(42,49,64,.75) 0%, rgba(20,24,31,.35) 45%, rgba(10,12,16,0) 72%), #0A0C10; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(244,241,234,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.028) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(700px 800px at 50% 55%, #000 0%, transparent 75%); mask-image: radial-gradient(700px 800px at 50% 55%, #000 0%, transparent 75%); }
+    .pool { position: absolute; left: 140px; top: 1180px; width: 800px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(56,225,211,.10), rgba(56,225,211,0)); }
+    .hl { position: absolute; left: 96px; width: 888px; text-align: center; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 84px; line-height: 88px; letter-spacing: -.01em; color: #F4F1EA; }
+    .hl .c { color: #38E1D3; } .hl .e { color: #FFB23E; }
+    .mono { position: absolute; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 28px; letter-spacing: .12em; color: #8E97A8; white-space: nowrap; }
+    .qual { position: absolute; left: 96px; width: 888px; text-align: center; font-family: 'Inter', sans-serif; font-size: 28px; line-height: 36px; color: #8E97A8; }
+    .w { display: inline-block; white-space: nowrap; }
+    /* phone: 380 x 780 native */
+    .ph { position: absolute; width: 380px; height: 780px; border-radius: 58px; background: linear-gradient(150deg, #3b424e 0%, #1b2028 34%, #0f1217 100%); box-shadow: inset 0 0 0 2px #4a5260, inset 0 0 0 8px #10141a, -16px 0 40px -18px rgba(56,225,211,.55), 0 50px 90px rgba(0,0,0,.65); transform-origin: 50% 0; }
+    .ph .scr { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 12px; border-radius: 47px; background: #0B0F16; overflow: hidden; }
+    .ph .isl { position: absolute; left: 50%; top: 14px; width: 96px; height: 28px; margin-left: -48px; border-radius: 14px; background: #000; z-index: 5; }
+    .ph .glare { position: absolute; inset: 0; border-radius: 47px; background: linear-gradient(118deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 34%); pointer-events: none; z-index: 6; }
+    .bar { position: absolute; left: 0; right: 0; top: 0; height: 118px; background: #121821; border-bottom: 1px solid #1f2733; }
+    .bar .av { position: absolute; left: 22px; top: 56px; width: 48px; height: 48px; border-radius: 14px; background: #2A3140; }
+    .bar .nm { position: absolute; left: 84px; top: 64px; font: 700 28px/32px 'Inter', sans-serif; color: #F4F1EA; white-space: nowrap; }
+    .bar .sb { position: absolute; left: 84px; top: 70px; width: 150px; height: 18px; border-radius: 9px; background: rgba(244,241,234,.55); }
+    .bb { position: absolute; border-radius: 22px; padding: 18px 20px; font: 400 28px/34px 'Inter', sans-serif; color: #F4F1EA; }
+    .bb.in { left: 16px; background: #1B222D; border-bottom-left-radius: 8px; }
+    .bb.out { right: 16px; background: rgba(56,225,211,.16); border: 1.5px solid rgba(56,225,211,.5); border-bottom-right-radius: 8px; }
+    .ln { height: 14px; border-radius: 7px; background: rgba(244,241,234,.38); margin: 6px 0; }
+    .out .ln { background: rgba(56,225,211,.6); }
+    .inp { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 64px; border-radius: 32px; background: #161C25; border: 1px solid #232b37; }
+    .lock-t { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font: 300 100px/100px 'Outfit', sans-serif; color: #F4F1EA; letter-spacing: -.02em; }
+    .lock-d { position: absolute; left: 0; right: 0; top: 204px; text-align: center; font: 400 28px/32px 'Inter', sans-serif; color: #8E97A8; }
+    .nt { position: absolute; left: 12px; width: 332px; border-radius: 24px; background: rgba(27,34,45,.96); border: 1px solid #263040; padding: 20px 18px 20px 86px; min-height: 118px; }
+    .nt .ic { position: absolute; left: 18px; top: 22px; width: 52px; height: 52px; border-radius: 14px; background: #2A3140; }
+    .nt .ln { margin: 10px 0; }
+    .panel { position: absolute; background: #14181F; border: 2px solid #2A3140; border-radius: 26px; }
+    .cm { position: absolute; width: 34px; height: 34px; border-color: #38E1D3; border-style: solid; border-width: 0; }
+    .cm.tl { left: -2px; top: -2px; border-left-width: 4px; border-top-width: 4px; border-top-left-radius: 26px; }
+    .cm.tr { right: -2px; top: -2px; border-right-width: 4px; border-top-width: 4px; border-top-right-radius: 26px; }
+    .cm.bl { left: -2px; bottom: -2px; border-left-width: 4px; border-bottom-width: 4px; border-bottom-left-radius: 26px; }
+    .cm.br { right: -2px; bottom: -2px; border-right-width: 4px; border-bottom-width: 4px; border-bottom-right-radius: 26px; }
+    .store { position: absolute; width: 360px; height: 200px; }
+    .store .awn { position: absolute; left: 40px; top: 26px; width: 280px; height: 46px; border-radius: 10px 10px 4px 4px; background: repeating-linear-gradient(90deg, #F4F1EA 0 35px, #2A3140 35px 70px); }
+    .store .shop { position: absolute; left: 56px; top: 72px; width: 248px; height: 54px; border: 2px solid #2A3140; border-top: 0; border-radius: 0 0 8px 8px; }
+    .store .door { position: absolute; left: 160px; top: 84px; width: 40px; height: 42px; background: #2A3140; border-radius: 6px 6px 0 0; }
+    .store .lbl { position: absolute; left: 0; right: 0; top: 142px; text-align: center; font: 700 28px/32px 'Inter', sans-serif; letter-spacing: .06em; color: #F4F1EA; white-space: nowrap; }
+    .coin { position: absolute; border-radius: 28px; border: 3px solid #FFB23E; background: rgba(255,178,62,.10); color: #FFB23E; font: 800 80px/1 'Outfit', sans-serif; display: flex; align-items: center; justify-content: center; }
+    .amt { position: absolute; font-family: 'Outfit', sans-serif; font-weight: 800; color: #FFB23E; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .vline { position: absolute; width: 5px; border-radius: 3px; transform-origin: 50% 0; }
+    .tri { position: absolute; width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 18px solid #38E1D3; }
+    #s3hl { top: 412px; font-size: 56px; line-height: 64px; white-space: nowrap; }
+    #s3a, #s3b { position: absolute; inset: 0; } #s3b { visibility: hidden; }
+    #s3cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #s3persp { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 540px 640px; }
+    #s3shadow { position: absolute; left: 230px; top: 1080px; width: 640px; height: 170px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+    #s3cube { position: absolute; left: 580px; top: 930px; width: 0; height: 0; transform-style: preserve-3d; }
+    .f { position: absolute; backface-visibility: visible; box-shadow: inset 0 0 0 2px rgba(70,45,20,.35); }
+    #s3front { left: -220px; top: -130px; width: 440px; height: 260px; transform: translateZ(160px); background: linear-gradient(180deg, #C1935F 0%, #A97C4C 100%); }
+    #s3back { left: -220px; top: -130px; width: 440px; height: 260px; transform: rotateY(180deg) translateZ(160px); background: #7d5833; }
+    #s3right { left: -160px; top: -130px; width: 320px; height: 260px; transform: rotateY(90deg) translateZ(220px); background: linear-gradient(180deg, #966B40 0%, #7A5532 100%); }
+    #s3left { left: -160px; top: -130px; width: 320px; height: 260px; transform: rotateY(-90deg) translateZ(220px); background: #7d5833; }
+    #s3bottom { left: -220px; top: -160px; width: 440px; height: 320px; transform: rotateX(-90deg) translateZ(130px); background: #3d2a18; }
+    #s3top { left: -220px; top: -160px; width: 440px; height: 320px; transform: rotateX(90deg) translateZ(130px); transform-style: preserve-3d; box-shadow: none; }
+    .flp { position: absolute; left: 0; width: 440px; height: 160px; background: linear-gradient(180deg, #DDB27C 0%, #CC9D66 100%); box-shadow: inset 0 0 0 2px rgba(70,45,20,.3); backface-visibility: visible; }
+    #s3fb { top: 0; transform-origin: 50% 0; }
+    #s3ff { top: 160px; transform-origin: 50% 100%; background: linear-gradient(0deg, #E3BA86 0%, #D0A16A 100%); }
+    #s3tape { position: absolute; left: -4px; top: 134px; width: 448px; height: 52px; background: linear-gradient(180deg, rgba(244,232,206,.95), rgba(226,208,176,.95)); transform-origin: 0 50%; }
+    #s3tr { position: absolute; left: 134px; top: 0; width: 52px; height: 70px; background: linear-gradient(180deg, rgba(232,216,186,.95), rgba(214,194,160,.95)); transform-origin: 50% 0; }
+    #s3lab { position: absolute; left: 230px; top: 112px; width: 176px; height: 116px; border-radius: 6px; background: #F4F1EA; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    #s3lab .ln { background: rgba(10,12,16,.6); height: 10px; margin: 6px 0; }
+    #s3lab .bc { margin-top: 10px; height: 26px; background: repeating-linear-gradient(90deg, #0A0C10 0 3px, transparent 3px 6px, #0A0C10 6px 8px, transparent 8px 12px); }
+    #s3arr { position: absolute; left: 36px; top: 34px; width: 80px; height: 60px; border: 3px solid rgba(60,38,18,.55); border-radius: 6px; }
+    #s3arr:before, #s3arr:after { content: ''; position: absolute; top: 12px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 14px solid rgba(60,38,18,.55); }
+    #s3arr:before { left: 12px; } #s3arr:after { left: 46px; }
+    #s3ill { left: 0; width: 1080px; text-align: center; top: 494px; font-size: 28px; }
+    #s3ill span { background: rgba(20,24,31,.9); border: 2px solid #2A3140; border-radius: 26px; padding: 8px 22px; color: #8E97A8; display: inline-block; }
+    #s3nt { top: 270px; padding: 20px 10px 20px 74px; } #s3nt .ic { left: 14px; width: 48px; height: 48px; line-height: 48px; } #s3nt .t { font: 700 28px/32px 'Inter', sans-serif; letter-spacing: -.02em; color: #F4F1EA; white-space: nowrap; }
+    #s3nt .m { margin-top: 6px; font: 400 28px/34px 'Inter', sans-serif; color: #c9ccd2; }
+    #s3nt .ic, #s3chat .av { background: #38E1D3; color: #0A0C10; font: 800 30px/52px 'Outfit', sans-serif; text-align: center; }
+    #s3chat .av { line-height: 48px; }
+    #s3chat { position: absolute; inset: 0; opacity: 0; }
+    #s3bub { top: 170px; width: 300px; }
+  </style>
+  <div id="s03-delivery-root" data-composition-id="s03-delivery" data-width="1080" data-height="1920" data-duration="5">
+    <div class="scn" id="s03-delivery-scn"><div class="bg"></div><div class="grid"></div><div class="pool"></div>
+      <div class="hl" id="s3hl"><span class="w">ORDERED</span> <span class="w">SOMETHING</span> <span class="w c">ONLINE?</span></div>
+      <div id="s3a"><div id="s3cam">
+        <div id="s3shadow"></div>
+        <div id="s3persp"><div id="s3cube">
+          <div class="f" id="s3bottom"></div><div class="f" id="s3back"></div><div class="f" id="s3left"></div>
+          <div class="f" id="s3right"><div id="s3tr"></div><div id="s3arr"></div></div>
+          <div class="f" id="s3front"><div id="s3lab"><div class="ln" style="width:110px"></div><div class="ln" style="width:140px"></div><div class="ln" style="width:80px"></div><div class="bc"></div></div></div>
+          <div class="f" id="s3top"><div class="flp" id="s3fb"></div><div class="flp" id="s3ff"></div><div id="s3tape"></div></div>
+        </div></div>
+      </div></div>
+      <div id="s3b">
+        <div class="mono" id="s3ill"><span>ILLUSTRATIVE EXAMPLE</span></div>
+        <div class="ph" id="s3ph" style="left:350px;top:600px;transform:scale(1.1)"><div class="isl"></div><div class="scr"><div class="lock-t" id="s3lt">9:41</div><div class="lock-d" id="s3ld">Tuesday</div>
+          <div class="nt" id="s3nt"><div class="ic">N</div><div class="t">NORTHLINE STORE</div><div class="m">Your order is out for delivery.</div></div>
+          <div id="s3chat"><div class="bar"><div class="av">N</div><div class="nm">NORTHLINE STORE</div></div>
+            <div class="bb in" id="s3bub">Your order is out for delivery.</div><div class="inp"></div></div></div><div class="glare"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+    const IN = (tl, sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 12, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: o.d ?? 0.3, ease: 'power3.out', stagger: o.s ?? 0.06 }, t);
+    const OUTF = (tl, sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d, ease: 'power2.in' }, t);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s03-delivery-scn', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0);
+    IN(tl, '#s3hl .w', 0.35, { s: 0.08 });
+    tl.fromTo('#s3cam', { scale: 1 }, { scale: 1.05, duration: 2.05, ease: 'power2.inOut' }, 0);
+    // 3D parcel: slow turn, flaps fold shut, tape runs across, label lands
+    tl.fromTo('#s3cube', { rotationX: -30, rotationY: -52 }, { rotationX: -30, rotationY: -30, duration: 2.05, ease: 'power2.inOut' }, 0);
+    tl.fromTo('#s3fb', { rotationX: 118 }, { rotationX: 0, duration: 0.55, ease: 'power2.inOut' }, 0.1);
+    tl.fromTo('#s3ff', { rotationX: -118 }, { rotationX: 0, duration: 0.55, ease: 'power2.inOut' }, 0.35);
+    tl.fromTo('#s3tape', { z: 2, scaleX: 0 }, { z: 2, scaleX: 1, duration: 0.45, ease: 'none' }, 0.95);
+    tl.fromTo('#s3tr', { scaleY: 0 }, { scaleY: 1, duration: 0.15, ease: 'none' }, 1.4);
+    tl.fromTo('#s3lab', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out' }, 1.5);
+    // match cut: parcel label -> notification
+    tl.set('#s3a', { visibility: 'hidden' }, 2.05).set('#s3b', { visibility: 'visible' }, 2.05);
+    tl.fromTo('#s3ph', { scale: 1.16 }, { scale: 1.1, duration: 0.5, ease: 'power3.out' }, 2.05);
+    IN(tl, '#s3ill', 2.2, { d: 0.3 });
+    tl.fromTo('#s3nt', { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out' }, 2.3);
+    // notification becomes a chat bubble
+    tl.to(['#s3lt', '#s3ld'], { opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.6);
+    tl.to('#s3nt', { y: -100, opacity: 0, duration: 0.4, ease: 'power2.inOut' }, 3.6);
+    tl.to('#s3chat', { opacity: 1, duration: 0.3, ease: 'power2.out' }, 3.65);
+    tl.fromTo('#s3bub', { y: 100, scale: 0.96 }, { y: 0, scale: 1, duration: 0.45, ease: 'power3.out' }, 3.65);
+    window.__timelines['s03-delivery'] = tl;
+    })();
+  </script>
+</template>

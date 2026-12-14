@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0A0C10; color: #F4F1EA; font-family: 'Outfit', sans-serif;
+      --ink: #0A0C10; --slate: #2A3140; --paper: #F4F1EA; --fog: #8E97A8; --cyan: #38E1D3; }
+    #s11-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(42,49,64,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(42,49,64,.3) 1px, transparent 1px); background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 0, transparent 72%); mask-image: radial-gradient(ellipse at 50% 42%, #000 0, transparent 72%); }
+    #s11-glow { position: absolute; left: 90px; top: 240px; width: 900px; height: 900px; background: radial-gradient(closest-side, rgba(56,225,211,.16), transparent); }
+
+    #s11-wm { position: absolute; left: 96px; width: 792px; top: 590px; height: 110px; text-align: center; font-weight: 700; font-size: 82px; line-height: 110px; letter-spacing: .04em; white-space: nowrap; }
+    #s11-sweep { position: absolute; top: 0; left: 0; width: 140px; height: 110px; background: linear-gradient(100deg, transparent, rgba(56,225,211,.38) 50%, transparent); mix-blend-mode: screen; opacity: 0; }
+    #s11-series { position: absolute; left: 96px; width: 792px; top: 716px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 36px; letter-spacing: .2em; }
+    #s11-ep { position: absolute; left: 96px; width: 792px; top: 774px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 32px; letter-spacing: .2em; color: var(--cyan); }
+    #s11-cta { position: absolute; left: 96px; width: 792px; top: 870px; display: flex; justify-content: center; align-items: center; gap: 32px; }
+    #s11-bar { width: 7px; height: 168px; border-radius: 4px; background: var(--cyan); box-shadow: 0 0 24px rgba(56,225,211,.55); transform-origin: 50% 0; }
+    #s11-ct { display: flex; flex-direction: column; }
+    #s11-verb { font-weight: 700; font-size: 92px; line-height: 100px; letter-spacing: .08em; }
+    #s11-handle { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 48px; line-height: 56px; color: var(--paper); }
+    #s11-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.65)); }
+  </style>
+  <div id="root" data-composition-id="s11-endcard" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"ctaVerb","type":"string","label":"CTA verb (FOLLOW for Instagram, SUBSCRIBE for YouTube)","default":"FOLLOW"},{"id":"handle","type":"string","label":"Platform handle","default":"@themindloophq"},{"id":"series","type":"string","label":"Series","default":"FREE BUT HOW?"},{"id":"episode","type":"string","label":"Episode","default":"EPISODE 01"}]'>
+    <div id="s11-grid"></div><div id="s11-glow"></div><div id="s11-vig"></div>
+    <div id="s11-wm">THE MIND LOOP<div id="s11-sweep" data-layout-ignore></div></div>
+    <div id="s11-series" data-var-text="series">FREE BUT HOW?</div>
+    <div id="s11-ep" data-var-text="episode">EPISODE 01</div>
+    <div id="s11-cta"><div id="s11-bar"></div><div id="s11-ct"><div id="s11-verb" data-var-text="ctaVerb">FOLLOW</div><div id="s11-handle" data-var-text="handle">@themindloophq</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s11-wm', { opacity: 0, y: 20, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power3.out' }, 0.15)
+      .fromTo('#s11-series', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power3.out' }, 0.55)
+      .fromTo('#s11-ep', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power3.out' }, 0.7)
+      .fromTo('#s11-bar', { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: 'power3.out' }, 0.7)
+      .fromTo('#s11-verb', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 0.8)
+      .fromTo('#s11-handle', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, 1.15)
+      .fromTo('#s11-sweep', { x: 0, opacity: 0 }, { x: 652, opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 2.0)
+      .to('#s11-sweep', { opacity: 0, duration: 0.05, ease: 'none' }, 2.9);
+    window.__timelines['s11-endcard'] = tl;
+  </script>
+</template>

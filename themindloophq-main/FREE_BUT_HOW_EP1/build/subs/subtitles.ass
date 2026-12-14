@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter,50,&H00EAF1F4,&H00EAF1F4,&H100C0A0A,&H100C0A0A,-1,0,0,0,100,100,0,0,3,16,0,2,140,140,262,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.85,Sub,,0,0,0,,{\fad(80,80)}WhatsApp is free for you.
+Dialogue: 0,0:00:02.00,0:00:04.19,Sub,,0,0,0,,{\fad(80,80)}So how does it make billions?
+Dialogue: 0,0:00:04.54,0:00:06.52,Sub,,0,0,0,,{\fad(80,80)}The answer is hiding in messages
+Dialogue: 0,0:00:06.54,0:00:08.04,Sub,,0,0,0,,{\fad(80,80)}you already receive.
+Dialogue: 0,0:00:08.50,0:00:09.94,Sub,,0,0,0,,{\fad(80,80)}Ordered something online?
+Dialogue: 0,0:00:10.27,0:00:12.26,Sub,,0,0,0,,{\fad(80,80)}A store sends you a delivery update
+Dialogue: 0,0:00:12.28,0:00:13.13,Sub,,0,0,0,,{\fad(80,80)}on WhatsApp.
+Dialogue: 0,0:00:13.35,0:00:15.21,Sub,,0,0,0,,{\fad(80,80)}You pay nothing to receive it.
+Dialogue: 0,0:00:15.40,0:00:16.63,Sub,,0,0,0,,{\fad(80,80)}But the store pays WhatsApp
+Dialogue: 0,0:00:16.65,0:00:17.99,Sub,,0,0,0,,{\fad(80,80)}to deliver it.
+Dialogue: 0,0:00:18.29,0:00:19.50,Sub,,0,0,0,,{\fad(80,80)}Businesses pay.
+Dialogue: 0,0:00:19.62,0:00:20.58,Sub,,0,0,0,,{\fad(80,80)}You don't.
+Dialogue: 0,0:00:21.02,0:00:22.79,Sub,,0,0,0,,{\fad(80,80)}By late 2025,
+Dialogue: 0,0:00:22.84,0:00:23.83,Sub,,0,0,0,,{\fad(80,80)}these paid messages
+Dialogue: 0,0:00:23.85,0:00:25.44,Sub,,0,0,0,,{\fad(80,80)}were generating revenue
+Dialogue: 0,0:00:25.46,0:00:26.64,Sub,,0,0,0,,{\fad(80,80)}at a pace of over
+Dialogue: 0,0:00:26.66,0:00:28.37,Sub,,0,0,0,,{\fad(80,80)}two billion dollars a year.
+Dialogue: 0,0:00:28.75,0:00:30.75,Sub,,0,0,0,,{\fad(80,80)}Also, Meta recently announced
+Dialogue: 0,0:00:30.77,0:00:32.48,Sub,,0,0,0,,{\fad(80,80)}that Status ads in WhatsApp,
+Dialogue: 0,0:00:32.57,0:00:33.67,Sub,,0,0,0,,{\fad(80,80)}and the update is being
+Dialogue: 0,0:00:33.69,0:00:35.10,Sub,,0,0,0,,{\fad(80,80)}rolled out in phases.
+Dialogue: 0,0:00:35.23,0:00:36.66,Sub,,0,0,0,,{\fad(80,80)}So you might soon start
+Dialogue: 0,0:00:36.68,0:00:38.68,Sub,,0,0,0,,{\fad(80,80)}seeing ads on WhatsApp too.
