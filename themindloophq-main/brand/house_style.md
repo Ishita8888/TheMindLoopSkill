@@ -1,8 +1,22 @@
-# The Mind Loop: house style v3 (locked December 2026 with Under the Hood EP1)
+# The Mind Loop: house style v3 (locked December 2026)
 
 This is the binding look for every episode of every series. Where it differs from `design_system_v2.md` or `motion_language.md`, **this file wins**. Those two stay for background: tokens, eases and timing scale still hold unless this file changes them.
 
-Working reference: `UNDER_THE_HOOD_EP1` (final render approved by the channel owner). Reusable files are in `brand/house_kit/`. `house_kit/build/make_scenes_reference_UTH_EP1.cjs` is the generator that produced that episode. Copy its shared parts (FONTS, BASE CSS, comp(), camera centring, caption builder, chat window, index writer), not its episode shots.
+This file holds **only general rules**. Everything about one episode (its storyboard text, shot designs, timings, word chunks, sound cues, example content) lives in that episode's own folder, never here or in `house_kit`.
+
+**The house style as code: `brand/house_kit/`** (copy into each new episode)
+
+| File | What it does |
+|---|---|
+| `build/make_scenes.example.cjs` | Skeleton of an episode's `build/make_scenes.cjs`: cut list, two placeholder shots, `writeEpisode()`. |
+| `build/house.cjs` | Shared library. Provides: fonts and base CSS; `comp()` with the camera wrapper; `centre()` for equal spacing; chips, slots, lock brackets, notes; the chat window; the caption builder; `writeEpisode()`, which writes the shots, captions and index.html with the series tag and title. An episode's `build/make_scenes.cjs` requires it and writes only its own shots. |
+| `compositions/header.html` | Series tag. |
+| `compositions/title-lockup.html` | Opening title. Its text comes from variables set by `writeEpisode()`. |
+| `build/force_align.ps1`, `build/forced_to_words.cjs` | Word timing from the episode's `build/chunks.json`. |
+| `build/audio/house_audio.sh` | Sound palette and the platform mixes. |
+| `build/audio/make_audio.example.sh` | Skeleton for the episode's own sound cues. |
+| `build/finish.sh` | End-clip join. |
+| `build/measure_gaps.cjs` | Spacing check. |
 
 ## 1. Canvas and Instagram zones
 
@@ -25,8 +39,8 @@ Working reference: `UNDER_THE_HOOD_EP1` (final render approved by the channel ow
 Every shot's **settled** content block is centred between the tag bottom (392) and the caption top (1464). The midpoint is y 928, so the gap above equals the gap below.
 
 - **How:** each shot's content lives in a `.cam` wrapper. The wrapper gets `y = round(928 − (top + bottom) / 2)`, where top and bottom are the block's extent in unshifted coordinates.
-- **When the block's height changes inside a run of shots** (a sentence grows, candidates appear or leave), glide the camera to the new offset at the start of the shot. Use 0.7 s, `power2.inOut`, never a jump.
-- **Extent = everything visible**, including the parts of a ring or diagram that reach past its labels and any glow. EP1's closing ring was centred on its pills only, so it sat 65 px high. Measure; don't trust the arithmetic.
+- **When the block's height changes inside a run of shots** (a row is added, options appear or leave), glide the camera to the new offset at the start of the shot. Use 0.7 s, `power2.inOut`, never a jump.
+- **Extent = everything visible**, including the parts of a ring or diagram that reach past its labels, and any glow. Centring on the labels alone leaves the block off-centre. Measure; don't trust the arithmetic.
 - **Check:** snapshot one settled frame per shot and run `node build/measure_gaps.cjs <frames>`. The gaps above and below must differ by 40 px or less. Neither may be 0, since 0 means the content touches the tag or the captions.
 - **Overlaps:** nothing may overlap anything else. No graphic touches the tag or the captions, and no two graphics overlap.
 
@@ -63,10 +77,10 @@ Only the local fonts in `assets/fonts`: Outfit (display and captions), Inter (UI
 |---|---|
 | Opening title | Outfit 700 108/112, −0.025em; emphasis word in cyan |
 | Title meta line | Same as the series tag (Inter 700/400 36) |
-| Data chips / tokens | JetBrains Mono 700 76 in a `#161B24` chip, 2 px `#2A3140` border, radius 22, height 120, width ≈ n × 45.6 + 56; smaller token rows 56; token IDs JetBrains Mono 28 cyan |
+| Data chips / tokens | JetBrains Mono 700 76 in a `#161B24` chip, 2 px `#2A3140` border, radius 22, height 120, width ≈ n × 45.6 + 56 (`chipW(n)`). A row that must fit more chips may drop to 56. Small data labels use JetBrains Mono 28 in cyan. |
 | Panel labels | Inter 700 34–40; secondary text Inter 400 in Fog |
 | Captions | Outfit 400/700 66 (§5) |
-| Minimum on-screen text | 28 px, used only for small data labels (token IDs, a grid caption); normal labels are 34 or more. **No fine print:** no "illustrative", "values vary", "real splits vary" or similar disclaimers. If a caveat matters, it belongs in the voiceover. |
+| Minimum on-screen text | 28 px, used only for small data labels (IDs, values, a grid caption); normal labels are 34 or more. **No fine print:** no "illustrative", "values vary", "real splits vary" or similar disclaimers. If a caveat matters, it belongs in the voiceover. |
 
 ## 7. Colour
 
@@ -76,35 +90,36 @@ Ink `#0A0C10` background, with a soft radial lift (`rgba(30,36,48,.55)` at the c
 - **Ember `#FFB23E`** is the attention accent: the caption selection box, plus the corner "lock" brackets that frame the one thing being pointed at.
 - No other accent colours. At most two accents per frame.
 
-## 8. Components (copy from the reference generator)
+## 8. Components (from `house.cjs`)
 
 - **Opening title** (`house_kit/compositions/title-lockup.html`, top 722): series/episode meta line plus a three-line title. It is visible on frame 0 (a slow 1.04→1 settle, no fade-from-black) and leaves at 2.9 s, when the series tag takes over.
-- **Chips:** JetBrains Mono tokens in rounded Graphite chips. The active chip has a cyan border and glow. A **ghost slot** for "next" is a dashed cyan box with "…".
-- **Panels:** Graphite rounded rectangles (`#12161D`, 2 px `#252C39`, radius 28). The **model bar** is 112 tall: a cyan dot, "Trained model · parameters fixed", and a mini parameter grid on the right.
-- **Lock brackets:** four Ember L-corners (40 px, 6 px stroke, soft glow) around the thing selected.
+- **Chips** (`.tk`, `.tk.sel`): JetBrains Mono 76 in rounded Graphite chips. The active chip has a cyan border and glow. A **slot** (`.slot`) for something still to come is a dashed cyan box.
+- **Panels** (`.panel`): Graphite rounded rectangles (`#12161D`, 2 px `#252C39`, radius 28). A panel's label is Inter 700 34 with a small cyan status dot; secondary text is Inter 400 in Fog.
+- **Lock brackets** (`lockAround()`): four Ember L-corners (40 px, 6 px stroke, soft glow) around the thing selected.
+- **Label** (`noteHTML()`): one line, Inter 40 with a 6 px cyan bar. Use it only when the storyboard asks for on-screen text.
 - **Rows / option cards:** full stage width, 120–192 tall, with a label on the right in Inter 700 and secondary text in Fog.
-- **Chat UI** (any time a chatbot or app conversation is shown): the ChatGPT mobile app in dark mode, as in the channel owner's screenshot. Use the stage width and the window's own height (936 wide; the EP1 window was 800 tall).
+- **Chat UI** (`chatWindow()`, `userMsg()`, `reply()`, `actions()`; any time a chatbot conversation is shown): a dark mobile chat app in the ChatGPT style. It is stage-wide (936) and sized to its conversation, about 800 tall for a question and a short reply.
   - black `#000` window, 44 px radius, 2 px `#262626` border;
   - top bar with two round `#2A2A2A` 84 px buttons: menu on the left, new chat on the right;
   - the user message right-aligned in a `#2F2F2F` pill, Inter 42 white;
   - the assistant reply as plain white Inter 42/62 with no bubble, then grey copy, like, dislike and retry icons;
-  - the composer: a `#2F2F2F` pill 104 tall with "+", "Ask ChatGPT", a mic and a blue `#3D83F7` round voice button;
+  - the composer: a `#2F2F2F` pill 104 tall with "+", the app's placeholder (default "Ask ChatGPT"), a mic and a blue `#3D83F7` round voice button;
   - while streaming, a small white dot cursor;
-  - no OpenAI logo or other trademarked marks.
+  - no logos or other trademarked marks.
 
-  Apply the same treatment to other apps: match the real app's dark-mode look, without logos.
+  For another app, match that app's dark-mode look in the same way, without logos.
 
 ## 9. Shot grammar
 
 - One composition per storyboard shot. Shots run back to back (no gaps), each with a 0.2 s fade in. A worked example is **one continuous stage** across shots: objects persist and move, they do not re-enter.
 - Graphics are larger than life and fill the stage column. Captions are the only running text layer, with no extra headlines repeating the voiceover. A short label (one line, Inter 40, cyan bar) is allowed only when the storyboard asks for it.
 - Entrances: blur-in (`IN` helper: opacity, y 16, blur 10 → 0, 0.32 s `power3.out`, stagger 0.06). Settle, then hold.
-- **Closing shot of the main part:** no channel logo or channel name (the platform end clip carries the brand). End on a visual summary of the episode's idea. In EP1 this was the Predict → Select → Add ring, with a dot running one lap and the example token resting in the centre from the start. Anything a closing shot shows must stay on screen until the cut, never appear in its last 0.3 s.
+- **Closing shot of the main part:** no channel logo or channel name (the platform end clip carries the brand). End on a visual summary of the episode's main idea, for example its process drawn as one diagram with a single motion running through it. Anything a closing shot shows must already be on screen well before the cut; nothing may appear in its last 0.3 s.
 
-## 10. Audio (unchanged)
+## 10. Audio
 
-Voiceover from the Brief. Music is `brand/music` Mixkit Fallen Asper, trimmed and faded to length and ducked under the voice. Soft SFX are synced to visible actions (`house_kit/build/audio/make_audio.sh`). There are two mixes, one per platform end clip.
+Voiceover from the Brief. Music is `brand/music` Mixkit Fallen Asper, trimmed and faded to length and ducked under the voice. Soft procedural SFX are synced to visible actions only. The palette and mix are in `house_audio.sh`; each episode lists its own cues in `build/audio/make_audio.sh`. There are two mixes, one per platform end clip.
 
-## 11. Delivery (unchanged)
+## 11. Delivery
 
 Render the main part once, then `build/finish.sh` joins each platform end clip with its ElevenLabs CTA audio. Verify both finals: 1080×1920, 30 fps, audio present, length = main length + end clip.

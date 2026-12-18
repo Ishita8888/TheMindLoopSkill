@@ -1,0 +1,119 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    .cam { position: absolute; inset: 0; }
+    .scn { position: absolute; inset: 0; overflow: hidden; color: #F4F1EA; font-family: 'Inter', sans-serif; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(1100px 900px at 50% 52%, rgba(30,36,48,.55) 0%, rgba(10,12,16,0) 70%), #0A0C10; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(244,241,234,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.03) 1px, transparent 1px); background-size: 60px 60px; background-position: 0 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 92%); }
+    .fine { position: absolute; left: 72px; width: 936px; top: 1392px; text-align: center; font: 400 28px/34px 'Inter', sans-serif; color: rgba(142,151,168,.8); white-space: nowrap; }
+    .panel { position: absolute; background: #12161D; border: 2px solid #252C39; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    .cm { position: absolute; width: 40px; height: 40px; border-color: #FFB23E; border-style: solid; border-width: 0; filter: drop-shadow(0 0 8px rgba(255,178,62,.55)); }
+    .cm.tl { left: 0; top: 0; border-left-width: 6px; border-top-width: 6px; }
+    .cm.tr { right: 0; top: 0; border-right-width: 6px; border-top-width: 6px; }
+    .cm.bl { left: 0; bottom: 0; border-left-width: 6px; border-bottom-width: 6px; }
+    .cm.br { right: 0; bottom: 0; border-right-width: 6px; border-bottom-width: 6px; }
+    .lock { position: absolute; }
+    .tk { position: absolute; height: 120px; border-radius: 22px; background: #161B24; border: 2px solid #2A3140; font: 700 76px/116px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; white-space: nowrap; }
+    .tk.sel { border-color: #38E1D3; box-shadow: 0 0 32px rgba(56,225,211,.3); }
+    .slot { position: absolute; height: 120px; border-radius: 22px; border: 3px dashed #38E1D3; background: rgba(56,225,211,.06); font: 700 76px/108px 'JetBrains Mono', monospace; color: #38E1D3; text-align: center; }
+    .cand { position: absolute; width: 296px; height: 120px; border-radius: 22px; background: #161B24; border: 2px solid #2A3140; font: 700 76px/116px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; }
+    .trk { position: absolute; width: 296px; height: 12px; border-radius: 6px; background: #252C39; overflow: hidden; }
+    .trk i { position: absolute; left: 0; top: 0; width: 296px; height: 12px; border-radius: 6px; background: #8E97A8; transform-origin: 0 50%; }
+    .mdl { position: absolute; left: 72px; top: 560px; width: 936px; height: 112px; border-radius: 24px; }
+    .mdl .lab { position: absolute; left: 32px; top: 0; height: 112px; display: flex; align-items: center; gap: 16px; font: 700 34px/40px 'Inter', sans-serif; color: #F4F1EA; white-space: nowrap; }
+    .mdl .lab i { width: 14px; height: 14px; border-radius: 50%; background: #38E1D3; box-shadow: 0 0 12px rgba(56,225,211,.8); }
+    .mdl .lab span { font-weight: 400; color: #8E97A8; }
+    .pgrid { position: absolute; transform-origin: 0 0; }
+    .cell { position: absolute; }
+    .cell i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 3px; background: rgba(244,241,234,.5); }
+    .cyan .cell i.pt { background: #38E1D3; box-shadow: 0 0 10px rgba(56,225,211,.5); }
+    .win { position: absolute; left: 72px; width: 936px; border-radius: 44px; background: #000000; border: 2px solid #262626; box-shadow: 0 40px 100px rgba(0,0,0,.6); overflow: hidden; }
+    .win .bar { position: absolute; left: 0; top: 0; right: 0; height: 124px; }
+    .win .bar .cb { position: absolute; top: 24px; width: 84px; height: 84px; border-radius: 50%; background: #2A2A2A; }
+    .win .bar .cb svg { position: absolute; left: 21px; top: 21px; width: 42px; height: 42px; }
+    .win .inp { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 104px; border-radius: 52px; background: #2F2F2F; border: 2px solid #3A3A3A; }
+    .win .inp .pl { position: absolute; left: 30px; top: 30px; width: 40px; height: 40px; }
+    .win .inp .ph { position: absolute; left: 100px; top: 0; font: 400 38px/100px 'Inter', sans-serif; color: #9B9B9B; }
+    .win .inp .mic { position: absolute; right: 124px; top: 28px; width: 44px; height: 44px; }
+    .win .inp .vb { position: absolute; right: 12px; top: 10px; width: 80px; height: 80px; border-radius: 50%; background: #3D83F7; }
+    .win .inp .vb i { position: absolute; top: 50%; width: 5px; border-radius: 3px; background: #FFFFFF; }
+    .ub { position: absolute; right: 32px; border-radius: 40px; background: #2F2F2F; font: 400 42px/56px 'Inter', sans-serif; color: #FFFFFF; padding: 22px 34px; white-space: nowrap; }
+    .rep { position: absolute; left: 40px; right: 56px; font: 400 42px/62px 'Inter', sans-serif; color: #FFFFFF; }
+    .acts { position: absolute; left: 40px; display: flex; gap: 30px; }
+    .acts svg { width: 34px; height: 34px; }
+    .rep .rw { opacity: 0; }
+    #s05-pan { left: 72px; top: 600px; width: 936px; height: 448px; overflow: hidden; }
+    #s05-rows { position: absolute; left: 0; top: 0; width: 936px; height: 760px; }
+    .row { position: absolute; left: 0; width: 936px; height: 64px; }
+    .row .cx { position: absolute; left: 40px; top: 0; font: 400 40px/64px 'JetBrains Mono', monospace; color: rgba(244,241,234,.85); white-space: nowrap; }
+    .row .gs { position: absolute; right: 40px; top: 2px; width: 260px; height: 60px; border-radius: 16px; border: 2px dashed #5E6676; font: 700 38px/56px 'JetBrains Mono', monospace; text-align: center; color: #F4F1EA; }
+    .row .gs span { position: absolute; left: 0; right: 0; top: 0; }
+    .row .gs .wr { color: #8E97A8; text-decoration: line-through; text-decoration-thickness: 3px; }
+    .row .gs .ok { color: #38E1D3; }
+    #s05-pl { position: absolute; left: 72px; width: 936px; top: 1080px; text-align: center; font: 700 30px/36px 'Inter', sans-serif; color: #8E97A8; }
+  </style>
+  <div id="s05-training-root" data-composition-id="s05-training" data-width="1080" data-height="1920" data-duration="5.967">
+    <div class="scn" id="s05-training-scn"><div class="bg"></div><div class="grid"></div>
+      <div class="cam" id="s05-training-cam">
+      <div class="panel" id="s05-pan"><div id="s05-rows" data-layout-allow-overflow>
+        <div class="row" id="s05-r0" style="top:28px"><div class="cx">once upon a …</div><div class="gs" id="s05-g0"><span class="ok" id="s05-o0">time</span></div></div><div class="row" id="s05-r1" style="top:108px"><div class="cx">the sky is …</div><div class="gs" id="s05-g1"><span class="wr" id="s05-w1">green</span><span class="ok" id="s05-o1">blue</span></div></div><div class="row" id="s05-r2" style="top:188px"><div class="cx">two plus two is …</div><div class="gs" id="s05-g2"><span class="ok" id="s05-o2">four</span></div></div><div class="row" id="s05-r3" style="top:268px"><div class="cx">thank you very …</div><div class="gs" id="s05-g3"><span class="wr" id="s05-w3">many</span><span class="ok" id="s05-o3">much</span></div></div><div class="row" id="s05-r4" style="top:348px"><div class="cx">the cat drank …</div><div class="gs" id="s05-g4"><span class="ok" id="s05-o4">milk</span></div></div><div class="row" id="s05-r5" style="top:428px"><div class="cx">see you …</div><div class="gs" id="s05-g5"><span class="ok" id="s05-o5">soon</span></div></div><div class="row" id="s05-r6" style="top:508px"><div class="cx">happy …</div><div class="gs" id="s05-g6"><span class="ok" id="s05-o6">birthday</span></div></div>
+      </div></div>
+      <div id="s05-pl">Model parameters</div>
+      <div class="pgrid" id="s05-g" style="width:864px;height:288px;left:108px;top:1128px" data-layout-ignore><div class="cell" style="left:27px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b0" class="pt"></i></div><div class="cell" style="left:99px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b1" class="pt"></i></div><div class="cell" style="left:171px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b2" class=""></i></div><div class="cell" style="left:243px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b3" class=""></i></div><div class="cell" style="left:315px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b4" class=""></i></div><div class="cell" style="left:387px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b5" class=""></i></div><div class="cell" style="left:459px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b6" class="pt"></i></div><div class="cell" style="left:531px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b7" class="pt"></i></div><div class="cell" style="left:603px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b8" class=""></i></div><div class="cell" style="left:675px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b9" class=""></i></div><div class="cell" style="left:747px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b10" class=""></i></div><div class="cell" style="left:819px;top:7.92px;width:18px;height:56.16px"><i id="s05-g-b11" class=""></i></div><div class="cell" style="left:27px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b12" class=""></i></div><div class="cell" style="left:99px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b13" class=""></i></div><div class="cell" style="left:171px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b14" class="pt"></i></div><div class="cell" style="left:243px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b15" class="pt"></i></div><div class="cell" style="left:315px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b16" class=""></i></div><div class="cell" style="left:387px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b17" class=""></i></div><div class="cell" style="left:459px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b18" class=""></i></div><div class="cell" style="left:531px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b19" class=""></i></div><div class="cell" style="left:603px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b20" class="pt"></i></div><div class="cell" style="left:675px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b21" class="pt"></i></div><div class="cell" style="left:747px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b22" class=""></i></div><div class="cell" style="left:819px;top:79.92px;width:18px;height:56.16px"><i id="s05-g-b23" class=""></i></div><div class="cell" style="left:27px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b24" class=""></i></div><div class="cell" style="left:99px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b25" class=""></i></div><div class="cell" style="left:171px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b26" class=""></i></div><div class="cell" style="left:243px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b27" class=""></i></div><div class="cell" style="left:315px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b28" class="pt"></i></div><div class="cell" style="left:387px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b29" class="pt"></i></div><div class="cell" style="left:459px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b30" class=""></i></div><div class="cell" style="left:531px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b31" class=""></i></div><div class="cell" style="left:603px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b32" class=""></i></div><div class="cell" style="left:675px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b33" class=""></i></div><div class="cell" style="left:747px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b34" class="pt"></i></div><div class="cell" style="left:819px;top:151.92px;width:18px;height:56.16px"><i id="s05-g-b35" class="pt"></i></div><div class="cell" style="left:27px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b36" class="pt"></i></div><div class="cell" style="left:99px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b37" class="pt"></i></div><div class="cell" style="left:171px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b38" class=""></i></div><div class="cell" style="left:243px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b39" class=""></i></div><div class="cell" style="left:315px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b40" class=""></i></div><div class="cell" style="left:387px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b41" class=""></i></div><div class="cell" style="left:459px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b42" class="pt"></i></div><div class="cell" style="left:531px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b43" class="pt"></i></div><div class="cell" style="left:603px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b44" class=""></i></div><div class="cell" style="left:675px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b45" class=""></i></div><div class="cell" style="left:747px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b46" class=""></i></div><div class="cell" style="left:819px;top:223.92px;width:18px;height:56.16px"><i id="s05-g-b47" class=""></i></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+    const IN = (tl, sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 16, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: o.d ?? 0.32, ease: 'power3.out', stagger: o.s ?? 0.06 }, t);
+    const OUTF = (tl, sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d, ease: 'power2.in' }, t);
+    const Q = (s) => document.querySelector(s);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s05-training-scn', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0);
+    gsap.set('#s05-training-cam', { y: -80 });
+    gsap.set(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.15,0.307,0.532,0.42,1,0.921,0.91,0.733,0.756,0.747,0.167,1,1,0.218,1,0.738,1,0.413,1,0.798,0.935,0.893,0.15,0.241,0.846,0.913,0.926,0.15,0.992,0.747,0.15,0.851,0.15,0.455,0.331,0.653,1,1,0.429,0.408,0.761,0.801,0.266,0.357,0.635,1,0.504,0.934][i] });
+    gsap.set('.row', { opacity: 0 });
+    tl.fromTo('#s05-pan', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out' }, 0.1);
+    IN(tl, ['#s05-pl', '#s05-g'], 0.3);
+    tl.fromTo('#s05-r0', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 0.45);
+    tl.fromTo('#s05-o0', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.75);
+    tl.to(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.593,1,1,0.846,0.326,0.708,1,0.615,0.824,0.329,0.201,0.962,0.835,0.81,0.731,0.758,0.787,0.63,0.773,0.756,1,1,0.192,0.638,1,0.597,1,0.371,0.669,0.19,0.654,0.973,0.676,0.798,0.56,0.474,1,0.961,0.826,0.435,0.975,0.604,0.705,0.169,0.935,1,0.903,0.15][i], duration: 0.3, ease: 'power2.out' }, 0.95);
+    tl.to('#s05-g0', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 0.8);
+    tl.fromTo('#s05-r1', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 1.57);
+    gsap.set('#s05-o1', { opacity: 0 });
+    tl.fromTo('#s05-w1', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.87);
+    tl.to('#s05-w1', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 2.32);
+    tl.fromTo('#s05-o1', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: 'expo.out' }, 2.42);
+    tl.to(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.766,0.228,0.351,0.891,0.887,1,0.863,0.828,1,0.775,0.316,0.543,1,0.726,1,0.991,0.562,0.819,1,0.879,0.543,1,0.15,0.194,0.623,1,0.491,0.492,0.683,0.602,0.504,1,1,0.852,0.944,0.15,0.665,1,0.514,0.24,0.826,1,1,0.919,1,1,1,0.15][i], duration: 0.3, ease: 'power2.out' }, 2.37);
+    tl.to('#s05-g1', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 2.42);
+    tl.fromTo('#s05-r2', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 2.69);
+    tl.fromTo('#s05-o2', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.99);
+    tl.to(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.412,0.643,0.719,0.972,0.282,0.719,0.655,0.328,0.597,0.433,0.15,0.918,0.405,0.635,0.635,0.614,0.429,0.162,0.765,1,0.918,1,0.15,0.409,1,0.152,1,0.626,1,0.55,0.243,0.621,0.374,0.46,1,0.72,0.772,0.943,0.374,0.292,0.829,1,1,0.41,0.451,0.879,0.851,0.576][i], duration: 0.3, ease: 'power2.out' }, 3.19);
+    tl.to('#s05-g2', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 3.04);
+    tl.fromTo('#s05-r3', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 3.81);
+    gsap.set('#s05-o3', { opacity: 0 });
+    tl.fromTo('#s05-w3', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.11);
+    tl.to('#s05-w3', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 4.56);
+    tl.fromTo('#s05-o3', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: 'expo.out' }, 4.66);
+    tl.to(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.161,1,1,0.617,0.36,0.843,0.511,0.189,0.589,0.184,0.15,0.193,0.384,0.229,1,1,0.249,0.362,1,0.363,0.333,1,0.717,0.889,1,0.15,0.656,0.15,0.818,0.15,0.927,0.891,0.15,0.888,0.556,0.15,0.157,0.397,0.21,1,0.256,1,1,0.187,0.15,0.955,1,0.84][i], duration: 0.3, ease: 'power2.out' }, 4.61);
+    tl.to('#s05-g3', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 4.66);
+    tl.fromTo('#s05-r4', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 4.95);
+    tl.fromTo('#s05-o4', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.05);
+    tl.to('#s05-g4', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 5.05);
+    tl.fromTo('#s05-r5', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 5.25);
+    tl.fromTo('#s05-o5', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.35);
+    tl.to('#s05-g5', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 5.35);
+    tl.fromTo('#s05-r6', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: 'expo.out' }, 5.55);
+    tl.fromTo('#s05-o6', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.65);
+    tl.to('#s05-g6', { borderColor: '#38E1D3', borderStyle: 'solid', duration: 0.15 }, 5.65);
+    tl.to('#s05-rows', { y: -160, duration: 0.8, ease: 'power2.inOut' }, 4.75);
+    tl.to(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.178,0.452,0.483,0.167,0.762,0.438,0.464,0.577,0.43,1,0.15,0.51,0.894,0.321,0.613,0.679,0.357,0.15,0.602,0.476,0.986,0.906,0.15,1,1,0.848,0.836,0.768,1,0.15,0.592,1,0.15,0.217,0.504,0.495,0.455,1,0.338,0.15,0.806,1,0.364,0.167,0.785,0.85,0.583,0.444][i], duration: 0.25, ease: 'power2.out' }, 5);
+    tl.to(Array.from({ length: 48 }, (_, i) => Q('#s05-g-b' + i)), { scaleY: (i) => [0.605,1,0.931,0.285,0.46,0.941,1,0.586,0.722,0.852,0.195,0.78,0.369,0.494,0.999,0.236,0.911,0.701,0.738,1,1,0.82,0.15,0.545,1,0.161,0.961,0.613,0.976,0.243,0.883,0.548,0.518,0.671,0.93,0.624,0.367,0.709,0.628,0.405,0.715,0.575,0.666,0.689,0.966,1,0.505,0.442][i], duration: 0.25, ease: 'power2.out' }, 5.4);
+    window.__timelines['s05-training'] = tl;
+    })();
+  </script>
+</template>

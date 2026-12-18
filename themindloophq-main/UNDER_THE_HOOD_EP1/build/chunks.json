@@ -1,0 +1,158 @@
+{
+ "chunks": [
+  {
+   "start": 0,
+   "text": "We use ChatGPT for all kinds of things.",
+   "spoken": "we use chat G P T for all kinds of things"
+  },
+  {
+   "start": 3.52,
+   "text": "But have you ever wondered how it actually comes up with an answer?",
+   "spoken": "but have you ever wondered how it actually comes up with an answer"
+  },
+  {
+   "start": 7.26,
+   "text": "Your message is split into tokens —",
+   "spoken": "your message is split into tokens"
+  },
+  {
+   "start": 9.6,
+   "text": "small pieces that can be whole words,",
+   "spoken": "small pieces that can be whole words"
+  },
+  {
+   "start": 11.98,
+   "text": "parts of words",
+   "spoken": "parts of words"
+  },
+  {
+   "start": 12.95,
+   "text": "or punctuation.",
+   "spoken": "or punctuation"
+  },
+  {
+   "start": 14.65,
+   "text": "During training,",
+   "spoken": "during training"
+  },
+  {
+   "start": 15.73,
+   "text": "the model practised predicting what comes next across huge amounts of text.",
+   "spoken": "the model practiced predicting what comes next across huge amounts of text"
+  },
+  {
+   "start": 20.67,
+   "text": "Its internal parameters were adjusted as it learned patterns.",
+   "spoken": "its internal parameters were adjusted as it learned patterns"
+  },
+  {
+   "start": 24.58,
+   "text": "Now imagine it sees:",
+   "spoken": "now imagine it sees"
+  },
+  {
+   "start": 26.4,
+   "text": "“The cat sat on the...”",
+   "spoken": "the cat sat on the"
+  },
+  {
+   "start": 28.59,
+   "text": "It uses all those words as context.",
+   "spoken": "it uses all those words as context"
+  },
+  {
+   "start": 31.44,
+   "text": "Possible continuations might be",
+   "spoken": "possible continuations might be"
+  },
+  {
+   "start": 33.38,
+   "text": "“mat”,",
+   "spoken": "mat"
+  },
+  {
+   "start": 34.11,
+   "text": "“sofa”",
+   "spoken": "sofa"
+  },
+  {
+   "start": 34.9,
+   "text": "or “floor”.",
+   "spoken": "or floor"
+  },
+  {
+   "start": 36.26,
+   "text": "The model scores possible next tokens,",
+   "spoken": "the model scores possible next tokens"
+  },
+  {
+   "start": 39.01,
+   "text": "then its generation method selects one —",
+   "spoken": "then its generation method selects one"
+  },
+  {
+   "start": 41.59,
+   "text": "not necessarily the highest-scoring one.",
+   "spoken": "not necessarily the highest scoring one"
+  },
+  {
+   "start": 44.38,
+   "text": "Say it selects “mat”.",
+   "spoken": "say it selects mat"
+  },
+  {
+   "start": 46.39,
+   "text": "That piece joins the sentence:",
+   "spoken": "that piece joins the sentence"
+  },
+  {
+   "start": 48.4,
+   "text": "“The cat sat on the mat...”",
+   "spoken": "the cat sat on the mat"
+  },
+  {
+   "start": 50.65,
+   "text": "Now the model has more context.",
+   "spoken": "now the model has more context"
+  },
+  {
+   "start": 53.04,
+   "text": "It predicts again,",
+   "spoken": "it predicts again"
+  },
+  {
+   "start": 54.27,
+   "text": "then again,",
+   "spoken": "then again"
+  },
+  {
+   "start": 55.23,
+   "text": "using each new piece to guide the next.",
+   "spoken": "using each new piece to guide the next"
+  },
+  {
+   "start": 58.16,
+   "text": "That’s how a response grows,",
+   "spoken": "thats how a response grows"
+  },
+  {
+   "start": 60.2,
+   "text": "one small prediction at a time.",
+   "spoken": "one small prediction at a time"
+  },
+  {
+   "start": 62.74,
+   "text": "That’s the loop",
+   "spoken": "thats the loop"
+  },
+  {
+   "start": 63.69,
+   "text": "under the hood.",
+   "spoken": "under the hood"
+  }
+ ],
+ "join": {
+  "ChatGPT": 4,
+  "highest-scoring": 2
+ }
+}

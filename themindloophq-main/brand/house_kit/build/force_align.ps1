@@ -1,44 +1,16 @@
-# House kit copy (from Under the Hood EP1). Per episode: cut the voiceover at its pauses into asr\c_NN_<start>.wav (16 kHz mono),
-# replace $texts with each chunk's words as spoken (spell out letters, e.g. "chat G P T"), then run:
-#   powershell -File build\force_align.ps1 -d <folder with c_*.wav>  > build\forced_words.txt
-# and node build/forced_to_words.cjs (its chunk list lives in align_words.cjs: update CH there too).
-param([string]$d = (Join-Path $PSScriptRoot "asr"))
-# Forced alignment with Windows' built-in recognizer: one grammar per chunk = the exact spoken words,
-# then GetAudioForWordRange gives each word's position inside the chunk file.
+# Forced alignment of the voiceover with Windows' built-in speech recognizer (house kit; nothing episode-specific).
+# 1. Cut the voiceover at its pauses into 16 kHz mono chunks named c_NN_<start>.wav in one folder (sorted = spoken order).
+# 2. Write build/chunks.json (see forced_to_words.cjs): one entry per chunk with its start time, the script text,
+#    and "spoken": the words as they sound (letters spelled out, e.g. "chat G P T", no punctuation).
+# 3. powershell -File build\force_align.ps1 -d <chunk folder> > build\forced_words.txt
+# 4. node build/forced_to_words.cjs   ->  build/words.json for the captions.
+# One grammar per chunk = exactly its spoken words, so GetAudioForWordRange gives each word's position in the chunk.
+param([string]$d = (Join-Path $PSScriptRoot "asr"), [string]$chunks = (Join-Path $PSScriptRoot "chunks.json"))
 Add-Type -AssemblyName System.Speech
-$texts = @(
- 'we use chat G P T for all kinds of things',
- 'but have you ever wondered how it actually comes up with an answer',
- 'your message is split into tokens',
- 'small pieces that can be whole words',
- 'parts of words',
- 'or punctuation',
- 'during training',
- 'the model practiced predicting what comes next across huge amounts of text',
- 'its internal parameters were adjusted as it learned patterns',
- 'now imagine it sees',
- 'the cat sat on the',
- 'it uses all those words as context',
- 'possible continuations might be',
- 'mat',
- 'sofa',
- 'or floor',
- 'the model scores possible next tokens',
- 'then its generation method selects one',
- 'not necessarily the highest scoring one',
- 'say it selects mat',
- 'that piece joins the sentence',
- 'the cat sat on the mat',
- 'now the model has more context',
- 'it predicts again',
- 'then again',
- 'using each new piece to guide the next',
- 'thats how a response grows',
- 'one small prediction at a time',
- 'thats the loop',
- 'under the hood'
-)
+$cfg = Get-Content -Raw -Encoding UTF8 $chunks | ConvertFrom-Json
+$texts = @($cfg.chunks | ForEach-Object { $_.spoken })
 $files = Get-ChildItem "$d\c_*.wav" | Sort-Object Name
+if ($files.Count -ne $texts.Count) { throw "chunk files ($($files.Count)) and chunks.json entries ($($texts.Count)) differ" }
 for ($i = 0; $i -lt $files.Count; $i++) {
   $r = New-Object System.Speech.Recognition.SpeechRecognitionEngine([System.Globalization.CultureInfo]'en-US')
   $gb = New-Object System.Speech.Recognition.GrammarBuilder

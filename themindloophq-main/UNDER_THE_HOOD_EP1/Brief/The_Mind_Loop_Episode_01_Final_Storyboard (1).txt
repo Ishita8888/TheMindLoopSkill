@@ -1,0 +1,1098 @@
+THE MIND LOOP
+UNDER THE HOOD — EPISODE 01
+FINAL STORYBOARD & PRODUCTION SCRIPT
+REFERENCE-DRIVEN / STYLE-NEUTRAL MASTER VERSION
+
+VIDEO TITLE: How Does ChatGPT Know What to Say Next?
+FORMAT: YouTube Shorts and Instagram Reels
+TARGET DURATION: 75 seconds
+ASPECT RATIO: 9:16 vertical
+MASTER RESOLUTION: 1080 x 1920
+FRAME RATE: 30 fps
+CONTENT STYLE: Faceless educational mini-documentary
+VISUAL STYLE: MUST BE DERIVED FROM THE DESIGN AND ANIMATION REFERENCE VIDEOS ALREADY PROVIDED IN THIS CLAUDE PROJECT
+VOICEOVER STATUS: ALREADY GENERATED. The approved voiceover audio is saved in this Claude project folder. Use the existing audio asset; do not generate a replacement.
+PRODUCTION WORKFLOW: Use the Claude video-generation skill already configured for this project. It contains the project-specific instructions for locating and using the voiceover and carrying out video production.
+STATUS: Storyboard for review. Do not generate the complete video or final footage until the reference analysis and shot designs have been reviewed and approved.
+
+======================================================================
+0. IMPORTANT INSTRUCTION TO CLAUDE — READ BEFORE PRODUCTION
+======================================================================
+
+The user has already provided design and animation reference videos in this project. These references are the source of truth for the visual identity of this episode.
+
+DO NOT impose a new visual style on this storyboard.
+
+In particular, do not automatically apply any previously suggested palette, font, material, lighting setup, environment, 3D treatment, camera language, subtitle style or transition style unless it is genuinely present in the user's reference videos.
+
+Do not assume the film must use dark graphite backgrounds, cyan and amber accents, translucent glass, Inter, IBM Plex Mono, or any other preset design system. Those were earlier exploratory suggestions, not locked requirements.
+
+BEFORE GENERATING ANY FOOTAGE:
+1. Locate and inspect every design/animation reference video already supplied in this Claude project.
+2. Analyse the actual references for layout, typography, font character, hierarchy, colour, background treatment, spacing, alignment, motion graphics, animation techniques, camera movements, transitions, pacing, subtitle design, visual density, lighting, materials and use of 2D/3D elements.
+3. Use timestamps and concrete observations from the references wherever possible. Do not invent observations.
+4. Identify the visual elements shared by the references and the elements that differ.
+5. Create one coherent design system for this episode by prioritising the user's reference videos. Do not combine incompatible styles indiscriminately.
+6. Apply that system consistently to all 16 shots below.
+7. If any reference file is not accessible in the project, state which reference is missing. Do not pretend to have inspected it and do not substitute an invented style.
+8. Do not start generating the video while the reference analysis and revised shot designs are awaiting review.
+
+WHAT IS LOCKED:
+- The approved narration and its meaning.
+- The 75-second target and 9:16 format.
+- The 16-shot narrative structure and worked example.
+- Scientific accuracy and the explanatory purpose of each shot.
+- The relative positions and relationships of key objects.
+- Uniform spacing, consistent alignment, mobile readability and no overlap.
+
+WHAT IS NOT LOCKED:
+- Colour palette.
+- Fonts and type treatments.
+- Backgrounds and environments.
+- Materials and textures.
+- Lighting and atmosphere.
+- Whether a particular concept is rendered in 2D, 3D, mixed media, typography animation or another technique consistent with the references.
+- Camera movement style.
+- Transition style.
+- Subtitle appearance and animation.
+- Decorative elements and graphic motifs.
+
+The references determine HOW the storyboard looks. This document determines WHAT the viewer needs to see and understand.
+
+======================================================================
+0A. EXISTING VOICEOVER ASSET — IMPORTANT CLAUDE SKILL INSTRUCTION
+======================================================================
+
+THE VOICEOVER HAS ALREADY BEEN GENERATED.
+The approved voiceover audio file is already saved inside this Claude project folder. It is an existing production asset and must be used for this episode.
+
+Use the Claude video-generation skill that is already configured for this project. The skill contains the project's established workflow and instructions for where to locate the voiceover audio and how to use it during video generation. Follow that skill's instructions rather than inventing a new file path or creating a separate audio workflow.
+
+MANDATORY RULES:
+1. Locate and use the existing approved voiceover audio by following the configured Claude skill's instructions.
+2. Do NOT generate, synthesize, re-record, clone, replace or otherwise recreate the voiceover.
+3. Do NOT ask the user to paste the voiceover, upload it again, identify its location or provide a filename. The audio is already in this project folder, and the configured skill explains how to retrieve it.
+4. Do NOT use the written script in this storyboard as a reason to create a new voice track. The written script is provided for narrative reference, subtitle alignment and shot planning; the existing audio is the actual narration source.
+5. Do NOT rewrite, paraphrase, reorder or omit spoken lines. Build the edit around the approved recording.
+6. Before locking shot durations, inspect the actual voiceover file and determine its real duration, pauses, sentence boundaries and pacing. Use the waveform or audio timeline as appropriate.
+7. The timestamps in this storyboard are an intended 75-second edit map, not permission to time-stretch or rush the narration. Adjust shot boundaries and visual holds to the existing recording while preserving the intended sequence and explanatory beats.
+8. Keep the existing voiceover as the primary audio track. Add music and sound effects underneath it; never let them obscure spoken words.
+9. Generate subtitles from the actual approved recording and synchronize them to the spoken delivery. Preserve the approved wording; do not silently substitute the storyboard text if the recording has a minor delivery variation.
+10. If the configured skill identifies multiple existing voiceover versions or platform-specific exports, follow its selection instructions for this episode. Do not combine versions or choose a file by guessing.
+11. If the existing audio cannot be located using the configured skill, stop and report the specific access problem. Do not substitute newly generated narration or proceed as though the voiceover were available.
+
+SOURCE-OF-TRUTH ORDER:
+- Existing approved voiceover audio: authoritative source for the spoken performance, actual timing and subtitle synchronization.
+- This storyboard's written voiceover: authoritative narrative reference for the intended wording and meaning.
+- This storyboard's timestamps: initial visual edit guide, to be adjusted against the real recording.
+- Configured Claude video-generation skill: authoritative project-specific instructions for locating and using the audio asset and executing the workflow.
+
+======================================================================
+1. CREATIVE INTENT
+======================================================================
+
+The film should take viewers inside the hidden mechanism behind a ChatGPT response. The visuals must explain the science rather than merely decorate the narration.
+
+The first part establishes the basic ideas: text is split into tokens, and model parameters are adjusted during training. The second part uses one simple worked example — “The cat sat on the...” — to demonstrate context, possible next-token continuations, selection, adding the selected piece to the sequence, and repeating the process.
+
+The worked example is the visual spine of the second half. Keep the same sentence, text treatment, object geometry, layout logic and animation continuity from its introduction through the final response reveal. The precise styling of these elements must be derived from the reference videos.
+
+The visual representation is an explanatory metaphor, not a literal depiction of ChatGPT’s proprietary internals. Do not invent internal ChatGPT interface screens or claim that the animation shows the exact architecture of a particular model.
+
+The intended viewer takeaway:
+ChatGPT can generate a response by repeatedly predicting and selecting the next token using the context available so far, with its learned parameters shaping those predictions.
+
+======================================================================
+2. FINAL VOICEOVER SCRIPT — LOCKED
+======================================================================
+
+We use ChatGPT for all kinds of things. But have you ever wondered how it actually comes up with an answer?
+
+Your message is split into tokens — small pieces that can be whole words, parts of words or punctuation.
+
+During training, the model practised predicting what comes next across huge amounts of text. Its internal parameters were adjusted as it learned patterns.
+
+Now imagine it sees: “The cat sat on the...”
+
+It uses all those words as context. Possible continuations might be “mat”, “sofa” or “floor”. The model scores possible next tokens, then its generation method selects one — not necessarily the highest-scoring one.
+
+Say it selects “mat”. That piece joins the sentence: “The cat sat on the mat...”
+
+Now the model has more context. It predicts again, then again, using each new piece to guide the next.
+
+That’s how a response grows, one small prediction at a time. That’s the loop under the hood.
+
+NARRATION / AUDIO NOTE:
+The voiceover has already been generated and saved in this Claude project folder. Do not record or generate it again. Use the configured Claude video-generation skill to locate and use the existing approved audio asset. Inspect the actual recording before final picture lock. The timings below are an initial visual edit map, not a requirement to rush, time-stretch or alter the narration. Adjust shot boundaries and visual holds to the actual recording while preserving the intended 16-shot narrative sequence. If the final audio duration differs slightly from 75 seconds, prioritise natural narration, intelligibility and accurate synchronization over forcing an exact runtime.
+
+======================================================================
+3. REFERENCE-DRIVEN VISUAL SYSTEM — CLAUDE MUST COMPLETE THIS
+======================================================================
+
+Do not fill this section with generic design assumptions. Complete it only after inspecting the reference videos.
+
+REFERENCE INVENTORY:
+- List each supplied reference video by its actual project filename or identifiable title.
+- State its duration and describe the relevant visual sections with timestamps.
+- State which reference is strongest for typography and layout.
+- State which reference is strongest for animation and motion graphics.
+- State which reference is strongest for transitions, pacing and camera language.
+- Identify any style differences that should not be mixed.
+
+EXTRACTED DESIGN SYSTEM:
+Document the actual reference-derived choices for:
+- Background and environment treatment.
+- Colour palette and accent usage.
+- Typography family/style, weight hierarchy and sizing behaviour.
+- Text placement, line spacing and label treatment.
+- Card, panel or graphic shapes, if present.
+- Spacing, grid and alignment conventions.
+- 2D, 3D or mixed-media treatment.
+- Materials and textures, if present.
+- Lighting, shadows, depth and contrast, if present.
+- Animation principles and easing.
+- Camera movement, if present.
+- Transitions and scene changes.
+- Subtitle appearance, placement and animation.
+- Typical visual density and duration of visual holds.
+- Grain, blur, glow or other post-processing, if present.
+
+REFERENCE PRIORITY:
+- Prefer recurring design characteristics shared by the supplied references.
+- Where references differ, assign the best-fitting reference technique to the relevant scene rather than mixing all styles in every shot.
+- Maintain a coherent visual identity across the whole video.
+- Do not add decorative details solely to make a frame look busy.
+- Do not replace a distinctive reference style with a generic AI-video aesthetic.
+
+The shot prompts below deliberately specify content, composition and action rather than a fixed aesthetic. When turning each into a generation prompt, append the actual reference-derived style instructions from this section.
+
+======================================================================
+4. COMPOSITION, SPACING, ALIGNMENT AND MOBILE RULES
+======================================================================
+
+These are production requirements, not a proposed aesthetic. Adapt the exact styling to the references while preserving the spatial logic.
+
+CANVAS:
+- 1080 x 1920 px.
+- Vertical 9:16.
+- 30 fps master timeline.
+
+SAFE-AREA GUIDANCE:
+- Keep critical information within the central mobile-safe region.
+- Use approximately 8–9% left margin and at least 16–17% right-side clearance as a conservative starting point; check both Shorts and Reels interface overlays before final export.
+- Reserve the upper area for optional series identification only if the reference design uses it.
+- Keep the main explanatory subject in the central visual area.
+- Keep subtitles above the lower platform-control region.
+- Do not place critical labels or visual evidence at the extreme edges.
+- These are working guides. Refine the exact safe-area grid after inspecting the reference videos and previewing the edit in both apps.
+
+UNIFORM SPACING:
+- Use one consistent spacing grid for all manually composed text and graphics. An 8 px base grid is suitable unless the reference videos clearly use a different grid.
+- Maintain equal gaps between peer elements.
+- Maintain equal internal padding across cards or panels of the same type.
+- Maintain consistent distance between an object and its label.
+- Maintain consistent distance between a heading and its supporting content.
+- Separate distinct information groups with visibly more space than elements within a group.
+- Align related objects to a common baseline, centre axis or grid line.
+- Avoid optical drift between shots when the same object or sentence reappears.
+
+MANDATORY ALIGNMENT RULES:
+1. Candidate cards in the same group must have identical width, height, corner treatment, internal padding and orientation.
+2. Gaps between candidate cards must be exactly equal.
+3. All candidate labels must share the same baseline and centre alignment.
+4. Score/likelihood indicators must have identical track lengths, thicknesses and starting positions relative to their cards.
+5. Labels belonging to a group must share consistent alignment.
+6. Text must not touch the edges of its panel or card.
+7. Subtitles must never overlap explanatory text, labels or important objects.
+8. Keep a visible gap between the main visual and subtitle area.
+9. Maintain consistent type hierarchy and line spacing across the episode, following the reference typography system.
+10. Do not resize or reposition existing text pieces when a new token is added. Reserve the space for the next piece in advance.
+11. The example sentence must retain its scale, line position, spacing and alignment from Shot 07 through Shot 14, except where the storyboard explicitly calls for the camera to move.
+12. Do not use random decorative elements to fill empty space. Negative space is intentional.
+13. If AI-generated footage has uneven spacing, poor alignment, malformed objects or accidental overlap, correct it in compositing/editing. Do not accept a flawed layout because the footage looks attractive.
+14. Before final export, inspect every shot frame-by-frame for clipping, overlapping objects, shifting labels, inconsistent margins and misaligned baselines.
+
+TEXT AND SUBTITLE RULES:
+- Add exact readable words and labels in the editing/compositing stage, not inside AI-generated footage.
+- Use the typography and subtitle treatment extracted from the reference videos.
+- Subtitles must be legible on a phone, maximum two lines at a time unless the reference style strongly supports another treatment.
+- Subtitles and explanatory labels are separate layers with separate placement zones.
+- Use sentence-level subtitle timing; avoid unnecessary word-by-word bouncing.
+- Do not display the full voiceover as large explanatory text. Only show the key phrases listed in each shot.
+
+======================================================================
+5. MASTER TIMELINE
+======================================================================
+
+SHOT 01: 00:00–00:04       4.0 sec   Everyday familiarity
+SHOT 02: 00:04–00:09.5     5.5 sec   Introduce the mystery
+SHOT 03: 00:09.5–00:12.15  2.65 sec  Text becomes tokens
+SHOT 04: 00:12.15–00:16.5  4.35 sec  Different kinds of tokens
+SHOT 05: 00:16.5–00:22.3   5.8 sec   Training
+SHOT 06: 00:22.3–00:26     3.7 sec   Learned parameters and patterns
+SHOT 07: 00:26–00:30       4.0 sec   Introduce the worked example
+SHOT 08: 00:30–00:33.8     3.8 sec   Context
+SHOT 09: 00:33.8–00:38.8   5.0 sec   Possible continuations
+SHOT 10: 00:38.8–00:47     8.2 sec   Candidate scores and selection method
+SHOT 11: 00:47–00:49.5     2.5 sec   Select MAT
+SHOT 12: 00:49.5–00:54     4.5 sec   Add selected piece to sequence
+SHOT 13: 00:54–00:57       3.0 sec   Updated context
+SHOT 14: 00:57–01:03       6.0 sec   Repeat the prediction loop
+SHOT 15: 01:03–01:10       7.0 sec   Complete response
+SHOT 16: 01:10–01:15       5.0 sec   Final revelation and branding
+
+TOTAL: 75 seconds.
+
+======================================================================
+6. SHOT-BY-SHOT STORYBOARD
+======================================================================
+
+SHOT 01 — EVERYDAY FAMILIARITY
+TIME: 00:00–00:04
+DURATION: 4 seconds
+VOICEOVER: “We use ChatGPT for all kinds of things.”
+
+VISUAL PURPOSE:
+Establish everyday familiarity. Show that people use ChatGPT for different types of tasks without spending time explaining what ChatGPT is.
+
+VISUAL CONTENT:
+Three panels or visual units represent:
+1. Conversation.
+2. Knowledge or explanation.
+3. Programming or structured problem-solving.
+Use abstract motifs or generic representations. Do not create a fake ChatGPT interface or use company logos.
+
+COMPOSITION AND POSITIONING:
+- Arrange the three units as one balanced group in the central visual area.
+- Give all three the same visual priority unless the reference style requires a deliberate hierarchy.
+- Use equal dimensions if they are presented as peer panels.
+- Maintain equal perceived spacing between them.
+- Align their centres or baselines consistently.
+- Leave sufficient negative space around the group and a clear subtitle area.
+
+ANIMATION:
+The three units enter sequentially and settle into position. Their movement should be controlled and consistent with the reference animation language. Avoid overshoot or bouncing unless the references use it.
+
+CAMERA:
+Use a subtle establishing move consistent with the reference videos. Do not add movement that distracts from the three examples.
+
+ON-SCREEN TEXT:
+Optional small series identifier: “UNDER THE HOOD · 01”, styled and positioned according to the reference videos.
+
+TRANSITION:
+The three units visually converge or hand off attention to one central question/response panel.
+
+SOUND:
+Three restrained interface or movement sounds, if consistent with the reference audio style. Music begins quietly.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 faceless educational documentary shot showing three distinct everyday uses of a conversational AI assistant: conversation, learning/explanation and programming. Represent them through three clean visual units or panels. Arrange them as one balanced group with equal spacing, consistent alignment and enough negative space for subtitles. Do not include logos, a recognisable proprietary interface or readable generated text. Apply the exact visual language, typography treatment, colours, materials, lighting, motion and transitions extracted from the user's supplied reference videos. Keep the composition uncluttered and phone-readable.
+
+
+SHOT 02 — THE MYSTERY
+TIME: 00:04–00:09.5
+DURATION: 5.5 seconds
+VOICEOVER: “But have you ever wondered how it actually comes up with an answer?”
+
+VISUAL PURPOSE:
+Create the central curiosity gap: what happens between a prompt and the response appearing?
+
+VISUAL CONTENT:
+A generic question is submitted to a clean conversational interface or an abstract prompt panel. A response begins to appear. Freeze the response near the end of the shot. The response then detaches from its container and becomes a continuous text object/ribbon/graphic sequence, using the reference visual language.
+
+COMPOSITION AND POSITIONING:
+- Question/input appears above the response.
+- Maintain consistent alignment between question and response.
+- Keep a clear, even gap between the two.
+- The response should be the primary focal point.
+- Keep the response within the central safe area and away from subtitles.
+
+ANIMATION:
+Response appears progressively. Freeze the scene. Separate the response from the interface as one continuous visual sequence.
+
+CAMERA:
+A restrained move towards the response, ending on the frozen moment.
+
+ON-SCREEN TEXT:
+“WHAT HAPPENS IN BETWEEN?”
+Apply the reference typography system. Do not crowd the question and response.
+
+TRANSITION:
+Move visually into the detached response sequence to introduce tokenization.
+
+SOUND:
+Subtle typing or interface sound, a small rise in tension, then a brief reduction in music at the freeze.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory documentary shot. Show one user question and a response progressively appearing beneath it. Keep the question and response precisely aligned with consistent spacing. Near the end, freeze the response and visually separate it from its container, turning it into one continuous text sequence that can transition into the next scene. Do not generate readable words; exact text will be composited in editing. Apply the visual style and animation language extracted from the supplied reference videos. No logos or invented proprietary interface details.
+
+
+SHOT 03 — TOKENIZATION BEGINS
+TIME: 00:09.5–00:12.15
+DURATION: 2.65 seconds
+VOICEOVER: “Your message is split into tokens —”
+
+VISUAL PURPOSE:
+Reveal that the input text is divided into discrete units.
+
+VISUAL CONTENT:
+A continuous text strip, ribbon or typographic sequence is divided into smaller modular pieces through clear vertical or otherwise visually understandable separations.
+
+COMPOSITION AND POSITIONING:
+- Keep the original sequence centred or consistently aligned.
+- The sequence should occupy most of the usable horizontal area without touching the edges.
+- Separated pieces must remain on the same baseline or clearly follow the reference grid.
+- Keep segment sizes and spacing visually consistent where the concept requires it.
+
+ANIMATION:
+Three to five clear divisions happen in succession. Gaps open between the resulting units without distorting their shapes.
+
+CAMERA:
+A close tracking move following the separation. Use the camera language of the references.
+
+ON-SCREEN TEXT:
+“TOKENS”.
+
+TRANSITION:
+Camera settles on the separate pieces, leading into the three token examples.
+
+SOUND:
+A small precision sound at each separation. Avoid excessive slicing effects.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 close-up explanatory animation of a continuous text-like sequence separating into distinct modular pieces. Keep the pieces aligned, consistently scaled and clearly separated. Make the difference between one continuous sequence and multiple discrete units immediately understandable. Leave room for the label “TOKENS” to be added in post. Apply the reference videos' visual language. No readable generated text, random symbols or decorative particles.
+
+
+SHOT 04 — TOKENS ARE NOT NECESSARILY WORDS
+TIME: 00:12.15–00:16.5
+DURATION: 4.35 seconds
+VOICEOVER: “Small pieces that can be whole words, parts of words or punctuation.”
+
+VISUAL PURPOSE:
+Explain the key distinction between a token and a complete word.
+
+VISUAL CONTENT:
+Show three examples:
+1. A complete word.
+2. A partial word or word fragment.
+3. A punctuation mark.
+Use exact editable text/characters in post-production. The visual form should match the reference videos.
+
+COMPOSITION AND POSITIONING:
+- Three examples in one balanced row or another clearly structured layout supported by the references.
+- All three peer units must have identical overall card/panel dimensions if cards are used.
+- Equal gaps between them.
+- Consistent internal padding.
+- Labels directly below or beside their corresponding objects, using identical spacing and alignment.
+- Centre the complete group in the safe area.
+
+ANIMATION:
+Each example is revealed in turn. All three finish in a clean, simultaneously readable composition.
+
+CAMERA:
+Keep movement restrained while the viewer reads the examples. Use the reference camera style.
+
+ON-SCREEN LABELS:
+“WHOLE WORD” / “WORD PART” / “PUNCTUATION”.
+
+TRANSITION:
+The examples visually connect into a longer text sequence, or attention moves from them into the training explanation.
+
+SOUND:
+Three restrained reveal sounds, one per example.
+
+ACCURACY NOTE:
+The examples are illustrative. Do not imply that every displayed whole word corresponds to exactly one token or that these are exact token boundaries for a specific ChatGPT tokenizer.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 educational visual presenting three distinct text-unit categories: a complete word, a partial word fragment and punctuation. Arrange them in a balanced, consistent layout with identical spacing and aligned labels. Use blank or abstract placeholders for text that will be composited later. Make the contrast between a whole word and a word fragment easy to understand. Apply the design, typography and animation language extracted from the supplied references. No generated labels or gibberish text.
+
+
+SHOT 05 — TRAINING
+TIME: 00:16.5–00:22.3
+DURATION: 5.8 seconds
+VOICEOVER: “During training, the model practised predicting what comes next across huge amounts of text.”
+
+VISUAL PURPOSE:
+Show that the model has been trained on many examples before the user sends the current prompt.
+
+VISUAL CONTENT:
+Represent multiple text examples or sequences moving through a conceptual learning process. Each example has preceding text and a possible continuation. Show repeated prediction/evaluation activity in a way consistent with the references. It may be 2D, 3D, mixed-media or typographic, depending on the supplied visual style.
+
+COMPOSITION AND POSITIONING:
+- If multiple example streams are shown, arrange them in parallel with equal spacing.
+- Maintain consistent widths, alignment and perspective.
+- Keep one clear focal point: the repeated process of learning from examples.
+- Avoid filling the background with random data or decorative symbols.
+
+ANIMATION:
+Examples flow or appear in sequence. Predictions are made and compared against learning targets. Use restrained feedback or adjustment cues.
+
+CAMERA:
+Use the reference movement style. Do not force a 3D orbit if the references use flat or graphic animation.
+
+ON-SCREEN TEXT:
+“TRAINING” and/or “LEARNING FROM EXAMPLES”, only if useful and consistent with the reference typography.
+
+TRANSITION:
+Move from repeated training examples to a concise representation of the model's adjusted parameters/learned patterns.
+
+SOUND:
+Subtle repeated pulses or clicks if consistent with the reference audio language.
+
+ACCURACY NOTE:
+This is an explanatory representation of training, not a literal depiction of ChatGPT's complete training pipeline or proprietary architecture.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory sequence showing many text examples being used in a repeated learning process. Represent an unfinished text sequence, a possible continuation, comparison/evaluation and small model adjustments. The viewer should understand that this is training which happens before the current user interaction. Keep repeated elements consistently spaced and aligned. Apply the exact style derived from the project reference videos. Do not use generic AI brains, robots, circuit boards, random binary or invented proprietary diagrams.
+
+
+SHOT 06 — LEARNED PARAMETERS AND PATTERNS
+TIME: 00:22.3–00:26
+DURATION: 3.7 seconds
+VOICEOVER: “Its internal parameters were adjusted as it learned patterns.”
+
+VISUAL PURPOSE:
+Show the result of training: the model's parameters have been adjusted and it has learned patterns.
+
+VISUAL CONTENT:
+Show the learning/adjustment visual settling into a stable state. The training examples recede; the trained model representation remains. Use a metaphor that fits the references without suggesting literal biological learning.
+
+COMPOSITION AND POSITIONING:
+- One primary subject or diagram, clearly separated from background detail.
+- Keep it within the mobile-safe area.
+- Do not surround it with unnecessary floating elements.
+
+ANIMATION:
+Small adjustments settle into a stable configuration. The visual should clearly transition from learning to a trained state.
+
+CAMERA:
+A controlled reveal or pull-back consistent with the references.
+
+ON-SCREEN TEXT:
+“LEARNED PATTERNS”, if useful.
+
+TRANSITION:
+The trained model representation remains while the current user's example enters.
+
+SOUND:
+A subtle settling/confirmation sound, not a dramatic impact.
+
+ACCURACY NOTE:
+Do not depict the model retraining from scratch every time a user submits a prompt. Training and inference are distinct stages.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory visual showing a learning process settling into a stable trained configuration. Previous training examples recede while the learned model representation remains. Keep the main object clear and uncluttered. Apply the visual design and motion conventions from the supplied reference videos. Do not show a model being retrained during an ordinary user prompt.
+
+
+SHOT 07 — INTRODUCE THE WORKED EXAMPLE
+TIME: 00:26–00:30
+DURATION: 4 seconds
+VOICEOVER: “Now imagine it sees: ‘The cat sat on the...’”
+
+VISUAL PURPOSE:
+Introduce one simple sentence that will carry the rest of the explanation.
+
+VISUAL CONTENT:
+The exact sentence appears:
+“THE CAT SAT ON THE...”
+A clear unfinished end/cursor/empty continuation position makes it obvious that the sentence is incomplete. Add the exact text in post-production.
+
+COMPOSITION AND POSITIONING:
+- Sentence centred or aligned according to the reference layout.
+- Keep the entire sentence readable on a phone.
+- Prefer one line if legible; otherwise use two lines with consistent line spacing.
+- Words share the same baseline, scale and spacing logic.
+- Keep clear negative space around the sentence.
+- Reserve a defined area at the right/end of the sentence for candidate continuations.
+
+ANIMATION:
+The sentence appears progressively. The unfinished end remains visible.
+
+CAMERA:
+A controlled tracking move following the sentence, consistent with the reference camera language.
+
+ON-SCREEN TEXT:
+“LET'S TAKE AN EXAMPLE” and the sentence itself.
+
+TRANSITION:
+A highlight or emphasis travels across the whole preceding sentence to introduce context.
+
+SOUND:
+A restrained typing sequence; end with a subtle pause at the unfinished point.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 visual centred on one unfinished sentence, with generous readable space and a clear open continuation point at the end. The exact sentence “The cat sat on the...” will be added in editing, so do not generate text. Keep the text area stable for the next shots. Apply the reference videos' typography, spacing, animation and visual style. Avoid unrelated objects or decoration.
+
+
+SHOT 08 — CONTEXT MATTERS
+TIME: 00:30–00:33.8
+DURATION: 3.8 seconds
+VOICEOVER: “It uses all those words as context.”
+
+VISUAL PURPOSE:
+Make it clear that the preceding sequence matters, not just the last word.
+
+VISUAL CONTENT:
+Keep the exact same sentence visible: “The cat sat on the...” A highlight, connection treatment or other reference-consistent device draws attention across the entire preceding sequence. The earlier words remain present and legible.
+
+COMPOSITION AND POSITIONING:
+- Preserve the sentence's exact position, scale and alignment from Shot 07.
+- Do not reflow, resize or reposition its words.
+- Any highlights must follow the text without covering it.
+- The entire sentence remains visible.
+
+ANIMATION:
+Emphasis travels from the beginning to the end of the sentence, then settles at the open prediction position.
+
+CAMERA:
+Minimal movement. The audience must read the sentence.
+
+ON-SCREEN TEXT:
+“CONTEXT MATTERS” or “THE PRECEDING CONTEXT”, styled from references.
+
+TRANSITION:
+Possible continuations appear at the open end.
+
+SOUND:
+A restrained scan or travelling emphasis sound, if appropriate.
+
+GENERATION / DESIGN PROMPT:
+Continue the exact same sentence layout, scale and camera framing from the preceding shot. Visually emphasise the entire preceding sequence, not just the final word. Keep all words visible and undistorted. Leave the continuation position open. Apply the supplied reference visual language. No new unrelated objects, no generated text and no layout shifts.
+
+
+SHOT 09 — POSSIBLE CONTINUATIONS
+TIME: 00:33.8–00:38.8
+DURATION: 5 seconds
+VOICEOVER: “Possible continuations might be ‘mat’, ‘sofa’ or ‘floor’.”
+
+VISUAL PURPOSE:
+Show that several plausible next continuations can be considered for the same context.
+
+VISUAL CONTENT:
+The unfinished sentence remains visible. Three candidate options appear:
+MAT
+SOFA
+FLOOR
+Add exact words in post-production.
+
+COMPOSITION AND POSITIONING:
+- Place all three candidates as one balanced group near the open end of the sentence or in the clearly structured position best supported by the references.
+- If cards/panels are used, all three must have identical dimensions, orientation, internal padding and treatment.
+- All three must share the same baseline and label alignment.
+- Gaps between the three candidates must be exactly equal.
+- Centre the candidate group relative to the sentence or the established composition grid.
+- Maintain enough separation from subtitles.
+
+ANIMATION:
+Candidates appear sequentially and settle into their final positions. All three remain visible together long enough to read.
+
+CAMERA:
+Keep the camera stable or use only a very subtle move while the options are on screen.
+
+ON-SCREEN TEXT:
+“POSSIBLE CONTINUATIONS” and “MAT · SOFA · FLOOR”.
+
+TRANSITION:
+Relative-likelihood indicators appear, leading into scoring and selection.
+
+SOUND:
+Three restrained reveal sounds or tones, one per candidate.
+
+ACCURACY NOTE:
+These are illustrative human-readable continuations. Do not claim that each option is necessarily represented by exactly one tokenizer token. They are not actual measured model outputs.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory visual showing one unfinished sentence and three possible continuations: MAT, SOFA and FLOOR. The exact words will be composited in editing. Arrange the options in a balanced group with identical dimensions if cards are used, uniform gaps, aligned labels and consistent internal spacing. Keep the sentence and all options readable together. Apply the reference videos' visual style and motion design. Do not create percentages or fake interface elements.
+
+
+SHOT 10 — SCORING AND SELECTION METHOD
+TIME: 00:38.8–00:47
+DURATION: 8.2 seconds
+VOICEOVER: “The model scores possible next tokens, then its generation method selects one — not necessarily the highest-scoring one.”
+
+VISUAL PURPOSE:
+Explain that the model assigns scores/probabilities to possible next tokens and that the generation method selects a candidate. Avoid implying that the highest-scoring candidate must always be selected.
+
+VISUAL CONTENT:
+Keep MAT, SOFA and FLOOR in exactly the same positions as Shot 09. Introduce three relative-likelihood indicators. Use different illustrative lengths or visual weights. One candidate should have a more prominent indicator than MAT, while the selection treatment ultimately moves to MAT.
+
+COMPOSITION AND POSITIONING:
+- Do not move or resize the three candidate cards/options from Shot 09.
+- If bars or indicators are used, all tracks must have identical total lengths, thicknesses and starting positions relative to their candidates.
+- The only intended difference is the fill length/visual indication.
+- Keep labels, indicators and cards aligned to a shared grid.
+- Do not allow indicators to collide with subtitles or other text.
+
+ANIMATION:
+1. Relative indicators appear under or adjacent to the three options.
+2. Their differing levels settle.
+3. A selection indicator moves to MAT, even though another candidate has a more prominent illustrative score.
+4. Hold the final selected state long enough to understand it.
+
+CAMERA:
+Stable framing, followed by a restrained move towards the selected option. The scoring visual must remain readable.
+
+ON-SCREEN TEXT:
+“RELATIVE LIKELIHOOD” if useful.
+“SELECTION” or “SCORES → SELECTION” if useful.
+Optional small clarification: “NOT ALWAYS THE HIGHEST-SCORING”.
+
+TRANSITION:
+MAT separates from the candidate group and moves towards the unfinished sentence.
+
+SOUND:
+Three restrained candidate tones, followed by one clear but subtle selection sound.
+
+ACCURACY NOTE:
+- Do not display fabricated numerical probabilities or imply that the bars are real ChatGPT measurements.
+- Label them “illustrative” if there is any risk of viewers mistaking them for measured values.
+- The selection method does not necessarily choose the highest-probability candidate. The visual deliberately demonstrates this distinction.
+- Do not imply that the three human-readable options are exact tokenizer units.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory visual continuing the exact same three candidate positions from the previous shot. Add three aligned relative-likelihood indicators with identical track dimensions but visibly different illustrative levels. Then show a selection marker moving to MAT, even though another candidate has a stronger illustrative indicator. Preserve every card's position, size and alignment. Make the selection understandable without numbers. Apply the user's reference visual style. Do not show fabricated percentages, actual model telemetry or cluttered interface graphics.
+
+
+SHOT 11 — SELECT MAT
+TIME: 00:47–00:49.5
+DURATION: 2.5 seconds
+VOICEOVER: “Say it selects ‘mat’.”
+
+VISUAL PURPOSE:
+Make the selected continuation unmistakable.
+
+VISUAL CONTENT:
+MAT separates from the candidate group. SOFA and FLOOR recede or become secondary. MAT moves towards the open end of the sentence.
+
+COMPOSITION AND POSITIONING:
+- Preserve MAT's dimensions and proportions during movement.
+- Move it along a clear path towards the sentence's reserved open space.
+- Do not let it overlap the preceding words before its landing point.
+- Keep the other candidates visible briefly enough to show that a choice has been made.
+
+ANIMATION:
+MAT moves smoothly towards the unfinished sentence. Use a clear selected-state treatment consistent with the reference videos.
+
+CAMERA:
+Short controlled tracking move following MAT.
+
+ON-SCREEN TEXT:
+“MAT” on the selected object, added in post-production.
+
+TRANSITION:
+MAT approaches and aligns with the open position in the sentence.
+
+SOUND:
+One restrained selection click and a soft movement sound.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 close-up visual of one selected candidate separating from two other possible continuations and moving towards an unfinished sentence. Preserve its proportions, scale and visual treatment. Other options recede but remain briefly visible. The selected option's exact label will be added in editing. Apply the reference videos' animation and visual language. No morphing, teleportation or generated words.
+
+
+SHOT 12 — ADD THE SELECTED PIECE
+TIME: 00:49.5–00:54
+DURATION: 4.5 seconds
+VOICEOVER: “That piece joins the sentence: ‘The cat sat on the mat...’”
+
+VISUAL PURPOSE:
+Demonstrate that the selected next piece is appended to the sequence.
+
+VISUAL CONTENT:
+Before:
+“THE CAT SAT ON THE...”
+
+After:
+“THE CAT SAT ON THE MAT...”
+
+The exact words are added in post-production. MAT moves into the reserved position at the end of the existing sequence.
+
+COMPOSITION AND POSITIONING:
+- Keep the original words fixed in position.
+- Reserve the exact available width for MAT before animation begins.
+- MAT must land on the same baseline, at the same type scale and with the same letter spacing logic as the existing sentence.
+- Do not move the previous words to make room.
+- Maintain consistent word spacing.
+- Keep the complete updated sentence within the safe area.
+
+ANIMATION:
+MAT moves into place, aligns precisely, and becomes visually integrated with the rest of the sentence. A restrained emphasis can travel through the updated sequence.
+
+CAMERA:
+Track the selected piece into position, then settle on the complete sentence.
+
+ON-SCREEN TEXT:
+“TOKEN ADDED” if useful.
+
+TRANSITION:
+The complete updated sentence begins moving towards the computational/model representation.
+
+SOUND:
+A satisfying but restrained joining sound, followed by a small confirmation tone.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 visual showing one new text piece joining the reserved end position of an existing sentence. Keep all preceding text fixed. The newly added piece must match the existing text scale, baseline, spacing and visual treatment. Show the before-and-after sequence clearly. The exact text will be composited later. Apply the project reference visual style. No shifting previous words, no uneven spacing, no clipping and no generated gibberish.
+
+
+SHOT 13 — UPDATED CONTEXT
+TIME: 00:54–00:57
+DURATION: 3 seconds
+VOICEOVER: “Now the model has more context.”
+
+VISUAL PURPOSE:
+Show that the newly expanded sequence becomes context for the next prediction.
+
+VISUAL CONTENT:
+The entire updated sentence — including MAT and all preceding words — travels together back into the conceptual computational environment. The new piece may be briefly emphasised, but the earlier sequence must remain visible.
+
+COMPOSITION AND POSITIONING:
+- Keep the entire sentence connected.
+- Do not isolate MAT as if it were the only context.
+- Maintain consistent spacing between all pieces.
+- Keep the movement within the central safe area.
+
+ANIMATION:
+A highlight briefly marks the new piece, then travels across the full sentence as the sequence moves into the model.
+
+CAMERA:
+Smooth tracking/reverse movement into the computational representation, using the reference camera language.
+
+ON-SCREEN TEXT:
+“UPDATED CONTEXT”.
+
+TRANSITION:
+The next prediction cycle begins.
+
+SOUND:
+Soft reverse movement or transition sound, then a restrained pulse.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory animation showing the entire expanded text sequence travelling together into a conceptual computational environment. All preceding pieces and the newly added piece remain connected and visible. Briefly emphasise the new piece, then show the whole sequence being used for the next cycle. Keep spacing and alignment consistent. Apply the visual style from the project references. Do not show only the newest piece travelling alone.
+
+
+SHOT 14 — REPEAT THE PREDICTION LOOP
+TIME: 00:57–01:03
+DURATION: 6 seconds
+VOICEOVER: “It predicts again, then again, using each new piece to guide the next.”
+
+VISUAL PURPOSE:
+Make the repeated nature of generation easy to understand.
+
+VISUAL CONTENT:
+Show two or three further prediction/addition cycles. In each cycle:
+1. Possible next continuation appears.
+2. One continuation is selected.
+3. It is added to the end of the sentence.
+4. The expanded sequence becomes the context for the next cycle.
+
+Do not needlessly show the full probability calculation every time. The viewer has already seen it in detail. The repeated sequence can now be more concise.
+
+COMPOSITION AND POSITIONING:
+- The growing sequence remains aligned along the same baseline or grid.
+- New pieces always enter through the same open-end position.
+- Every new piece follows the same scale and spacing logic.
+- Previous pieces remain part of the sequence.
+- Keep the growing sequence within the safe area; if it becomes too long, reflow it in a deliberate, consistent way rather than shrinking it randomly.
+
+ANIMATION:
+Two or three clear, progressively more rhythmic cycles. Do not turn this into a chaotic rapid montage. Each addition must be visibly understandable.
+
+CAMERA:
+Smooth tracking alongside the growing sequence or a reference-consistent reveal of repeated cycles.
+
+ON-SCREEN TEXT:
+“PREDICT → SELECT → ADD”.
+Use equal spacing between the three terms and align them to one baseline.
+
+TRANSITION:
+Camera begins to pull back as the sequence becomes a complete response.
+
+SOUND:
+A restrained repeated sound motif for each addition. Slightly build the music towards the reveal.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 animation showing one continuous text sequence growing through two or three repeated next-piece cycles. Each new segment approaches the open end, aligns precisely and joins the sequence. All preceding segments remain present. Keep every addition at the same scale, baseline and spacing. Use a clear, controlled rhythm and the reference videos' motion language. No teleporting, random morphing, unrelated objects or decorative data.
+
+
+SHOT 15 — COMPLETE RESPONSE
+TIME: 01:03–01:10
+DURATION: 7 seconds
+VOICEOVER: “That’s how a response grows, one small prediction at a time.”
+
+VISUAL PURPOSE:
+Deliver the central payoff: repeated small predictions can build a complete response.
+
+VISUAL CONTENT:
+The connected text sequence resolves into a readable multi-line illustrative response. Suggested illustrative completion:
+“The cat sat on the mat, watching the afternoon sunlight move across the room.”
+This is an illustrative sentence for the animation, not an actual model output. Add exact text manually in post-production.
+
+COMPOSITION AND POSITIONING:
+- Place the completed response on one clearly defined text surface or layout area.
+- Use consistent left alignment for the paragraph unless the references clearly use another treatment.
+- Maintain uniform line spacing and comfortable line length.
+- Do not stretch, distort or fully justify the text.
+- Preserve generous margins around the paragraph.
+- Keep the response separate from subtitles.
+- If individual token boundaries are still visible, show them subtly without compromising readability.
+
+ANIMATION:
+The connected pieces expand/reflow into complete lines. The viewer should see a progression from discrete segments to a coherent readable response.
+
+CAMERA:
+A measured pull-back or reveal to show the full response.
+
+ON-SCREEN TEXT:
+“ONE SMALL PREDICTION AT A TIME”.
+Optional small label: “ILLUSTRATIVE RESPONSE”.
+
+TRANSITION:
+Focus on one individual unit within the finished response, then transition to the series end card.
+
+SOUND:
+The repeated clicks resolve into one cohesive musical phrase. Let the narration remain dominant.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 explanatory reveal in which one connected sequence of modular text pieces expands into a complete multi-line paragraph. The exact readable paragraph will be composited in editing. Use a consistent text grid, uniform line spacing, aligned paragraph edges and generous negative space. The individual pieces may remain subtly visible as a visual explanation. Apply the project reference style. Avoid warped text, gibberish, uneven line spacing and crowded composition.
+
+
+SHOT 16 — SERIES CLOSE
+TIME: 01:10–01:15
+DURATION: 5 seconds
+VOICEOVER: “That’s the loop under the hood.”
+
+VISUAL PURPOSE:
+Create a memorable, clean close and identify the series.
+
+VISUAL CONTENT:
+A visual motif from the completed text sequence resolves into a loop or other closing composition that fits the supplied reference style. Do not force a literal circular loop if the reference videos use another kind of end-card treatment.
+
+COMPOSITION AND POSITIONING:
+- Channel/series identification should be clearly legible.
+- Main title is the primary element.
+- Episode number or descriptor is secondary.
+- Align all elements consistently to one centre axis or the reference grid.
+- Maintain equal vertical gaps and generous negative space.
+- Do not add unnecessary slogans or decorative copy.
+
+ANIMATION:
+The motif settles; title appears; hold long enough to read.
+
+CAMERA:
+Stationary or a very subtle final move, depending on the references.
+
+ON-SCREEN TEXT:
+“THE MIND LOOP”
+“UNDER THE HOOD”
+“EPISODE 01”
+Use the brand's established design treatment if available in the references. Do not invent a new logo.
+
+TRANSITION:
+Clean final cut or fade as supported by the reference language.
+
+SOUND:
+Short sonic resolution and restrained tail. Avoid an overly dramatic trailer ending.
+
+GENERATION / DESIGN PROMPT:
+Create a vertical 9:16 clean documentary end-card background that leaves deliberate negative space for the channel and series title to be added in editing. Use a visual motif derived from the completed text sequence. The composition must be balanced, uncluttered and aligned to a clear grid. Apply the exact visual identity, typography approach, colour, animation and transition language extracted from the supplied reference videos. Do not generate words, logos or additional slogans.
+
+======================================================================
+7. GLOBAL NEGATIVE / AVOIDANCE INSTRUCTIONS
+======================================================================
+
+Avoid the following unless a specific technique is clearly present in the user's references and is deliberately selected during reference analysis:
+- Generic AI robot heads or human-like robot faces.
+- Glowing brain imagery.
+- Unrelated circuit boards.
+- Random binary numbers.
+- Generic holographic dashboards.
+- Fake ChatGPT screenshots or proprietary interface recreations.
+- Unapproved logos or watermarks.
+- Gibberish or misspelled generated text.
+- Inconsistent typography sizes.
+- Inconsistent card dimensions.
+- Uneven horizontal or vertical spacing.
+- Misaligned labels or baselines.
+- Overlapping visual objects.
+- Unintentional cropping.
+- Unmotivated colour changes.
+- Excessive glow, particles or lens flares.
+- Unnatural object morphing or teleportation.
+- Sudden camera movements without narrative purpose.
+- Inconsistent materials or visual treatment between adjoining shots.
+- Cluttered backgrounds and competing focal points.
+- Random decorative elements added only to fill space.
+- Any visual treatment that conflicts with the reference videos.
+
+======================================================================
+8. SOUND DESIGN AND MUSIC CUE SHEET
+======================================================================
+
+GENERAL AUDIO PRIORITY:
+Voiceover is always the primary audio element. Music and sound effects must support comprehension, not compete with narration.
+
+MUSIC DIRECTION:
+Derive the exact musical texture and pacing from the references if they contain a clear audio identity. If not, use a restrained documentary underscore appropriate to the visual style. Avoid generic EDM drops, trailer booms and excessively dramatic orchestral builds.
+
+MUSIC PROGRESSION:
+00:00–00:09.5  Establish curiosity; keep the bed restrained.
+00:09.5–00:16.5  Add subtle detail or rhythm as tokenization is revealed.
+00:16.5–00:26  Support the training explanation without overwhelming it.
+00:26–00:33.8  Reduce density so the worked example is easy to follow.
+00:33.8–00:47  Add subtle tension as candidates and selection are shown.
+00:47–00:57  Use restrained movement and joining sounds.
+00:57–01:03  Establish a gentle repeating motif for iteration.
+01:03–01:10  Resolve musically as the complete response appears.
+01:10–01:15  Short branded sonic close.
+
+SOUND EFFECT CUES:
+SHOT 01: Subtle interaction/reveal sounds for the three everyday use cases.
+SHOT 02: Soft typing or interface sound; brief reduction in music at the freeze.
+SHOT 03: Precision separation sounds, synchronized with token divisions.
+SHOT 04: Three restrained reveal sounds, one per token type.
+SHOT 05: Soft repeated pulses or evaluation sounds during training.
+SHOT 06: Subtle settling/confirmation sound.
+SHOT 07: Gentle typing sounds, ending at the unfinished sentence.
+SHOT 08: Soft context/highlight movement sound.
+SHOT 09: Three distinct but restrained candidate reveal tones.
+SHOT 10: Subtle indicator sounds and one clear selection cue.
+SHOT 11: Short selection click and movement sound.
+SHOT 12: Joining/locking sound as MAT is appended.
+SHOT 13: Gentle transition sound as the updated sequence re-enters context.
+SHOT 14: Repeated but restrained joining sounds to establish the loop.
+SHOT 15: Cohesive musical resolution.
+SHOT 16: Short brand sonic signature and natural tail.
+
+SILENCE / REDUCTION:
+- Briefly reduce music at the Shot 02 freeze/reveal.
+- Keep the worked example in Shots 07–09 uncluttered and easy to hear.
+- Strip back music slightly on the key phrase “not necessarily the highest-scoring one”.
+- Allow the complete response reveal to breathe.
+
+MIXING:
+- Voiceover clearly above music and effects.
+- No sound effect should mask a spoken word.
+- Keep stereo effects controlled; the narration should remain centred and intelligible on phone speakers.
+- Avoid clipping and sudden loudness jumps.
+
+======================================================================
+9. EDITING, SUBTITLE AND EXPORT REQUIREMENTS
+======================================================================
+
+EDITING ORDER:
+1. Use the configured Claude video-generation skill to locate and load the already-generated voiceover audio from this project folder. Do not record or generate a replacement.
+2. Inspect the voiceover duration, waveform, pauses and sentence boundaries. Treat this existing recording as the audio timing source of truth.
+3. Inspect the supplied design/animation reference videos and complete the reference-derived visual system.
+4. Review and approve shot compositions, exact text layouts, spacing and alignment.
+5. Generate footage in coherent batches using the approved reference style and the configured skill's production workflow.
+6. Build precise explanatory graphics and typography in the editor/compositor.
+7. Assemble the visuals against the existing approved voiceover. Adjust shot boundaries to the actual audio; do not rush or rewrite narration to fit the initial timestamps.
+8. Add synchronized subtitles, transitions, music and sound effects. Keep the existing voiceover clear and primary.
+9. Review the complete edit on a phone-sized preview.
+10. Check the video in both YouTube Shorts and Instagram Reels interface previews.
+11. Export only after the quality-control checklist is complete.
+
+SUBTITLE CHECK:
+- No subtitle overlaps an explanatory label or key visual.
+- Maximum two lines at once unless the approved reference style requires otherwise.
+- Text is large enough for phone screens.
+- Line breaks are natural and do not split phrases awkwardly.
+- Subtitles are synchronized to the spoken narration.
+- Key words may be highlighted sparingly, following reference conventions.
+
+LAYOUT CHECK:
+- All card dimensions match.
+- All repeated gaps match.
+- Text baselines are consistent.
+- All labels are attached to their intended visual objects.
+- No object or text is clipped.
+- The central example sentence remains visually continuous across shots.
+- The selected MAT piece lands precisely in the reserved position.
+- The entire preceding sentence remains part of the context in Shots 13–14.
+- No unintended overlaps occur.
+
+TECHNICAL EXPORT:
+- Canvas: 1080 x 1920.
+- Aspect ratio: 9:16.
+- Frame rate: 30 fps.
+- Container: MP4.
+- Video codec: H.264.
+- Audio: AAC, 48 kHz.
+- Duration target: 75 seconds.
+- Use consistent colour management and avoid unintended shifts between clips.
+- Export a clean master without platform-specific UI overlays.
+
+======================================================================
+10. SCIENTIFIC ACCURACY GUARDRAILS
+======================================================================
+
+1. TRAINING AND INFERENCE ARE DIFFERENT.
+Training adjusts model parameters. Inference uses the trained model to generate a response. Do not imply that the model retrains itself from scratch for every user question.
+
+2. TOKENS ARE NOT NECESSARILY WHOLE WORDS.
+A token may represent a complete word, a part of a word, punctuation or another unit of text. Do not imply that every visible word in the example is exactly one token.
+
+3. CONTEXT INCLUDES THE PRECEDING SEQUENCE.
+The model's next-token prediction is conditioned on the available context. In the worked example, retain the entire preceding sentence when demonstrating the next prediction.
+
+4. SCORES AND PROBABILITIES MUST NOT BE FABRICATED.
+The candidate bars or visual indicators are explanatory illustrations only. Do not assign actual percentages or claim they are measured values from ChatGPT.
+
+5. THE HIGHEST-SCORING CANDIDATE IS NOT ALWAYS SELECTED.
+The generation method and decoding configuration matter. The visual example must not teach that selection is always greedy or always chooses the top-scoring candidate.
+
+6. THE EXAMPLE IS ILLUSTRATIVE.
+“The cat sat on the...” and MAT/SOFA/FLOOR are simple human-readable continuations for explaining the mechanism. They are not actual model telemetry or proof of exact tokenizer boundaries.
+
+7. DO NOT CLAIM TO SHOW PROPRIETARY INTERNALS.
+All abstract computational environments and graphics are explanatory metaphors. Do not label them as exact ChatGPT internal screens, layers, probability values or architecture.
+
+8. NEXT-TOKEN PREDICTION IS THE CENTRAL MECHANISM BEING EXPLAINED.
+Do not overstate it as a complete explanation of every ChatGPT feature, tool call or reasoning workflow.
+
+======================================================================
+11. FINAL PRODUCTION REVIEW CHECKLIST
+======================================================================
+
+[ ] All supplied reference videos have been located and inspected.
+[ ] Reference observations are documented with actual timestamps where useful.
+[ ] A unified visual system has been extracted from the references.
+[ ] No arbitrary competing visual identity has been imposed.
+[ ] The existing approved voiceover asset has been located and loaded by following the configured Claude skill instructions.
+[ ] The actual voiceover duration, waveform, pauses and sentence boundaries have been checked.
+[ ] No replacement voiceover has been generated; the edit uses the existing approved recording.
+[ ] Shot timings and subtitles are synchronized to the existing voiceover.
+[ ] The 16-shot storyboard is preserved.
+[ ] Training and inference are visually distinct.
+[ ] Tokenization does not imply one word always equals one token.
+[ ] The example sentence remains consistent from Shot 07 onwards.
+[ ] The entire preceding sentence remains visible during context updates.
+[ ] Candidate options have identical dimensions and equal spacing.
+[ ] Relative-likelihood visuals are clearly illustrative.
+[ ] Selection does not imply that the highest-scoring token must always win.
+[ ] The MAT piece joins the sentence with exact alignment and spacing.
+[ ] Each new piece becomes part of the growing sequence.
+[ ] The completed response is readable and properly aligned.
+[ ] Subtitles do not overlap explanatory graphics.
+[ ] Every shot respects vertical mobile-safe areas.
+[ ] No elements overlap, drift, clip or change size unintentionally.
+[ ] Camera movement and transitions are consistent with the references.
+[ ] Music and sound effects remain subordinate to the voiceover.
+[ ] Final video has been previewed on a phone.
+[ ] Final video has been checked against both Shorts and Reels interface overlays.
+
+======================================================================
+12. FINAL INSTRUCTION
+======================================================================
+
+Do not start by generating all 16 shots.
+
+First inspect the reference videos in this project. Produce the reference analysis and the reference-driven design system. Then apply that system to the storyboard above, paying particular attention to exact layout, spacing, alignment, typography, subtitle placement and continuity across related shots.
+
+Present the updated shot designs and any proposed changes for review before generating footage.
+
+The narrative and science are already established. The design language must come from the user's references. The composition must be precise. The final film must feel like one coherent, intentionally art-directed documentary.
+
+VOICEOVER REMINDER: The approved narration is already generated and stored in this project folder. Use the configured Claude video-generation skill to retrieve and use that existing file. Do not generate or request another voiceover. Synchronize the storyboard, subtitles and shot boundaries to the actual audio.
+
+END OF STORYBOARD

@@ -5,14 +5,24 @@ Channel: The Mind Loop (@themindloophq on Instagram, @TheMindLoop_YT on YouTube)
 Root: `D:\MindLoop\themindloophq-main`, or the `themindloophq-main` folder the user names if D:\ is not there. **Input: the episode folder** the user names (e.g. `...\FREE_BUT_HOW_EP1`); ask for it if not given. Everything below is relative to that folder. Find its subfolders case-insensitively and accept the user's spellings (`Brief`/`brief`, `Refrences`/`References`, `Output`/`output`). If the user's computer folder is not reachable, say so and ask them to open the chat in the Claude desktop app with that folder added.
 
 **Setting up a new episode folder:**
-1. Copy `brand\house_kit\compositions\` (series tag `header.html`, opening `title-lockup.html`) and `brand\house_kit\build\` (alignment, audio, finish and spacing-check scripts) into the episode.
+1. Copy `brand\house_kit\` into the episode:
+   - `compositions\` gives the series tag and the opening title;
+   - `build\` gives `house.cjs`, the word-timing tools, `finish.sh`, `measure_gaps.cjs`, and `audio\house_audio.sh`. Start the episode's `build\make_scenes.cjs` from `make_scenes.example.cjs`, and its `build\audio\make_audio.sh` from `audio\make_audio.example.sh`.
 2. Copy whatever else is missing (index.html, compositions, assets\fonts, assets\vendor, build, package.json, hyperframes.json) from `_episode_template\`, without overwriting anything already there.
 
 Never edit the template itself.
 
+**What goes where.** The skill, `brand\house_style.md` and `brand\house_kit\` hold only general rules and shared code. **Everything specific to one episode stays in that episode's folder:**
+- `build\make_scenes.cjs`: its shots, on-screen text and example content, built with `require('./house.cjs')`;
+- `build\chunks.json` (voiceover chunks for word timing) and `build\words.json`;
+- `build\audio\make_audio.sh` (its sound cues);
+- any notes such as `build\LAYOUT.md`.
+
+Never copy an episode's text, examples or timings into the skill, the brand files or the kit. If an episode produces a new general rule, write it in `house_style.md` (and in the kit's code if it needs code) in general terms.
+
 ## House style (binding for every episode and series)
 
-`brand\house_style.md` is the locked look, approved on Under the Hood EP1. Read it in full before designing. Its rules win over every other brand file, and over episode references for anything it fixes. The essentials:
+`brand\house_style.md` is the locked look. Read it in full before designing. Its rules win over every other brand file, and over episode references for anything it fixes. The essentials:
 
 - **Three fixed bands.**
   - Series tag at top 344 (Inter 700/400 36, cyan bar, on screen from 3.0 s until the end of the main part).
@@ -29,15 +39,15 @@ Never edit the template itself.
   - Background: Ink with a radial lift and a faint 60 px grid.
   - Accents: Cyan is the system accent; Ember is only for the caption box and lock brackets.
 - **No fine print:** no "illustrative" or "values vary" style disclaimers on screen.
-- **Chat or app screens:** the real app's dark mobile look. For ChatGPT that means:
+- **Chat or app screens:** a dark mobile chat app in the ChatGPT style:
   - a black window and round top buttons,
   - the user message in a grey pill and the reply as plain white text, followed by the action icons,
-  - the "Ask ChatGPT" composer with a mic and a blue voice button,
+  - a composer with +, the placeholder, a mic and a blue voice button,
   - no logos.
 
-  Keep it stage-width.
-- **Closing shot of the main part:** no channel logo or name; the platform end clip carries the brand. End on a visual summary of the idea (EP1: the Predict → Select → Add loop ring). Everything in it stays visible until the cut.
-- **Reuse code.** Start from `brand\house_kit\build\make_scenes_reference_UTH_EP1.cjs`. Reuse its FONTS and BASE CSS, `comp()` with the camera wrapper, the caption builder, the chat window and the index writer. Write only the episode's own shots fresh.
+  It is stage-wide. Another app gets its own dark-mode look, in the same way.
+- **Closing shot of the main part:** no channel logo or name; the platform end clip carries the brand. End on a visual summary of the episode's main idea. Everything in it is on screen well before the cut.
+- **Reuse code.** Build every episode with `build\house.cjs`: `comp()` with `{ cam: [from, to] }`, `centre()`, the chips, lock brackets and chat helpers, and `writeEpisode()` for the captions, series tag, title and index. Write only the episode's own shots. Don't copy CSS or caption code out of an old episode.
 
 ## Steps, in order, for every video
 
@@ -47,8 +57,8 @@ Never edit the template itself.
    - Build one scene per storyboard shot as HyperFrames compositions mounted in `index.html`, plus the series-tag host and the captions host.
    - The main part's length must match the voiceover audio: measure it with ffprobe and snap shots to frames.
    - Never change the narration wording.
-   - Get word timings by forced alignment (`build\force_align.ps1`, then `build\forced_to_words.cjs`, giving `build\words.json`).
-4. **Music.** Use the background music in `brand\music\` for every video (default Mixkit Fallen Asper; Forest Walk only if asked). Trim and fade it to the video length and duck it under the voice. Soft SFX go on visible actions (`build\audio\make_audio.sh`).
+   - Get word timings by forced alignment. Write the episode's `build\chunks.json` (chunk start, script text, words as spoken), run `build\force_align.ps1`, then `build\forced_to_words.cjs`, giving `build\words.json`.
+4. **Music.** Use the background music in `brand\music\` for every video (default Mixkit Fallen Asper; Forest Walk only if asked). Trim and fade it to the video length and duck it under the voice. Soft SFX go on visible actions only; list them in the episode's `build\audio\make_audio.sh`, which uses the shared `house_audio.sh`.
 5. **End scene, two versions.** Render the main part once, then join with ffmpeg (`build\finish.sh`; do not re-render per platform):
    - Instagram: `_episode_template\assets\video\LastScene\TheMindLoop_Instagram.mp4` plus audio `_episode_template\assets\audio\voiceover\ElevenLabs_Insta.mp3`
    - YouTube: `_episode_template\assets\video\LastScene\TheMindLoop_YouTube.mp4` plus audio `_episode_template\assets\audio\voiceover\ElevenLabs_YT.mp3`

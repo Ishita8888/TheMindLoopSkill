@@ -11,8 +11,8 @@
     #hd-ep { font: 400 36px/48px 'Inter', sans-serif; color: var(--fog); }
   </style>
   <div id="root" data-composition-id="hd-header" data-width="1080" data-height="1920"
-       data-composition-variables='[{"id":"series","type":"string","label":"Series","default":"Under the Hood"},{"id":"episode","type":"string","label":"Episode","default":"Episode 01"}]'>
-    <div id="hd-wrap"><i id="hd-bar"></i><span id="hd-series" data-var-text="series">Under the Hood</span><i id="hd-dot"></i><span id="hd-ep" data-var-text="episode">Episode 01</span></div>
+       data-composition-variables='[{"id":"series","type":"string","label":"Series","default":"Series name"},{"id":"episode","type":"string","label":"Episode","default":"Episode NN"}]'>
+    <div id="hd-wrap"><i id="hd-bar"></i><span id="hd-series" data-var-text="series">Series name</span><i id="hd-dot"></i><span id="hd-ep" data-var-text="episode">Episode NN</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });

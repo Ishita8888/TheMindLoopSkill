@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    #cap-root { position: absolute; inset: 0; pointer-events: none; }
+    .cg { position: absolute; left: 180px; width: 720px; top: 1470px; text-align: center; font: 700 46px/58px 'Inter', sans-serif; color: #F4F1EA; text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 18px rgba(10,12,16,.9); opacity: 0; }
+    .cg .k { color: #38E1D3; }
+  </style>
+  <div id="cap-root" data-composition-id="captions" data-width="1080" data-height="1920" data-duration="64.533">
+    <div class="cg" id="cap0">We use <span class="k">ChatGPT</span> for all kinds of things.</div>
+    <div class="cg" id="cap1">But have you ever wondered</div>
+    <div class="cg" id="cap2">how it actually comes up with an answer?</div>
+    <div class="cg" id="cap3">Your message is split into <span class="k">tokens</span> —</div>
+    <div class="cg" id="cap4">small pieces that can be whole words,</div>
+    <div class="cg" id="cap5">parts of words or punctuation.</div>
+    <div class="cg" id="cap6">During <span class="k">training</span>,</div>
+    <div class="cg" id="cap7">the model practised predicting what comes next</div>
+    <div class="cg" id="cap8">across huge amounts of text.</div>
+    <div class="cg" id="cap9">Its internal parameters were adjusted</div>
+    <div class="cg" id="cap10">as it learned <span class="k">patterns</span>.</div>
+    <div class="cg" id="cap11">Now imagine it sees:</div>
+    <div class="cg" id="cap12">“The cat sat on the...”</div>
+    <div class="cg" id="cap13">It uses all those words as <span class="k">context</span>.</div>
+    <div class="cg" id="cap14">Possible continuations might be</div>
+    <div class="cg" id="cap15">“mat”, “sofa” or “floor”.</div>
+    <div class="cg" id="cap16">The model <span class="k">scores</span> possible next tokens,</div>
+    <div class="cg" id="cap17">then its generation method <span class="k">selects</span> one —</div>
+    <div class="cg" id="cap18">not necessarily the highest-scoring one.</div>
+    <div class="cg" id="cap19">Say it selects “<span class="k">mat</span>”.</div>
+    <div class="cg" id="cap20">That piece joins the sentence:</div>
+    <div class="cg" id="cap21">“The cat sat on the mat...”</div>
+    <div class="cg" id="cap22">Now the model has more <span class="k">context</span>.</div>
+    <div class="cg" id="cap23">It predicts again, then again,</div>
+    <div class="cg" id="cap24">using each new piece to guide the next.</div>
+    <div class="cg" id="cap25">That’s how a response grows,</div>
+    <div class="cg" id="cap26">one small <span class="k">prediction</span> at a time.</div>
+    <div class="cg" id="cap27">That’s the <span class="k">loop</span> under the hood.</div>
+  </div>
+  <script>
+    (function () {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#cap0', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 0);
+    tl.to('#cap0', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 3.2);
+    tl.fromTo('#cap1', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 3.42);
+    tl.to('#cap1', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 4.58);
+    tl.fromTo('#cap2', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 4.68);
+    tl.to('#cap2', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 7);
+    tl.fromTo('#cap3', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 7.16);
+    tl.to('#cap3', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 9.4);
+    tl.fromTo('#cap4', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 9.5);
+    tl.to('#cap4', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 11.8);
+    tl.fromTo('#cap5', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 11.9);
+    tl.to('#cap5', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 14.2);
+    tl.fromTo('#cap6', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 14.55);
+    tl.to('#cap6', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 15.5);
+    tl.fromTo('#cap7', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 15.6);
+    tl.to('#cap7', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 18.2);
+    tl.fromTo('#cap8', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 18.3);
+    tl.to('#cap8', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 20.35);
+    tl.fromTo('#cap9', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 20.57);
+    tl.to('#cap9', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 22.5);
+    tl.fromTo('#cap10', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 22.6);
+    tl.to('#cap10', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 24.3);
+    tl.fromTo('#cap11', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 24.48);
+    tl.to('#cap11', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 26.2);
+    tl.fromTo('#cap12', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 26.3);
+    tl.to('#cap12', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 28.3);
+    tl.fromTo('#cap13', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 28.49);
+    tl.to('#cap13', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 31.2);
+    tl.fromTo('#cap14', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 31.34);
+    tl.to('#cap14', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 33.18);
+    tl.fromTo('#cap15', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 33.28);
+    tl.to('#cap15', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 36);
+    tl.fromTo('#cap16', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 36.16);
+    tl.to('#cap16', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 38.8);
+    tl.fromTo('#cap17', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 38.91);
+    tl.to('#cap17', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 41.35);
+    tl.fromTo('#cap18', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 41.49);
+    tl.to('#cap18', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 44.1);
+    tl.fromTo('#cap19', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 44.28);
+    tl.to('#cap19', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 46.1);
+    tl.fromTo('#cap20', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 46.29);
+    tl.to('#cap20', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 48.2);
+    tl.fromTo('#cap21', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 48.3);
+    tl.to('#cap21', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 50.35);
+    tl.fromTo('#cap22', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 50.55);
+    tl.to('#cap22', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 52.8);
+    tl.fromTo('#cap23', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 52.94);
+    tl.to('#cap23', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 55);
+    tl.fromTo('#cap24', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 55.1);
+    tl.to('#cap24', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 57.85);
+    tl.fromTo('#cap25', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 58.06);
+    tl.to('#cap25', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 60);
+    tl.fromTo('#cap26', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 60.1);
+    tl.to('#cap26', { opacity: 0, duration: 0.1, ease: 'power2.in' }, 62.45);
+    tl.fromTo('#cap27', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' }, 62.64);
+    tl.to('#cap27', { opacity: 0, duration: 0.01, ease: 'power2.in' }, 64.513);
+    window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Joins the once-rendered main (build/video/main.mp4) with each platform end scene,
+# House kit (no episode content). Joins the once-rendered main (build/video/main.mp4) with each platform end scene,
 # replaces all audio with build/audio/mix_<platform>.wav (made by build/audio/make_audio.sh),
 # writes Output/<platform>/final_<platform>.mp4.
 # Stream copy when the main's H.264 parameters match the end clip; otherwise (END_X264=1)
