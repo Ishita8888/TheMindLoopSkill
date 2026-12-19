@@ -1,5 +1,8 @@
 # The Mind Loop: design system v2 (Lit Room, Episode 01 locked)
 
+> **Superseded in part by `house_style.md` (house style v3, December 2026).** Where they differ (layout bands, captions, emphasis colours, chat UI, closing shot, minimum text), `house_style.md` wins.
+
+
 Supersedes `design_system_v1.md`, `visual_style_bible.md` and `typography_system.md` wherever they differ. Those stay as the research record.
 
 ## What changed from v1

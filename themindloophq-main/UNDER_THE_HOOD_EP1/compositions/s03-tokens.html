@@ -1,0 +1,85 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    .cam { position: absolute; inset: 0; }
+    .scn { position: absolute; inset: 0; overflow: hidden; color: #F4F1EA; font-family: 'Inter', sans-serif; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(1100px 900px at 50% 52%, rgba(30,36,48,.55) 0%, rgba(10,12,16,0) 70%), #0A0C10; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(244,241,234,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.03) 1px, transparent 1px); background-size: 60px 60px; background-position: 0 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 92%); }
+    .fine { position: absolute; left: 72px; width: 936px; top: 1392px; text-align: center; font: 400 28px/34px 'Inter', sans-serif; color: rgba(142,151,168,.8); white-space: nowrap; }
+    .panel { position: absolute; background: #12161D; border: 2px solid #252C39; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    .cm { position: absolute; width: 40px; height: 40px; border-color: #FFB23E; border-style: solid; border-width: 0; filter: drop-shadow(0 0 8px rgba(255,178,62,.55)); }
+    .cm.tl { left: 0; top: 0; border-left-width: 6px; border-top-width: 6px; }
+    .cm.tr { right: 0; top: 0; border-right-width: 6px; border-top-width: 6px; }
+    .cm.bl { left: 0; bottom: 0; border-left-width: 6px; border-bottom-width: 6px; }
+    .cm.br { right: 0; bottom: 0; border-right-width: 6px; border-bottom-width: 6px; }
+    .lock { position: absolute; }
+    .tk { position: absolute; height: 120px; border-radius: 22px; background: #161B24; border: 2px solid #2A3140; font: 700 76px/116px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; white-space: nowrap; }
+    .tk.sel { border-color: #38E1D3; box-shadow: 0 0 32px rgba(56,225,211,.3); }
+    .slot { position: absolute; height: 120px; border-radius: 22px; border: 3px dashed #38E1D3; background: rgba(56,225,211,.06); font: 700 76px/108px 'JetBrains Mono', monospace; color: #38E1D3; text-align: center; }
+    .cand { position: absolute; width: 296px; height: 120px; border-radius: 22px; background: #161B24; border: 2px solid #2A3140; font: 700 76px/116px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; }
+    .trk { position: absolute; width: 296px; height: 12px; border-radius: 6px; background: #252C39; overflow: hidden; }
+    .trk i { position: absolute; left: 0; top: 0; width: 296px; height: 12px; border-radius: 6px; background: #8E97A8; transform-origin: 0 50%; }
+    .mdl { position: absolute; left: 72px; top: 560px; width: 936px; height: 112px; border-radius: 24px; }
+    .mdl .lab { position: absolute; left: 32px; top: 0; height: 112px; display: flex; align-items: center; gap: 16px; font: 700 34px/40px 'Inter', sans-serif; color: #F4F1EA; white-space: nowrap; }
+    .mdl .lab i { width: 14px; height: 14px; border-radius: 50%; background: #38E1D3; box-shadow: 0 0 12px rgba(56,225,211,.8); }
+    .mdl .lab span { font-weight: 400; color: #8E97A8; }
+    .pgrid { position: absolute; transform-origin: 0 0; }
+    .cell { position: absolute; }
+    .cell i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 3px; background: rgba(244,241,234,.5); }
+    .cyan .cell i.pt { background: #38E1D3; box-shadow: 0 0 10px rgba(56,225,211,.5); }
+    .win { position: absolute; left: 72px; width: 936px; border-radius: 44px; background: #000000; border: 2px solid #262626; box-shadow: 0 40px 100px rgba(0,0,0,.6); overflow: hidden; }
+    .win .bar { position: absolute; left: 0; top: 0; right: 0; height: 124px; }
+    .win .bar .cb { position: absolute; top: 24px; width: 84px; height: 84px; border-radius: 50%; background: #2A2A2A; }
+    .win .bar .cb svg { position: absolute; left: 21px; top: 21px; width: 42px; height: 42px; }
+    .win .inp { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 104px; border-radius: 52px; background: #2F2F2F; border: 2px solid #3A3A3A; }
+    .win .inp .pl { position: absolute; left: 30px; top: 30px; width: 40px; height: 40px; }
+    .win .inp .ph { position: absolute; left: 100px; top: 0; font: 400 38px/100px 'Inter', sans-serif; color: #9B9B9B; }
+    .win .inp .mic { position: absolute; right: 124px; top: 28px; width: 44px; height: 44px; }
+    .win .inp .vb { position: absolute; right: 12px; top: 10px; width: 80px; height: 80px; border-radius: 50%; background: #3D83F7; }
+    .win .inp .vb i { position: absolute; top: 50%; width: 5px; border-radius: 3px; background: #FFFFFF; }
+    .ub { position: absolute; right: 32px; border-radius: 40px; background: #2F2F2F; font: 400 42px/56px 'Inter', sans-serif; color: #FFFFFF; padding: 22px 34px; white-space: nowrap; }
+    .rep { position: absolute; left: 40px; right: 56px; font: 400 42px/62px 'Inter', sans-serif; color: #FFFFFF; }
+    .acts { position: absolute; left: 40px; display: flex; gap: 30px; }
+    .acts svg { width: 34px; height: 34px; }
+    .rep .rw { opacity: 0; }
+    #s03-q { position: absolute; left: 540px; top: 852px; transform: translateX(-50%); border-radius: 40px; background: #2F2F2F; font: 400 42px/56px 'Inter', sans-serif; color: #FFFFFF; padding: 22px 34px; white-space: nowrap; }
+    .t3 { position: absolute; top: 842px; height: 120px; border-radius: 22px; background: #161B24; border: 2px solid #2A3140; font: 700 56px/116px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; white-space: nowrap; }
+    .id3 { position: absolute; top: 982px; text-align: center; font: 400 28px/32px 'JetBrains Mono', monospace; color: #38E1D3; }
+    .cut { position: absolute; top: 812px; width: 4px; height: 180px; margin-left: -2px; background: #FFB23E; box-shadow: 0 0 14px rgba(255,178,62,.8); transform-origin: 50% 0; }
+  </style>
+  <div id="s03-tokens-root" data-composition-id="s03-tokens" data-width="1080" data-height="1920" data-duration="2.4">
+    <div class="scn" id="s03-tokens-scn"><div class="bg"></div><div class="grid"></div>
+      <div class="cam" id="s03-tokens-cam">
+      <div class="t3" id="s03-t0" style="left:97px;width:149px">Why</div><div class="t3" id="s03-t1" style="left:258px;width:115px">is</div><div class="t3" id="s03-t2" style="left:385px;width:149px">the</div><div class="t3" id="s03-t3" style="left:546px;width:149px">sky</div><div class="t3" id="s03-t4" style="left:707px;width:182px">blue</div><div class="t3" id="s03-t5" style="left:901px;width:82px">?</div>
+      <div class="id3" id="s03-i0" style="left:97px;width:149px">10445</div><div class="id3" id="s03-i1" style="left:258px;width:115px">382</div><div class="id3" id="s03-i2" style="left:385px;width:149px">279</div><div class="id3" id="s03-i3" style="left:546px;width:149px">13180</div><div class="id3" id="s03-i4" style="left:707px;width:182px">6437</div><div class="id3" id="s03-i5" style="left:901px;width:82px">30</div>
+      <div class="cut" id="s03-k0" style="left:252px"></div><div class="cut" id="s03-k1" style="left:379px"></div><div class="cut" id="s03-k2" style="left:540px"></div><div class="cut" id="s03-k3" style="left:701px"></div><div class="cut" id="s03-k4" style="left:895px"></div>
+      <div id="s03-q">Why is the sky blue?</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+    const IN = (tl, sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 16, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: o.d ?? 0.32, ease: 'power3.out', stagger: o.s ?? 0.06 }, t);
+    const OUTF = (tl, sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d, ease: 'power2.in' }, t);
+    const Q = (s) => document.querySelector(s);
+    const tl = gsap.timeline({ paused: true });
+    
+    
+    gsap.set(['.t3', '.id3'], { opacity: 0 });
+    tl.to('#s03-q', { opacity: 0, duration: 0.25, ease: 'power2.in' }, 0.25);
+    tl.fromTo('#s03-k0', { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.12, ease: 'power3.out' }, 0.1);
+    tl.fromTo('#s03-k1', { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.12, ease: 'power3.out' }, 0.18);
+    tl.fromTo('#s03-k2', { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.12, ease: 'power3.out' }, 0.26);
+    tl.fromTo('#s03-k3', { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.12, ease: 'power3.out' }, 0.34);
+    tl.fromTo('#s03-k4', { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.12, ease: 'power3.out' }, 0.42);
+    tl.to('.cut', { opacity: 0, duration: 0.2, ease: 'power2.in' }, 0.75);
+    tl.fromTo('.t3', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.6)', stagger: 0.05 }, 0.35);
+    IN(tl, '.id3', 1.533, { s: 0.05 });
+    window.__timelines['s03-tokens'] = tl;
+    })();
+  </script>
+</template>

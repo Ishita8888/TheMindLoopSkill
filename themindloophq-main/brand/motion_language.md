@@ -1,5 +1,8 @@
 # The Mind Loop: motion language (proposal)
 
+> **Superseded in part by `house_style.md` (house style v3, December 2026).** Where they differ (layout bands, captions, emphasis colours, chat UI, closing shot, minimum text), `house_style.md` wins.
+
+
 All timings are multiples of one frame at 30 fps (1 frame = 0.0333 s) so they land cleanly. Everything must be a pure function of timeline time (no random values, no real-time clocks), as HyperFrames requires.
 
 ## 1. Character of the motion

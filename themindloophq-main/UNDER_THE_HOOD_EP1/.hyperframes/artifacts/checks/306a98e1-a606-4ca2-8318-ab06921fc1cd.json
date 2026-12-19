@@ -1,0 +1,1702 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 12,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s03-rib, .t3\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s03-rib, .t3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s03-tokens.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s10-ptr, #s10-lock, #s10-n\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s10-ptr, #s10-lock, #s10-n",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s10-scores.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s12-slb\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s12-slb",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s12-join.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s13-mat\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s13-mat",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s13-updated.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.2s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s13-gh\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s13-gh",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s13-updated.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP fromTo on \"#s13-mdl\" runs from 2.05s to 2.55s, past the composition's 2.43s data-duration, so the animation is cut off before finishing.",
+        "selector": "#s13-mdl",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s13-updated.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 2.43s, or extend the composition's data-duration to at least 2.55s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"__unresolved__\" runs from 2.2s to 2.55s, past the composition's 2.43s data-duration, so the animation is cut off before finishing.",
+        "selector": "__unresolved__",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s13-updated.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 2.43s, or extend the composition's data-duration to at least 2.55s."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s14-mdl\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s14-mdl",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s14-loop.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.15s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s14-comma, #s14-watch, #s14-the3, #s14-slc, #s14-sld, #s14-sle, #s14-slf, .mc\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s14-comma, #s14-watch, #s14-the3, #s14-slc, #s14-sld, #s14-sle, #s14-slf, .mc",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s14-loop.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s15-h2, #s15-pp, #s15-tx, #s15-il\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s15-h2, #s15-pp, #s15-tx, #s15-il",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s15-response.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \".nt\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": ".nt",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s15-response.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s16-mk, #s16-t, #s16-s, .sq\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s16-mk, #s16-t, #s16-s, .sq",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\nisht\\Desktop\\TheMindLoopSkill-master\\themindloophq-main\\UNDER_THE_HOOD_EP1\\compositions\\s16-close.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      }
+    ],
+    "filesScanned": 21
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 10,
+    "findings": [
+      {
+        "selector": "#hd-meta",
+        "dataAttributes": {},
+        "sourceFile": "compositions/header.html",
+        "bbox": {
+          "x": 96,
+          "y": 308.93,
+          "width": 461.19,
+          "height": 37
+        },
+        "time": 3.585,
+        "rect": {
+          "left": 96,
+          "top": 308.93,
+          "right": 557.19,
+          "bottom": 345.93,
+          "width": 461.19,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "· UNDER THE HOOD EPISODE 01",
+        "message": "<div> \"· UNDER THE HOOD EPISODE 01\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.585,
+        "lastSeen": 60.948,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          3.585,
+          10.756,
+          17.926,
+          25.096,
+          32.267,
+          39.437,
+          46.607,
+          53.778,
+          60.948
+        ]
+      },
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "4",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "64.533"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 208.3,
+          "y": 1541.01,
+          "width": 663.39,
+          "height": 172
+        },
+        "time": 3.585,
+        "rect": {
+          "left": 208.3,
+          "top": 1541.01,
+          "right": 871.69,
+          "bottom": 1713.01,
+          "width": 663.39,
+          "height": 172
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "But have you ever wondered how it actually comes",
+        "message": "<div> \"But have you ever wondered how it actually comes\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.585,
+        "lastSeen": 64.5,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          3.585,
+          10.756,
+          17.926,
+          25.096,
+          32.267,
+          39.437,
+          46.607,
+          53.778,
+          60.948,
+          64.5
+        ]
+      },
+      {
+        "selector": "#s10-cfloor",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-scores.html",
+        "bbox": {
+          "x": 686,
+          "y": 1019,
+          "width": 156,
+          "height": 69
+        },
+        "time": 39.437,
+        "rect": {
+          "left": 686,
+          "top": 1019,
+          "right": 842,
+          "bottom": 1088,
+          "width": 156,
+          "height": 69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FLOOR",
+        "message": "<div> \"FLOOR\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.437,
+        "lastSeen": 39.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.437
+        ]
+      },
+      {
+        "selector": "#s10-rl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-scores.html",
+        "bbox": {
+          "x": 197.27,
+          "y": 1149,
+          "width": 685.45,
+          "height": 37
+        },
+        "time": 39.437,
+        "rect": {
+          "left": 197.27,
+          "top": 1149,
+          "right": 882.72,
+          "bottom": 1186,
+          "width": 685.45,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RELATIVE LIKELIHOOD · ILLUSTRATIVE",
+        "message": "<div> \"RELATIVE LIKELIHOOD · ILLUSTRATIVE\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.437,
+        "lastSeen": 39.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.437
+        ]
+      },
+      {
+        "selector": "#s14-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s14-loop.html",
+        "bbox": {
+          "x": 803.23,
+          "y": 426,
+          "width": 124.83,
+          "height": 71
+        },
+        "time": 53.778,
+        "rect": {
+          "left": 803.23,
+          "top": 426,
+          "right": 928.06,
+          "bottom": 497,
+          "width": 124.83,
+          "height": 71
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ADD",
+        "message": "<span> \"ADD\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 53.778,
+        "lastSeen": 53.778,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          53.778
+        ]
+      },
+      {
+        "selector": "#s14-comma",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s14-loop.html",
+        "bbox": {
+          "x": 760.6,
+          "y": 980.48,
+          "width": 25.17,
+          "height": 55.65
+        },
+        "time": 53.778,
+        "rect": {
+          "left": 760.6,
+          "top": 980.48,
+          "right": 785.77,
+          "bottom": 1036.13,
+          "width": 25.17,
+          "height": 55.65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": ",",
+        "message": "<div> \",\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 53.778,
+        "lastSeen": 53.778,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          53.778
+        ]
+      },
+      {
+        "selector": "#s15-tx",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s15-response.html",
+        "bbox": {
+          "x": 160,
+          "y": 682,
+          "width": 630.72,
+          "height": 316
+        },
+        "time": 60.948,
+        "rect": {
+          "left": 160,
+          "top": 682,
+          "right": 790.72,
+          "bottom": 998,
+          "width": 630.72,
+          "height": 316
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "The cat sat on the mat, watching the afternoon s",
+        "message": "<div> \"The cat sat on the mat, watching the afternoon s\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 60.948,
+        "lastSeen": 60.948,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          60.948
+        ]
+      },
+      {
+        "selector": "#s16-t",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s16-close.html",
+        "bbox": {
+          "x": 203.78,
+          "y": 874,
+          "width": 672.42,
+          "height": 91
+        },
+        "time": 64.5,
+        "rect": {
+          "left": 203.78,
+          "top": 874,
+          "right": 876.2,
+          "bottom": 965,
+          "width": 672.42,
+          "height": 91
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "THE MIND LOOP",
+        "message": "<div> \"THE MIND LOOP\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 64.5,
+        "lastSeen": 64.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          64.5
+        ]
+      },
+      {
+        "selector": "span.b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s16-close.html",
+        "bbox": {
+          "x": 613.2,
+          "y": 986,
+          "width": 256,
+          "height": 43
+        },
+        "time": 64.5,
+        "rect": {
+          "left": 613.2,
+          "top": 986,
+          "right": 869.2,
+          "bottom": 1029,
+          "width": 256,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EPISODE 01",
+        "message": "<span> \"EPISODE 01\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 64.5,
+        "lastSeen": 64.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          64.5
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.21,
+        "selector": "#s03-t1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 360.09,
+          "top": 919,
+          "right": 412.91,
+          "bottom": 977,
+          "width": 52.82,
+          "height": 58
+        },
+        "containerSelector": "#s03-q",
+        "text": "is",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-tokens.html",
+        "bbox": {
+          "x": 360.09,
+          "y": 919,
+          "width": 52.82,
+          "height": 58
+        },
+        "firstSeen": 7.21,
+        "lastSeen": 7.21,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.21
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.21,
+        "selector": "#s03-t2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 444.89,
+          "top": 919,
+          "right": 524.09,
+          "bottom": 977,
+          "width": 79.2,
+          "height": 58
+        },
+        "containerSelector": "#s03-q",
+        "text": "the",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-tokens.html",
+        "bbox": {
+          "x": 444.89,
+          "y": 919,
+          "width": 79.2,
+          "height": 58
+        },
+        "firstSeen": 7.21,
+        "lastSeen": 7.21,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.21
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.21,
+        "selector": "#s03-t3",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 555.89,
+          "top": 919,
+          "right": 635.09,
+          "bottom": 977,
+          "width": 79.2,
+          "height": 58
+        },
+        "containerSelector": "#s03-q",
+        "text": "sky",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-tokens.html",
+        "bbox": {
+          "x": 555.89,
+          "y": 919,
+          "width": 79.2,
+          "height": 58
+        },
+        "firstSeen": 7.21,
+        "lastSeen": 7.21,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.21
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.21,
+        "selector": "#s03-t4",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 667.19,
+          "top": 919,
+          "right": 772.8,
+          "bottom": 977,
+          "width": 105.61,
+          "height": 58
+        },
+        "containerSelector": "#s03-q",
+        "text": "blue",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-tokens.html",
+        "bbox": {
+          "x": 667.19,
+          "y": 919,
+          "width": 105.61,
+          "height": 58
+        },
+        "firstSeen": 7.21,
+        "lastSeen": 7.21,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.21
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 17.926,
+        "selector": "#s05-rows",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 134,
+          "top": 582,
+          "right": 890,
+          "bottom": 1282,
+          "width": 756,
+          "height": 700
+        },
+        "containerSelector": "#s05-pan",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 132,
+          "top": 580,
+          "right": 888,
+          "bottom": 1040,
+          "width": 756,
+          "height": 460
+        },
+        "overflow": {
+          "bottom": 242
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-training.html",
+        "bbox": {
+          "x": 134,
+          "y": 582,
+          "width": 756,
+          "height": 700
+        },
+        "firstSeen": 17.926,
+        "lastSeen": 17.926,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.926
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 19.108,
+        "selector": "#s05-w3",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 676.8,
+          "top": 933.2,
+          "right": 763.2,
+          "bottom": 981.2,
+          "width": 86.4,
+          "height": 48
+        },
+        "containerSelector": "#s05-o3",
+        "text": "many",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-training.html",
+        "bbox": {
+          "x": 676.8,
+          "y": 933.2,
+          "width": 86.4,
+          "height": 48
+        },
+        "firstSeen": 19.108,
+        "lastSeen": 19.108,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.108
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 45.065,
+        "selector": "#s11-csofa",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 477.59,
+          "top": 1019,
+          "right": 602.41,
+          "bottom": 1088,
+          "width": 124.82,
+          "height": 69
+        },
+        "containerSelector": "#s11-cmat",
+        "text": "SOFA",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s11-select.html",
+        "bbox": {
+          "x": 477.59,
+          "y": 1019,
+          "width": 124.82,
+          "height": 69
+        },
+        "firstSeen": 45.065,
+        "lastSeen": 45.065,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.065
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 45.425,
+        "selector": "#s11-sla",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600.39,
+          "top": 779,
+          "right": 631.59,
+          "bottom": 848,
+          "width": 31.2,
+          "height": 69
+        },
+        "containerSelector": "#s11-cmat",
+        "text": "…",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s11-select.html",
+        "bbox": {
+          "x": 600.39,
+          "y": 779,
+          "width": 31.2,
+          "height": 69
+        },
+        "firstSeen": 45.425,
+        "lastSeen": 45.425,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.425
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 55.159,
+        "selector": "#s14-watch",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 262.33,
+          "top": 911.52,
+          "right": 503.48,
+          "bottom": 978.18,
+          "width": 241.15,
+          "height": 66.66
+        },
+        "containerSelector": "#s14-sld",
+        "text": "WATCHING",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s14-loop.html",
+        "bbox": {
+          "x": 262.33,
+          "y": 911.52,
+          "width": 241.15,
+          "height": 66.66
+        },
+        "firstSeen": 55.159,
+        "lastSeen": 55.159,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          55.159
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 56.241,
+        "selector": "#s14-the3",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 570.5,
+          "top": 896.66,
+          "right": 663.48,
+          "bottom": 965.19,
+          "width": 92.98,
+          "height": 68.53
+        },
+        "containerSelector": "#s14-sle",
+        "text": "THE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s14-loop.html",
+        "bbox": {
+          "x": 570.5,
+          "y": 896.66,
+          "width": 92.98,
+          "height": 68.53
+        },
+        "firstSeen": 56.241,
+        "lastSeen": 56.241,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          56.241
+        ]
+      }
+    ],
+    "duration": 64.533,
+    "samples": [
+      3.585,
+      10.756,
+      17.926,
+      25.096,
+      32.267,
+      39.437,
+      46.607,
+      53.778,
+      60.948,
+      64.5
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 19,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.585,
+      17.926,
+      32.267,
+      46.607,
+      60.948
+    ],
+    "checked": 65,
+    "passed": 65
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 65 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"6 TOKENS · ILLUSTRATIVE\" (3 words) is on screen 0.63 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "6 TOKENS · ILLUSTRATIVE",
+        "selector": "#s03-n",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-tokens.html",
+        "bbox": {
+          "x": 308.16,
+          "y": 1051.76,
+          "width": 463.6799999999999,
+          "height": 37
+        },
+        "time": 8.87,
+        "words": 3,
+        "seconds": 0.632,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 8.613,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.738,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.862,
+            "opacity": 0.2,
+            "heightPx": 37
+          },
+          {
+            "time": 8.987,
+            "opacity": 0.94,
+            "heightPx": 37
+          },
+          {
+            "time": 9.112,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 9.237,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 9.362,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 9.486,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 9.611,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.736,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.861,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ILLUSTRATIVE · REAL SPLITS VARY BY MODEL\" (6 words) is on screen 0.97 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ILLUSTRATIVE · REAL SPLITS VARY BY MODEL",
+        "selector": "#s04-n",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-token-kinds.html",
+        "bbox": {
+          "x": 136.8,
+          "y": 1109.76,
+          "width": 806.4000000000001,
+          "height": 37
+        },
+        "time": 13.372,
+        "words": 6,
+        "seconds": 0.968,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 13.106,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.231,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.356,
+            "opacity": 0.2,
+            "heightPx": 37
+          },
+          {
+            "time": 13.481,
+            "opacity": 0.94,
+            "heightPx": 37
+          },
+          {
+            "time": 13.606,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 13.73,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 13.855,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 13.98,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 14.105,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 14.23,
+            "opacity": 0.96,
+            "heightPx": 37
+          },
+          {
+            "time": 14.355,
+            "opacity": 0.35,
+            "heightPx": 37
+          },
+          {
+            "time": 14.479,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.604,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"the cat drank\" (3 words) is on screen 0.87 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "the cat drank",
+        "selector": "#s05-r4 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-training.html",
+        "bbox": {
+          "x": 170.09,
+          "y": 990.4,
+          "width": 280.80999999999995,
+          "height": 48.000000000000114
+        },
+        "time": 19.535,
+        "words": 3,
+        "seconds": 0.866,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 19.223,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.472,
+            "opacity": 0.94,
+            "heightPx": 15
+          },
+          {
+            "time": 19.597,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 19.722,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 19.847,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 19.972,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 20.096,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 20.221,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 20.346,
+            "opacity": 1,
+            "heightPx": 48
+          },
+          {
+            "time": 20.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.596,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.72,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"TRAINING HAPPENS BEFORE YOU CHAT\" (5 words) is on screen 1.30 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "TRAINING HAPPENS BEFORE YOU CHAT",
+        "selector": "#s06-n > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-patterns.html",
+        "bbox": {
+          "x": 237.39,
+          "y": 1083.42,
+          "width": 627.2,
+          "height": 37
+        },
+        "time": 22.335,
+        "words": 5,
+        "seconds": 1.303,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 21.969,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.094,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.218,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.343,
+            "opacity": 0.63,
+            "heightPx": 37
+          },
+          {
+            "time": 22.468,
+            "opacity": 0.99,
+            "heightPx": 37
+          },
+          {
+            "time": 22.593,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 22.718,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 23.217,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 23.342,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 23.467,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 23.591,
+            "opacity": 0.88,
+            "heightPx": 37
+          },
+          {
+            "time": 23.716,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.841,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.966,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ALL OF IT IS CONTEXT\" (5 words) is on screen 1.00 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ALL OF IT IS CONTEXT",
+        "selector": "#s08-cl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08-context.html",
+        "bbox": {
+          "x": 236,
+          "y": 902.24,
+          "width": 403.22,
+          "height": 37
+        },
+        "time": 29.536,
+        "words": 5,
+        "seconds": 0.998,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 29.208,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.333,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.458,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.583,
+            "opacity": 0.73,
+            "heightPx": 37
+          },
+          {
+            "time": 29.708,
+            "opacity": 0.99,
+            "heightPx": 37
+          },
+          {
+            "time": 29.832,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 29.957,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 30.082,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 30.207,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 30.332,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 30.457,
+            "opacity": 0.94,
+            "heightPx": 37
+          },
+          {
+            "time": 30.581,
+            "opacity": 0.18,
+            "heightPx": 37
+          },
+          {
+            "time": 30.706,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.831,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"THE CAT SAT ON THE MAT\" (6 words) is on screen 0.59 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "THE CAT SAT ON THE MAT",
+        "selector": "#s13-gh",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s13-updated.html",
+        "bbox": {
+          "x": 290.89,
+          "y": 752.97,
+          "width": 370.19999999999993,
+          "height": 37.059999999999945
+        },
+        "time": 51.707,
+        "words": 6,
+        "seconds": 0.593,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 51.427,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51.552,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 51.676,
+            "opacity": 0.23,
+            "heightPx": 40
+          },
+          {
+            "time": 51.801,
+            "opacity": 0.98,
+            "heightPx": 37
+          },
+          {
+            "time": 51.926,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 52.051,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 52.176,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 52.3,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 52.425,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 52.55,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"THE MIND LOOP\" (3 words) is on screen 0.96 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "THE MIND LOOP",
+        "selector": "#s16-t",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s16-close.html",
+        "bbox": {
+          "x": 203.78,
+          "y": 875.76,
+          "width": 672.42,
+          "height": 91
+        },
+        "time": 63.573,
+        "words": 3,
+        "seconds": 0.964,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 63.285,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.41,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.534,
+            "opacity": 0.33,
+            "heightPx": 91
+          },
+          {
+            "time": 63.659,
+            "opacity": 0.85,
+            "heightPx": 91
+          },
+          {
+            "time": 63.784,
+            "opacity": 1,
+            "heightPx": 91
+          },
+          {
+            "time": 63.909,
+            "opacity": 1,
+            "heightPx": 91
+          },
+          {
+            "time": 64.034,
+            "opacity": 1,
+            "heightPx": 91
+          },
+          {
+            "time": 64.159,
+            "opacity": 1,
+            "heightPx": 91
+          },
+          {
+            "time": 64.283,
+            "opacity": 1,
+            "heightPx": 91
+          },
+          {
+            "time": 64.408,
+            "opacity": 1,
+            "heightPx": 91
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"UNDER THE HOOD\" (3 words) is on screen 0.77 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "UNDER THE HOOD",
+        "selector": "span.a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s16-close.html",
+        "bbox": {
+          "x": 210.8,
+          "y": 990.39,
+          "width": 358.40000000000003,
+          "height": 42.999999999999886
+        },
+        "time": 63.768,
+        "words": 3,
+        "seconds": 0.769,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 63.41,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.534,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.659,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.784,
+            "opacity": 0.63,
+            "heightPx": 43
+          },
+          {
+            "time": 63.909,
+            "opacity": 0.99,
+            "heightPx": 43
+          },
+          {
+            "time": 64.034,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 64.159,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 64.283,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 64.408,
+            "opacity": 1,
+            "heightPx": 43
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"EPISODE 01\" (2 words) is on screen 0.77 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "EPISODE 01",
+        "selector": "span.b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s16-close.html",
+        "bbox": {
+          "x": 613.2,
+          "y": 990.39,
+          "width": 256,
+          "height": 42.999999999999886
+        },
+        "time": 63.768,
+        "words": 2,
+        "seconds": 0.769,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 63.41,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.534,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.659,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.784,
+            "opacity": 0.63,
+            "heightPx": 43
+          },
+          {
+            "time": 63.909,
+            "opacity": 0.99,
+            "heightPx": 43
+          },
+          {
+            "time": 64.034,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 64.159,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 64.283,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 64.408,
+            "opacity": 1,
+            "heightPx": 43
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 517
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    /* Reusable episode lockup for every Mind Loop episode (series default: Series name): series, episode number, title. Values come from the host's data-variable-values in index.html. */
+    #root { position: absolute; inset: 0; pointer-events: none; color: #F4F1EA; --cyan: #38E1D3; --paper: #F4F1EA; --fog: #8E97A8; --slate: #2A3140; }
+    #tl-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 10px; background: transparent; }
+    #tl-wrap { position: absolute; left: 72px; top: 722px; width: 936px; }
+    #tl-meta { display: flex; align-items: center; gap: 22px; height: 44px; white-space: nowrap; }
+    #tl-bar { width: 6px; height: 44px; border-radius: 3px; background: var(--cyan); box-shadow: 0 0 18px rgba(56,225,211,.55); transform-origin: 50% 0; }
+    #tl-series { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 36px; color: var(--cyan); }
+    #tl-ep { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 36px; color: var(--fog); }
+    #tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fog); }
+    #tl-title { margin-top: 32px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 108px; line-height: 112px; letter-spacing: -.025em; }
+    #tl-title .w { display: inline-block; white-space: nowrap; margin-right: 26px; }
+    #tl-title .em { color: var(--cyan); }
+    #tl-sweep { position: absolute; left: 0; top: 0; width: 140px; height: 100%; background: linear-gradient(100deg, transparent, rgba(244,241,234,.28) 50%, transparent); mix-blend-mode: screen; opacity: 0; }
+    #tl-tw { position: relative; margin-top: 26px; overflow: hidden; }
+  </style>
+  <div id="root" data-composition-id="title-lockup" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"series","type":"string","label":"Series","default":"Series name"},{"id":"episode","type":"string","label":"Episode","default":"Episode NN"},{"id":"title","type":"string","label":"Episode title","default":"Episode title as a question?"},{"id":"emphasis","type":"string","label":"Word to emphasise (colour only)","default":"QUESTION"}]'>
+    <div id="tl-scrim"></div>
+    <div id="tl-wrap">
+      <div id="tl-meta"><div id="tl-bar"></div><span id="tl-series" data-var-text="series">Series name</span><i id="tl-dot"></i><span id="tl-ep" data-var-text="episode">Episode NN</span></div>
+      <div id="tl-tw"><div id="tl-title"></div><div id="tl-sweep"></div></div>
+    </div>
+  </div>
+  <script>
+    // Build title words from the variables (deterministic). Falls back to defaults.
+    const v = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+    const title = (v && v.title) || 'Episode title as a question?';
+    const emph = ((v && v.emphasis) || 'QUESTION').toUpperCase();
+    const host = document.getElementById('tl-title');
+    title.split(' ').forEach((w) => {
+      const s = document.createElement('span'); s.className = 'w' + (w.replace(/[^A-Z0-9]/gi, '').toUpperCase() === emph ? ' em' : ''); s.textContent = w; host.appendChild(s);
+    });
+    const words = host.querySelectorAll('.w');
+    const tl = gsap.timeline({ paused: true });
+    // appears 0.35 s in so the spoken hook is never delayed; leaves as the compact header takes over
+    // on screen from frame 0 (the first frame is the thumbnail on Instagram and YouTube); a slow settle gives it life
+    tl.fromTo('#tl-wrap', { scale: 1.04, transformOrigin: '0% 50%' }, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0)
+      .fromTo(words, { y: 6 }, { y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.04 }, 0)
+      .fromTo('#tl-sweep', { x: -160 }, { x: 900, opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 1.9)
+      .to('#tl-sweep', { opacity: 0, duration: 0.05, ease: 'none' }, 2.85)
+      .to('#tl-wrap', { opacity: 0, y: -24, duration: 0.4, ease: 'power2.in' }, 2.9)
+      .to('#tl-scrim', { opacity: 0, duration: 0.4, ease: 'power2.in' }, 2.9);
+    window.__timelines['title-lockup'] = tl;
+  </script>
+</template>
