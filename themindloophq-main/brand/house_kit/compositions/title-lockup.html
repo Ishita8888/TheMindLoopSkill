@@ -17,7 +17,7 @@
     #tl-title .w { display: inline-block; white-space: nowrap; margin-right: 26px; }
     #tl-title .em { color: var(--cyan); }
     #tl-sweep { position: absolute; left: 0; top: 0; width: 140px; height: 100%; background: linear-gradient(100deg, transparent, rgba(244,241,234,.28) 50%, transparent); mix-blend-mode: screen; opacity: 0; }
-    #tl-tw { position: relative; margin-top: 26px; overflow: hidden; }
+    #tl-tw { position: relative; margin-top: 26px; padding-bottom: 26px; overflow: hidden; } /* padding: room for descenders on the last line */
   </style>
   <div id="root" data-composition-id="title-lockup" data-width="1080" data-height="1920"
        data-composition-variables='[{"id":"series","type":"string","label":"Series","default":"Series name"},{"id":"episode","type":"string","label":"Episode","default":"Episode NN"},{"id":"title","type":"string","label":"Episode title","default":"Episode title as a question?"},{"id":"emphasis","type":"string","label":"Word to emphasise (colour only)","default":"QUESTION"}]'>
@@ -42,7 +42,7 @@
     // on screen from frame 0 (the first frame is the thumbnail on Instagram and YouTube); a slow settle gives it life
     tl.fromTo('#tl-wrap', { scale: 1.04, transformOrigin: '0% 50%' }, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0)
       .fromTo(words, { y: 6 }, { y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.04 }, 0)
-      .fromTo('#tl-sweep', { x: -160 }, { x: 900, opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 1.9)
+      .fromTo('#tl-sweep', { x: -160 }, { x: 940, opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 1.9)
       .to('#tl-sweep', { opacity: 0, duration: 0.05, ease: 'none' }, 2.85)
       .to('#tl-wrap', { opacity: 0, y: -24, duration: 0.4, ease: 'power2.in' }, 2.9)
       .to('#tl-scrim', { opacity: 0, duration: 0.4, ease: 'power2.in' }, 2.9);

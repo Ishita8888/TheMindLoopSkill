@@ -140,15 +140,18 @@ function phrases(WORDS) {
   if (cl.length) clauses.push(cl);
   const chars = (ws) => ws.reduce((n, x) => n + x.w.length, 0) + ws.length - 1;
   clauses.forEach((ws) => {
+    let lone = null; // fallback when a lone word can't be avoided
     for (let k = 1; k <= ws.length; k++) {
       let best = null;
       const rec = (start, left, acc) => {
-        if (left === 1) { const p = ws.slice(start); if (p.length <= 4 && chars(p) <= 22) { const parts = [...acc, p]; const sc = Math.max(...parts.map(chars)) - Math.min(...parts.map(chars)); if (!best || sc < best.sc) best = { parts, sc }; } return; }
+        if (left === 1) { const p = ws.slice(start); if (p.length <= 4 && chars(p) <= 22) { const parts = [...acc, p]; const sc = Math.max(...parts.map(chars)) - Math.min(...parts.map(chars)) + (ws.length > 1 ? 100 * parts.filter((q) => q.length === 1).length : 0); /* no lone words */ if (!best || sc < best.sc) best = { parts, sc }; } return; }
         for (let e = start + 1; e <= ws.length - left + 1; e++) { const p = ws.slice(start, e); if (p.length <= 4 && chars(p) <= 22) rec(e, left - 1, [...acc, p]); }
       };
       rec(0, k, []);
-      if (best) { PH.push(...best.parts); return; }
+      if (best && best.sc < 100) { PH.push(...best.parts); return; }
+      if (best && (!lone || best.sc < lone.sc)) lone = best;
     }
+    if (lone) { PH.push(...lone.parts); return; }
     PH.push(ws); // a single over-long word: show it alone
   });
   return PH;

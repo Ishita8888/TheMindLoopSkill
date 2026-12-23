@@ -1,0 +1,259 @@
+# THE MIND LOOP
+## UNDER THE HOOD — EPISODE 02
+### How Does AI Generate Images Just From Text?
+
+**Format:** Vertical 9:16  
+**Target duration:** 65–70 seconds  
+**Style:** Cinematic technology mini-documentary  
+**Storytelling approach:** A continuous visual journey following one text prompt as it becomes a numerical representation, guides an image-generation process, and eventually emerges as a finished image.
+
+---
+
+# PART 1 — CREATIVE DIRECTION
+
+## 1. Central storytelling concept
+
+The entire video revolves around one question:
+
+**A few words enter the system. A completely new image comes out. What happens in between?**
+
+Rather than jumping between unrelated AI visuals, we follow the same bookstore prompt throughout the video.
+
+The viewer experiences the process step by step:
+
+1. A text prompt is introduced.
+2. Its words are converted into numerical representations.
+3. The model uses relationships learned during training to connect language with visual patterns.
+4. A diffusion-based image generator starts with random noise.
+5. The prompt guides the progressive refinement of that noise.
+6. The completed bookstore image emerges.
+
+The bookstore remains the visual anchor throughout. Its complete appearance should not be revealed until the generation sequence has progressed.
+
+## 2. Core takeaway
+
+AI image generation isn't simply a matter of finding a photograph that matches your description.
+
+In diffusion-based image generation, a model starts with random noise and progressively refines it, using the text prompt as guidance, until a new image emerges.
+
+The viewer should understand this process intuitively, without needing to know the mathematics behind it.
+
+## 3. Narrative progression
+
+| Stage | Storytelling purpose | Visual experience |
+|---|---|---|
+| Curiosity | Establish the question | AI-generated images appear before the viewer |
+| Example | Give viewers something concrete to follow | The bookstore prompt is introduced |
+| Interpretation | Explain how text enters the model | Words transform into numerical representations |
+| Learning | Explain where visual associations come from | Language concepts connect to visual features |
+| Generation | Introduce diffusion | The screen fills with random visual noise |
+| Transformation | Explain the main mechanism | Noise progressively becomes the bookstore |
+| Payoff | Complete the explanation | The finished image is revealed |
+
+## 4. Most important visual reveal
+
+The transformation from random noise to the completed bookstore image.
+
+This should not be presented as a quick before-and-after comparison.
+
+It should feel like the viewer is witnessing an image being created.
+
+The transformation should progress through distinct visual stages:
+
+- Completely unstructured visual noise.
+- Subtle tonal regions beginning to appear.
+- A vague architectural silhouette.
+- The storefront and surrounding street becoming recognisable.
+- The bicycle, books and window lighting taking shape.
+- Colours, reflections, textures and finer details becoming clear.
+- The fully rendered bookstore image.
+
+Each stage should visibly build upon the previous one.
+
+---
+
+# PART 2 — SCENE-BY-SCENE STORYBOARD
+
+**Note:** Scene durations are estimates. The actual timing should be adjusted to the recorded voiceover, preserving natural pauses and narration. The voiceover text below must remain unchanged.
+
+| Scene | Approx. Duration | Exact Voiceover | Visual Concept & Detailed Description | Visual Progression | Narrative Purpose | Continuity |
+|---|---|---|---|---|---|---|
+| 01 | 5 sec | "Everyone's generating images with ChatGPT, Gemini and other AI tools." | Open in a dark, minimal digital environment. Several small AI-generated image thumbnails materialise one after another. Each shows a distinctly different visual subject. They float briefly in a controlled arrangement, creating the impression that images are being generated everywhere. | Individual image previews appear, expand slightly and settle into a floating gallery. | Establish the familiarity and popularity of AI image generation. | The thumbnails gradually recede, leaving an empty central space for the question. |
+| 02 | 5 sec | "But do you know what actually happens after you type a prompt and hit Generate?" | A clean prompt interface of chatGPT appears in the centre. A text field is populated, followed by a visible Generate action. As it is triggered, the interface begins dissolving, revealing a deeper digital environment underneath. | Text appears, Generate is activated, and the interface transitions into the next scene. | Create curiosity about the hidden process behind the familiar action. | The prompt interface becomes the starting point for the specific bookstore example. |
+| 03 | 7 sec | "Let's take an example. We ask AI to generate: 'A small bookstore on a rainy evening, warm light glowing through its windows, books stacked outside, and a bicycle by the entrance.'" | Display the complete bookstore prompt in a cinematic text interface. As the sentence is read, individual phrases receive subtle visual emphasis. Small visual hints appear around the prompt: a storefront outline, warm window glow, rain streaks, a stack of books and a bicycle silhouette. These remain fragments, not a completed image. | The prompt builds line by line. Each descriptive phrase briefly activates its corresponding visual hint. All elements then return to the central text. | Introduce the example that will carry the entire explanation. | Maintain the exact same bookstore description and visual elements throughout the video. |
+| 04 | 3 sec | "So, what happens first?" | The prompt remains suspended in the centre. The surrounding environment becomes quiet. A subtle camera push moves towards the text, and individual words begin separating from the sentence. | The sentence breaks into individual words and meaningful groups. | Create a clear transition from the example into the explanation. | The separated words become the input to the next visual process. |
+| 05 | 5 sec | "The AI converts your words into numbers that capture their meaning and relationships." | Show the individual words being transformed into compact numerical sequences. Words such as "bookstore", "rainy", "warm light" and "bicycle" become structured numerical representations. Show subtle connections between related representations rather than displaying isolated random numbers. | Text characters gradually dissolve into numerical sequences. These arrange themselves into an organised digital structure, with subtle connecting lines between related groups. | Explain text encoding in a visually intuitive way. | The numerical representations remain visible and become the starting point for showing learned associations. |
+| 06 | 8 sec | "During training, it learns how words connect to visual patterns, like what a bookstore looks like or how light reflects on a wet street." | Transition into a visual relationship map. The numerical representation of "bookstore" connects to a storefront, shelves and books. "Rainy evening" connects to droplets, wet pavement and reflections. "Warm light" connects to glowing windows and illuminated surfaces. These should appear as visual features emerging from the numerical concepts, not as separate stock photographs. | The words and their representations activate corresponding visual elements. Related concepts gradually form a connected visual network. Different visual associations begin to coexist in one coherent scene. | Explain how training gives the model associations between language and visual patterns. | The connected visual concepts gradually converge towards one central image space. |
+| 07 | 5 sec | "Now, in a diffusion-based image generator, the process starts with random noise." | The connected visual elements disappear. The entire central image space fills with dense, constantly changing visual noise. It should resemble an image made of countless random pixel-like patterns, with no recognisable objects or composition. The noise occupies almost the entire frame. | A blank image area is rapidly replaced by dense random noise. It flickers and shifts without revealing any recognisable structure. | Introduce the starting point of diffusion-based image generation. | The noise-filled image becomes the same image canvas that will progressively transform in the following scenes. |
+| 08 | 7 sec | "Using your prompt as guidance, the model repeatedly predicts and removes noise from the image." | Keep the noisy image as the main subject. The original prompt appears as a small, persistent reference element alongside it. Show successive refinement passes across the image. With every pass, some chaotic visual information disappears and more organised tonal regions begin to form. Avoid showing a magical beam or the prompt physically assembling objects. | The noise changes through several visible refinement stages. The image becomes less chaotic, with broad regions of light and darkness beginning to emerge. | Explain the central diffusion mechanism: repeated denoising guided by the prompt. | This begins one continuous transformation. Do not replace the image canvas between stages. |
+| 09 | 6 sec | "Gradually, random patterns become shapes. Objects emerge, colours appear, and details become clearer." | The transformation becomes much more visible. A broad rectangular storefront silhouette starts emerging. The street and surrounding environment become distinguishable. A warm area appears where the bookstore windows will be. The bicycle and book stacks gradually become recognisable. | Move from vague tonal regions to clear silhouettes, then recognisable objects. Introduce colour gradually, followed by stronger lighting and surface details. | Make the abstract process understandable through tangible visual changes. | Every newly visible object must occupy the same position it will have in the completed image. |
+| 10 | 4 sec | "Until that noise transforms into an image matching your description." | The remaining visual noise disappears. The storefront becomes fully formed. The warm window glow illuminates the rainy pavement. The books outside and bicycle by the entrance become clearly visible. The camera slowly pulls back to reveal the complete composition. | Final noise disappears, textures sharpen, reflections become visible and the finished composition settles into place. | Deliver the main visual payoff. | The completed image must match the original prompt and remain consistent with the preceding transformation. |
+| 11 | 9 sec | "The AI isn't searching for an existing photograph. It's generating something new using patterns learned during training." | Hold on the completed bookstore image. Subtly reveal the distinction between the generated image and conventional photograph search. A few faint search-result-like image tiles can briefly appear behind the finished image and fade away. The generated bookstore remains in the foreground, emphasising that this is a newly created composition rather than a retrieved photograph. | The completed image remains stable while the background comparison fades. The camera slowly moves closer to the finished scene, drawing attention to its details. | Reinforce the final takeaway and correct the misconception that AI simply searches for existing pictures. | End with the same finished image that emerged from the noise. Allow the final frame to breathe before the channel ending. |
+
+---
+
+# PART 3 — CRITICAL VISUAL SEQUENCES
+
+These three sequences deserve particular attention during production. They carry the actual educational explanation and should be more carefully developed than the transitional scenes.
+
+## Sequence 1: Text prompt → numerical representation
+
+**Scenes 03–05 | Approx. 15 seconds**
+
+### What the viewer should understand
+
+The AI does not process the prompt as ordinary written sentences in the same way a human reads them. The text is encoded into numerical representations that capture information about words and their relationships.
+
+### Visual execution
+
+1. Begin with the complete bookstore prompt displayed clearly.
+2. Highlight the descriptive phrases individually.
+3. Let the sentence separate into meaningful word groups.
+4. Transform the words into numerical sequences.
+5. Arrange those numerical representations into a structured visual composition.
+6. Show subtle connections between related representations.
+
+### Important visual direction
+
+Avoid simply replacing each word with a random string of numbers.
+
+The transformation should communicate that text has been converted into a structured representation that a model can process.
+
+Do not imply that the model literally stores one fixed number for each word or that these representations are simple dictionary lookups.
+
+---
+
+## Sequence 2: Language → learned visual patterns
+
+**Scene 06 | Approx. 8 seconds**
+
+### What the viewer should understand
+
+The model has learned associations between language and visual features through training.
+
+For example:
+
+- Bookstore → storefronts, books, shelves and interiors.
+- Rainy evening → rain, darker surroundings and wet surfaces.
+- Warm light → glowing windows and illuminated areas.
+
+### Visual execution
+
+1. Bring the numerical representation of "bookstore" into focus.
+2. Allow related visual features to emerge around it.
+3. Introduce the "rainy evening" concept, revealing rain and wet pavement.
+4. Introduce "warm light", revealing illuminated windows and reflections.
+5. Let the different concepts connect into a coherent visual scene.
+
+### Important visual direction
+
+This should feel like a visual explanation of learned associations, not a literal depiction of the model opening a library of photographs.
+
+The visual elements are explanatory representations of what the model has learned, not a claim that it retrieves individual training photographs and assembles them.
+
+---
+
+## Sequence 3: Random noise → final image
+
+**Scenes 07–10 | Approx. 22 seconds**
+
+**THE MOST IMPORTANT SEQUENCE IN THE VIDEO**
+
+This is where the viewer should experience the actual transformation.
+
+### Stage 1 — Completely random noise
+
+- Fill the image canvas with dense, chaotic visual noise.
+- There should be no identifiable storefront, bicycle, books or lighting.
+- Keep the noise dynamic rather than showing a static grain texture.
+
+### Stage 2 — Early refinement
+
+- Broad light and dark regions begin to form.
+- The image is still largely unrecognisable.
+- Some areas become less chaotic than others.
+
+### Stage 3 — Structure begins to emerge
+
+- A vague rectangular storefront silhouette becomes visible.
+- The street begins to separate from the background.
+- A warm region starts appearing where the windows will eventually be.
+
+### Stage 4 — Objects become recognisable
+
+- The storefront becomes distinguishable.
+- The bicycle silhouette starts taking shape.
+- Books become visible outside the entrance.
+- The rainy environment becomes clearer.
+
+### Stage 5 — Colour and detail
+
+- Warm window lighting becomes more defined.
+- Wet pavement and reflections become visible.
+- The bicycle gains its frame and wheels.
+- The books gain individual shapes and colours.
+- The surrounding environment becomes coherent.
+
+### Stage 6 — Final reveal
+
+- Remaining noise disappears.
+- The composition becomes crisp and complete.
+- The camera pulls back to reveal the full image.
+- Hold the finished image long enough for the viewer to appreciate the transformation.
+
+### Critical continuity rule
+
+The final bookstore must be the same composition that emerged throughout the sequence.
+
+Do not show one random noisy image and then cut to an unrelated finished bookstore.
+
+The entire sequence should communicate one image gradually being refined.
+
+---
+
+# PART 4 — FINAL VALIDATION
+
+## Storytelling checklist
+
+- [x] Opening establishes the question and gives viewers a reason to continue.
+- [x] The bookstore prompt is introduced as the central example.
+- [x] Text-to-number conversion is explained visually.
+- [x] The role of learned language-to-visual associations is covered.
+- [x] Diffusion-based generation is introduced accurately.
+- [x] Random noise is clearly shown as the starting point.
+- [x] The prompt's guidance during denoising is explained.
+- [x] The progressive noise-to-image transformation receives substantial screen time.
+- [x] The finished image matches the original prompt.
+- [x] The closing reinforces that the image is generated rather than simply retrieved.
+
+## Scientific accuracy checklist
+
+- The explanation is specifically about diffusion-based image generators, not every possible AI image-generation architecture.
+- Text is converted into numerical representations.
+- Training helps the model learn relationships between language and visual features.
+- Generation starts with random noise in the described diffusion process.
+- The model progressively predicts and removes noise, guided by the prompt.
+- The final image is generated through this refinement process.
+- The visuals must not imply that the model simply searches for and combines existing photographs.
+
+## Production checklist
+
+- [ ] Match scene boundaries to the actual voiceover recording.
+- [ ] Keep the full video within the intended 65–70-second range.
+- [ ] Avoid rushing narration to meet the duration target.
+- [ ] Give the random-noise transformation enough uninterrupted screen time.
+- [ ] Maintain visual continuity across the same bookstore composition.
+- [ ] Ensure all important elements remain comfortably inside the 9:16 safe area.
+- [ ] Keep the final image on screen long enough to register as the payoff.
+
+## Final creative direction
+
+The video should feel like we're taking the viewer inside a process they normally never see.
+
+Start with something familiar: typing a prompt.
+
+Move into something unfamiliar: numerical representations, learned visual relationships and random noise.
+
+Then deliver something satisfying: watching that noise gradually become the exact scene described in the prompt.
+
+**The central visual message: A picture doesn't simply appear after you type a few words. There's an entire generation process happening in between.**

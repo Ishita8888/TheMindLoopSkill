@@ -1,0 +1,92 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 100 900; src: url('assets/fonts/Outfit-Variable.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+    .cam { position: absolute; inset: 0; }
+    .scn { position: absolute; inset: 0; overflow: hidden; color: #F4F1EA; font-family: 'Inter', sans-serif; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(1100px 900px at 50% 52%, rgba(30,36,48,.55) 0%, rgba(10,12,16,0) 70%), #0A0C10; }
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(244,241,234,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.03) 1px, transparent 1px); background-size: 60px 60px; background-position: 0 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 92%); }
+    .panel { position: absolute; background: #12161D; border: 2px solid #252C39; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    .cm { position: absolute; width: 40px; height: 40px; border-color: #FFB23E; border-style: solid; border-width: 0; filter: drop-shadow(0 0 8px rgba(255,178,62,.55)); }
+    .cm.tl { left: 0; top: 0; border-left-width: 6px; border-top-width: 6px; }
+    .cm.tr { right: 0; top: 0; border-right-width: 6px; border-top-width: 6px; }
+    .cm.bl { left: 0; bottom: 0; border-left-width: 6px; border-bottom-width: 6px; }
+    .cm.br { right: 0; bottom: 0; border-right-width: 6px; border-bottom-width: 6px; }
+    .lock { position: absolute; }
+    .tk { position: absolute; height: 120px; border-radius: 22px; background: #161B24; border: 2px solid #2A3140; font: 700 76px/116px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; white-space: nowrap; }
+    .tk.sel { border-color: #38E1D3; box-shadow: 0 0 32px rgba(56,225,211,.3); }
+    .slot { position: absolute; height: 120px; border-radius: 22px; border: 3px dashed #38E1D3; background: rgba(56,225,211,.06); font: 700 76px/108px 'JetBrains Mono', monospace; color: #38E1D3; text-align: center; }
+    .note { position: absolute; left: 72px; width: 936px; display: flex; justify-content: center; align-items: center; gap: 20px; font: 400 40px/48px 'Inter', sans-serif; color: #F4F1EA; white-space: nowrap; }
+    .note i { width: 6px; height: 44px; border-radius: 3px; background: #38E1D3; box-shadow: 0 0 14px rgba(56,225,211,.6); }
+    .win { position: absolute; left: 72px; width: 936px; border-radius: 44px; background: #000000; border: 2px solid #262626; box-shadow: 0 40px 100px rgba(0,0,0,.6); overflow: hidden; }
+    .win .bar { position: absolute; left: 0; top: 0; right: 0; height: 124px; }
+    .win .bar .cb { position: absolute; top: 24px; width: 84px; height: 84px; border-radius: 50%; background: #2A2A2A; }
+    .win .bar .cb svg { position: absolute; left: 21px; top: 21px; width: 42px; height: 42px; }
+    .win .inp { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 104px; border-radius: 52px; background: #2F2F2F; border: 2px solid #3A3A3A; }
+    .win .inp .pl { position: absolute; left: 30px; top: 30px; width: 40px; height: 40px; }
+    .win .inp .ph { position: absolute; left: 100px; top: 0; font: 400 38px/100px 'Inter', sans-serif; color: #9B9B9B; }
+    .win .inp .mic { position: absolute; right: 124px; top: 28px; width: 44px; height: 44px; }
+    .win .inp .vb { position: absolute; right: 12px; top: 10px; width: 80px; height: 80px; border-radius: 50%; background: #3D83F7; }
+    .win .inp .vb i { position: absolute; top: 50%; width: 5px; border-radius: 3px; background: #FFFFFF; }
+    .ub { position: absolute; right: 32px; border-radius: 40px; background: #2F2F2F; font: 400 42px/56px 'Inter', sans-serif; color: #FFFFFF; padding: 22px 34px; white-space: nowrap; }
+    .rep { position: absolute; left: 40px; right: 56px; font: 400 42px/62px 'Inter', sans-serif; color: #FFFFFF; }
+    .rep .rw { opacity: 0; }
+    .acts { position: absolute; left: 40px; display: flex; gap: 30px; }
+    .acts svg { width: 34px; height: 34px; }
+    .cur { display: inline-block; width: 26px; height: 26px; margin-left: 10px; vertical-align: 2px; background: #FFFFFF; border-radius: 50%; }
+    .pw { position: absolute; font: 400 54px/82px 'JetBrains Mono', monospace; color: #F4F1EA; white-space: nowrap; } .pw.key { font-weight: 700; color: #38E1D3; }
+    .ht { position: absolute; width: 172px; height: 172px; border-radius: 28px; background: #12161D; border: 2px solid #252C39; overflow: hidden; } .ht svg { position: absolute; left: 0; top: 0; width: 168px; height: 168px; } .ht path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ht .gl { position: absolute; inset: 0; opacity: 0; background: radial-gradient(90px 90px at 50% 50%, rgba(56,225,211,.22), rgba(56,225,211,0)); } .ht .wg { background: radial-gradient(80px 80px at 50% 50%, rgba(255,214,150,.75), rgba(255,190,110,0)); } .ht .wm { stroke: #FFE2B0; }
+    .tm { position: absolute; left: 72px; width: 360px; height: 96px; border-radius: 22px; background: #161B24; border: 2px solid #38E1D3; box-shadow: 0 0 26px rgba(56,225,211,.18); font: 700 40px/92px 'JetBrains Mono', monospace; color: #F4F1EA; text-align: center; white-space: nowrap; } .pw { transform-origin: 0 0; }
+  </style>
+  <div id="s04-separate-root" data-composition-id="s04-separate" data-width="1080" data-height="1920" data-duration="1.4">
+    <div class="scn" id="s04-separate-scn"><div class="bg"></div><div class="grid"></div>
+      <div class="cam" id="s04-separate-cam">
+      <div class="panel" id="s04-pan" style="left:72px;top:540px;width:936px;height:580px;border-color:#4A5468"></div><div class="ht" id="s04-h0" style="left:72px;top:1148px"><div class="gl" id="s04-gl0"></div><svg viewBox="0 0 171 171" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 70 L46 42 H125 L136 70 Z M42 70 V134 H129 V70 M52 84 H92 V116 H52 Z M102 84 H120 V134 H102 Z" pathLength="1" /></svg></div><div class="ht" id="s04-h1" style="left:263px;top:1148px"><div class="gl" id="s04-gl1"></div><svg viewBox="0 0 171 171" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 34 L40 62 M84 30 L76 58 M120 36 L112 64 M62 72 L54 100 M100 70 L92 98 M136 78 L128 106 M42 108 L36 130 M80 110 L74 132 M116 112 L110 134" pathLength="1" /></svg></div><div class="ht" id="s04-h2" style="left:454px;top:1148px"><div class="gl wg" id="s04-gl2"></div><svg viewBox="0 0 171 171" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 38 H127 V132 H44 Z M85.5 38 V132 M44 85 H127" pathLength="1" class="wm"/></svg></div><div class="ht" id="s04-h3" style="left:645px;top:1148px"><div class="gl" id="s04-gl3"></div><svg viewBox="0 0 171 171" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 112 H126 V132 H46 Z M52 92 H120 V112 H52 Z M44 72 H112 V92 H44 Z M56 52 H124 V72 H56 Z" pathLength="1" /></svg></div><div class="ht" id="s04-h4" style="left:836px;top:1148px"><div class="gl" id="s04-gl4"></div><svg viewBox="0 0 171 171" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 106 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0 M99 106 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0 M48 106 L64 68 H108 L82 106 H48 M64 68 L82 106 M123 106 L104 56 H118 M56 62 H72" pathLength="1" /></svg></div>
+      <div class="tm" id="s04-t0" style="top:534px"></div><div class="tm" id="s04-t1" style="top:766px"></div><div class="tm" id="s04-t2" style="top:998px"></div><div class="tm" id="s04-t3" style="top:1230px"></div>
+      <span class="pw" id="s04-p0" style="left:117px;top:584px">A</span><span class="pw" id="s04-p1" style="left:181.8px;top:584px">small</span><span class="pw key" id="s04-p2" style="left:376.2px;top:584px">bookstore</span><span class="pw" id="s04-p3" style="left:700.2px;top:584px">on</span><span class="pw" id="s04-p4" style="left:797.4px;top:584px">a</span><span class="pw key" id="s04-p5" style="left:117px;top:666px">rainy</span><span class="pw key" id="s04-p6" style="left:311.4px;top:666px">evening<b id="s04-c6">,</b></span><span class="pw key" id="s04-p7" style="left:603px;top:666px">warm</span><span class="pw key" id="s04-p8" style="left:765px;top:666px">light</span><span class="pw" id="s04-p9" style="left:117px;top:748px">glowing</span><span class="pw" id="s04-p10" style="left:376.2px;top:748px">through</span><span class="pw" id="s04-p11" style="left:635.4px;top:748px">its</span><span class="pw key" id="s04-p12" style="left:117px;top:830px">windows,</span><span class="pw key" id="s04-p13" style="left:408.6px;top:830px">books</span><span class="pw" id="s04-p14" style="left:603px;top:830px">stacked</span><span class="pw" id="s04-p15" style="left:117px;top:912px">outside,</span><span class="pw" id="s04-p16" style="left:408.6px;top:912px">and</span><span class="pw" id="s04-p17" style="left:538.2px;top:912px">a</span><span class="pw key" id="s04-p18" style="left:603px;top:912px">bicycle</span><span class="pw" id="s04-p19" style="left:862.2px;top:912px">by</span><span class="pw" id="s04-p20" style="left:117px;top:994px">the</span><span class="pw" id="s04-p21" style="left:246.6px;top:994px">entrance.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+    const IN = (tl, sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 16, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: o.d ?? 0.32, ease: 'power3.out', stagger: o.s ?? 0.06 }, t);
+    const OUTF = (tl, sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d, ease: 'power2.in' }, t);
+    const Q = (s) => document.querySelector(s);
+    const tl = gsap.timeline({ paused: true });
+    
+    gsap.set('#s04-separate-cam', { y: -2 });
+    gsap.set('#s04-gl2', { opacity: 1 }); gsap.set('.tm', { opacity: 0 });
+    OUTF(tl, '.ht', 0.1, 0.3);
+    tl.to('#s04-pan', { opacity: 0, scale: 1.04, duration: 0.45, ease: 'power2.inOut' }, 0.25);
+    tl.to('#s04-p0', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.2);
+    tl.to('#s04-p1', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.23);
+    tl.to('#s04-p2', { x: -232.2, y: -32.37, scale: 0.741, color: '#F4F1EA', duration: 0.75, ease: 'power2.inOut' }, 0.42);
+    tl.to('#s04-p3', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.29);
+    tl.to('#s04-p4', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.32);
+    tl.to('#s04-p5', { x: -21, y: 117.63, scale: 0.741, color: '#F4F1EA', duration: 0.75, ease: 'power2.inOut' }, 0.47);
+    tl.to('#s04-p6', { x: -71.4, y: 117.63, scale: 0.741, color: '#F4F1EA', duration: 0.75, ease: 'power2.inOut' }, 0.47);
+    tl.to('#s04-c6', { opacity: 0, duration: 0.2 }, 0.3);
+    tl.to('#s04-p7', { x: -471, y: 349.63, scale: 0.741, color: '#F4F1EA', duration: 0.75, ease: 'power2.inOut' }, 0.52);
+    tl.to('#s04-p8', { x: -513, y: 349.63, scale: 0.741, color: '#F4F1EA', duration: 0.75, ease: 'power2.inOut' }, 0.52);
+    tl.to('#s04-p9', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.32);
+    tl.to('#s04-p10', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.2);
+    tl.to('#s04-p11', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.23);
+    tl.to('#s04-p12', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.26);
+    tl.to('#s04-p13', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.29);
+    tl.to('#s04-p14', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.32);
+    tl.to('#s04-p15', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.2);
+    tl.to('#s04-p16', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.23);
+    tl.to('#s04-p17', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.26);
+    tl.to('#s04-p18', { x: -435, y: 335.63, scale: 0.741, color: '#F4F1EA', duration: 0.75, ease: 'power2.inOut' }, 0.57);
+    tl.to('#s04-p19', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.32);
+    tl.to('#s04-p20', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.2);
+    tl.to('#s04-p21', { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, 0.23);
+    tl.fromTo('.tm', { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.05 }, 0.9);
+    window.__timelines['s04-separate'] = tl;
+    })();
+  </script>
+</template>
