@@ -1,0 +1,135 @@
+{
+ "chunks": [
+  {
+   "start": 0,
+   "text": "Everyone’s generating images with ChatGPT, Gemini and other AI tools.",
+   "spoken": "everyone's generating images with chat G P T gemini and other A I tools"
+  },
+  {
+   "start": 5.36,
+   "text": "But do you know what actually happens after you type a prompt and hit Generate?",
+   "spoken": "but do you know what actually happens after you type a prompt and hit generate"
+  },
+  {
+   "start": 10.08,
+   "text": "Let’s take an example.",
+   "spoken": "let's take an example"
+  },
+  {
+   "start": 11.57,
+   "text": "We ask AI to generate: “A small bookstore on a rainy evening,",
+   "spoken": "we ask A I to generate a small bookstore on a rainy evening"
+  },
+  {
+   "start": 16.39,
+   "text": "warm light glowing through its windows,",
+   "spoken": "warm light glowing through its windows"
+  },
+  {
+   "start": 18.7,
+   "text": "books stacked outside,",
+   "spoken": "books stacked outside"
+  },
+  {
+   "start": 20.27,
+   "text": "and a bicycle by the entrance.”",
+   "spoken": "and a bicycle by the entrance"
+  },
+  {
+   "start": 22.36,
+   "text": "So, what happens first?",
+   "spoken": "so what happens first"
+  },
+  {
+   "start": 23.75,
+   "text": "The AI converts your words into numbers that capture their meaning and relationships.",
+   "spoken": "the A I converts your words into numbers that capture their meaning and relationships"
+  },
+  {
+   "start": 29.21,
+   "text": "During training, it learns how words connect to visual patterns,",
+   "spoken": "during training it learns how words connect to visual patterns"
+  },
+  {
+   "start": 33.15,
+   "text": "like what a bookstore looks like",
+   "spoken": "like what a bookstore looks like"
+  },
+  {
+   "start": 34.93,
+   "text": "or how light reflects on a wet street.",
+   "spoken": "or how light reflects on a wet street"
+  },
+  {
+   "start": 37.44,
+   "text": "Now, in a diffusion-based image generator,",
+   "spoken": "now in a diffusion based image generator"
+  },
+  {
+   "start": 40.37,
+   "text": "the process starts with random noise.",
+   "spoken": "the process starts with random noise"
+  },
+  {
+   "start": 43.09,
+   "text": "Using your prompt as guidance,",
+   "spoken": "using your prompt as guidance"
+  },
+  {
+   "start": 44.82,
+   "text": "the model repeatedly predicts and removes noise from the image.",
+   "spoken": "the model repeatedly predicts and removes noise from the image"
+  },
+  {
+   "start": 48.72,
+   "text": "Gradually,",
+   "spoken": "gradually"
+  },
+  {
+   "start": 49.55,
+   "text": "random patterns become shapes.",
+   "spoken": "random patterns become shapes"
+  },
+  {
+   "start": 51.72,
+   "text": "Objects emerge,",
+   "spoken": "objects emerge"
+  },
+  {
+   "start": 52.94,
+   "text": "colours appear,",
+   "spoken": "colors appear"
+  },
+  {
+   "start": 54.01,
+   "text": "and details become clearer.",
+   "spoken": "and details become clearer"
+  },
+  {
+   "start": 56.05,
+   "text": "Until that noise transforms into an image matching your description.",
+   "spoken": "until that noise transforms into an image matching your description"
+  },
+  {
+   "start": 60.45,
+   "text": "The AI isn’t searching for an existing photograph.",
+   "spoken": "the A I isn't searching for an existing photograph"
+  },
+  {
+   "start": 64.55,
+   "text": "It’s generating something new",
+   "spoken": "it's generating something new"
+  },
+  {
+   "start": 66.42,
+   "text": "using patterns learned during training.",
+   "spoken": "using patterns learned during training"
+  }
+ ],
+ "join": {
+  "ChatGPT": 4,
+  "ChatGPT,": 4,
+  "AI": 2,
+  "diffusion-based": 2
+ }
+}

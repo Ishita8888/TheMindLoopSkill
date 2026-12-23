@@ -1,0 +1,7 @@
+// After build/image/render_all.sh: blurred copies for the denoise canvas, low-resolution copies for shot 06, stills for shot 11.
+const { execFileSync: x } = require('child_process'), path = require('path'), fs = require('fs'); const A = path.join(__dirname, '../assets/img/'), ff = (...a) => x('ffmpeg', ['-v', 'error', '-y', ...a], { maxBuffer: 1 << 28 });
+[0, 4, 9, 20, 42, 75].forEach((s, k) => ff('-i', A + 'bookstore.png', '-vf', 'scale=936:860:flags=lanczos,crop=936:836' + (s ? `,gblur=sigma=${s}:steps=3` : ''), A + `bk${k}.png`));
+if (fs.existsSync(A + 'f_drops.png')) ['f_shelf', 'f_books', 'f_drops', 'f_wet', 'f_glow', 'f_refl'].forEach((n) => [[8, 'a'], [22, 'b']].forEach(([w, s]) => ff('-i', A + n + '.png', '-vf', `scale=${w}:${w}:flags=area,scale=264:264:flags=neighbor`, A + `${n}_${s}.png`)));
+require('../assets/denoise.js'); const D = globalThis.Denoise; const src = [0, 1, 2, 3, 4, 5].map((k) => x('ffmpeg', ['-v', 'error', '-i', A + `bk${k}.png`, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], { maxBuffer: 1 << 28 }));
+const still = (t, out) => { const px = new Uint8ClampedArray(936 * 836 * 4); D.frame(px, 936, 836, src, t, 1); x('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '936x836', '-i', '-', '-frames:v', '1', out], { input: Buffer.from(px.buffer), maxBuffer: 1 << 28 }); };
+still(42, A + 'st_noise.png'); still(51.4, A + 'st_half.png'); if (process.argv[2]) process.argv.slice(2).forEach((t) => still(+t, path.join(__dirname, 'image/out', `dn_${t}.png`)));
