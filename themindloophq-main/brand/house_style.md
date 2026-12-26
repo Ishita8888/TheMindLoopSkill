@@ -66,7 +66,7 @@ It shows: a 6 × 40 cyan bar · **series name** in Inter 700 36 cyan · an 8 px 
   - The handles pop with `back.out(2.5)` 0.06 s later.
   - The word drops to grey 0.04 s before the next word starts, and is never highlighted for less than 0.2 s.
   - The last word of a phrase keeps its box until the phrase leaves.
-- **Timing:** word-level, from forced alignment of the voiceover (`house_kit/build/force_align.ps1` → `forced_to_words.cjs` → `build/words.json`). Never estimate the timings, and never change the narration wording.
+- **Timing:** word-level, from forced alignment of the voiceover (`house_kit/build/force_align.ps1` → `forced_to_words.cjs` → `build/words.json`). Never estimate the timings, and never change the narration wording. **The recording wins over the script:** if the aligner rejects a line, or dictation hears other words, caption what is actually said and tell the user.
 - **Never:** an underline bar, a coloured word with no box, or captions at the top.
 
 ## 6. Type
@@ -92,7 +92,7 @@ Ink `#0A0C10` background, with a soft radial lift (`rgba(30,36,48,.55)` at the c
 
 ## 8. Components (from `house.cjs`)
 
-- **Opening title** (`house_kit/compositions/title-lockup.html`, top 722): series/episode meta line plus a three-line title. It is visible on frame 0 (a slow 1.04→1 settle, no fade-from-black) and leaves at 2.9 s, when the series tag takes over.
+- **Opening title** (`house_kit/compositions/title-lockup.html`, top 722): series/episode meta line plus a three-line title. It is visible on frame 0 (a slow 1.04→1 settle, no fade-from-black) and leaves at 2.9 s, when the series tag takes over. Never put a dark scrim or shadow layer behind the title: frame the opening picture so the title has clear, naturally quiet space, and keep it off the main object.
 - **Chips** (`.tk`, `.tk.sel`): JetBrains Mono 76 in rounded Graphite chips. The active chip has a cyan border and glow. A **slot** (`.slot`) for something still to come is a dashed cyan box.
 - **Panels** (`.panel`): Graphite rounded rectangles (`#12161D`, 2 px `#252C39`, radius 28). A panel's label is Inter 700 34 with a small cyan status dot; secondary text is Inter 400 in Fog.
 - **Lock brackets** (`lockAround()`): four Ember L-corners (40 px, 6 px stroke, soft glow) around the thing selected.
@@ -111,7 +111,7 @@ Ink `#0A0C10` background, with a soft radial lift (`rgba(30,36,48,.55)` at the c
 
 ## 9. Shot grammar
 
-- One composition per storyboard shot. Shots run back to back (no gaps), each with a 0.2 s fade in. A worked example is **one continuous stage** across shots: objects persist and move, they do not re-enter.
+- One composition per storyboard shot. Shots run back to back (no gaps), each with a 0.2 s fade in. When the outgoing picture is bright or continues into the next shot, open on that same picture with no fade (`fade: false`), so there is no dip to black, and hold shared objects at the same place on both sides of the cut. A worked example is **one continuous stage** across shots: objects persist and move, they do not re-enter.
 - Graphics are larger than life and fill the stage column. Captions are the only running text layer, with no extra headlines repeating the voiceover. A short label (one line, Inter 40, cyan bar) is allowed only when the storyboard asks for it.
 - Entrances: blur-in (`IN` helper: opacity, y 16, blur 10 → 0, 0.32 s `power3.out`, stagger 0.06). Settle, then hold.
 - **Closing shot of the main part:** no channel logo or channel name (the platform end clip carries the brand). End on a visual summary of the episode's main idea, for example its process drawn as one diagram with a single motion running through it. Anything a closing shot shows must already be on screen well before the cut; nothing may appear in its last 0.3 s.

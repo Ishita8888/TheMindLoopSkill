@@ -1,0 +1,13 @@
+build/audio/sfx/
+build/asr/
+build/image/out/*
+!build/image/out/sign.gray
+build/video/
+build/snaps/
+build/audio/*.wav
+.hyperframes/
+
+# logs and check reports
+build/*.log
+build/check.json
+build/check.err

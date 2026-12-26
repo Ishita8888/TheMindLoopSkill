@@ -1,2 +1,0 @@
-file 'main.mp4'
-file 'end_youtube.mp4'

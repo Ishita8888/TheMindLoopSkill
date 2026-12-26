@@ -1,0 +1,14 @@
+// EP1 voiceover chunks -> build/chunks.json + build/asr/c_NN.wav (then force_align.ps1, forced_to_words.cjs)
+const fs=require('fs'),path=require('path'),{execFileSync:x}=require('child_process');
+const C=[[0,"You’ve paid for your ticket.",1.8],[2.05,"You’ve reached the airport.",3.4],[3.56,"You’re ready to board.",4.9],[5.27,"But the airline tells you there’s no seat for you.",7.95],[8.26,"How is that even possible?",9.95],
+[10.28,"Well,",10.8],[10.91,"airlines sometimes sell more tickets than the number of seats on their aircraft.",15.3],[15.5,"And it’s not a mistake.",16.95],[17.14,"It’s called overbooking.",18.95],[19.29,"Here’s why they do it.",20.5],
+[21.01,"Not everyone who books a flight actually shows up.",24.1],[24.37,"Some cancel, miss their connections or simply don’t arrive.",28.3],[28.68,"For airlines, every empty seat means lost revenue.",32.4],[32.78,"Once a plane takes off, that seat is gone for good.",36.2],
+[36.63,"So airlines study years of booking data to estimate how many passengers are likely to miss their flights.",42.8],[43.16,"They look at patterns across routes, booking periods and passenger behaviour.",47.65],[47.98,"But here’s where it gets interesting.",49.8],
+[49.99,"Selling too few tickets risks leaving empty seats.",53.45],[53.64,"Selling too many risks having more passengers than the aircraft can carry.",57.95],[58.16,"So airlines try to find a balance:",60.6],[60.69,"sell just enough extra tickets to keep the aircraft full,",64.2],[64.28,"without creating too many passengers who can’t board.",67.4],
+[67.67,"And sometimes, that calculation goes wrong.",70.7],[71.11,"Imagine an aircraft with 200 seats,",73.8],[73.85,"but 205 passengers arrive to board.",76.8],[77.08,"Five people now have confirmed tickets, but no seats.",81.0],
+[81.35,"The airline first asks if anyone is willing to take a later flight.",85.1],[85.4,"In return, volunteers may be offered compensation, travel vouchers or other benefits.",90.9],[91.28,"But if not enough people agree, some passengers may be denied boarding.",95.7],
+[95.98,"So the next time you book a flight, remember:",98.8],[99.0,"the airline isn’t just predicting where you’re going.",101.85],[101.98,"It’s also predicting whether you’ll show up.",104.67]];
+const sp=(t)=>t.toLowerCase().replace(/’/g,"'").replace(/200/,'two hundred').replace(/205/,'two hundred five').replace(/behaviour/,'behavior').replace(/[“”.,:?]/g,'');
+fs.writeFileSync(path.join(__dirname,'chunks.json'),JSON.stringify({chunks:C.map(([start,text])=>({start,text,spoken:sp(text)})),join:{"200":2,"205":3}},null,1));
+const d=path.join(__dirname,'asr');fs.mkdirSync(d,{recursive:true});
+C.forEach(([a,,b],i)=>{const s=Math.max(0,a-.05);x('ffmpeg',['-v','error','-y','-i',path.join(__dirname,'../assets/audio/voiceover/vo_main.mp3'),'-ss',String(s),'-to',String(b),'-ar','16000','-ac','1',path.join(d,'c_'+String(i).padStart(2,'0')+'.wav')]);});
