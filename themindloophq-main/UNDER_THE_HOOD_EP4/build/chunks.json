@@ -1,0 +1,173 @@
+{
+ "chunks": [
+  {
+   "start": 0,
+   "text": "Here’s something strange:",
+   "spoken": "here's something strange"
+  },
+  {
+   "start": 1.85,
+   "text": "a QR code can be damaged,",
+   "spoken": "a Q R code can be damaged"
+  },
+  {
+   "start": 3.87,
+   "text": "partially covered,",
+   "spoken": "partially covered"
+  },
+  {
+   "start": 5,
+   "text": "and still reveal the exact same information.",
+   "spoken": "and still reveal the exact same information"
+  },
+  {
+   "start": 8.2,
+   "text": "How is that even possible?",
+   "spoken": "how is that even possible"
+  },
+  {
+   "start": 10.25,
+   "text": "The answer is that a QR code carries extra information that helps it recover from damage.",
+   "spoken": "the answer is that a Q R code carries extra information that helps it recover from damage"
+  },
+  {
+   "start": 15.93,
+   "text": "But how?",
+   "spoken": "but how"
+  },
+  {
+   "start": 17.23,
+   "text": "When a QR code is created,",
+   "spoken": "when a Q R code is created"
+  },
+  {
+   "start": 19.03,
+   "text": "its message is converted into small groups of eight bits, called codewords.",
+   "spoken": "its message is converted into small groups of eight bits called code words"
+  },
+  {
+   "start": 24.06,
+   "text": "But there’s more to it.",
+   "spoken": "but there's more to it"
+  },
+  {
+   "start": 25.54,
+   "text": "It uses a mathematical technique called Reed-Solomon error correction",
+   "spoken": "it uses a mathematical technique called reed solomon error correction"
+  },
+  {
+   "start": 29.91,
+   "text": "to calculate additional codewords from the original data.",
+   "spoken": "to calculate additional code words from the original data"
+  },
+  {
+   "start": 33.61,
+   "text": "These extra codewords aren’t copies of the message.",
+   "spoken": "these extra code words aren't copies of the message"
+  },
+  {
+   "start": 36.91,
+   "text": "They create mathematical relationships that help a computer detect errors",
+   "spoken": "they create mathematical relationships that help a computer detect errors"
+  },
+  {
+   "start": 41.38,
+   "text": "and work out what the missing information should have been.",
+   "spoken": "and work out what the missing information should have been"
+  },
+  {
+   "start": 44.63,
+   "text": "So when your phone scans a damaged QR code,",
+   "spoken": "so when your phone scans a damaged Q R code"
+  },
+  {
+   "start": 47.84,
+   "text": "it uses these relationships to identify corrupted data",
+   "spoken": "it uses these relationships to identify corrupted data"
+  },
+  {
+   "start": 51.26,
+   "text": "and reconstruct the original message.",
+   "spoken": "and reconstruct the original message"
+  },
+  {
+   "start": 54.03,
+   "text": "But there’s another clever detail.",
+   "spoken": "but there's another clever detail"
+  },
+  {
+   "start": 56.53,
+   "text": "QR codes distribute their codewords across multiple blocks",
+   "spoken": "Q R codes distribute their code words across multiple blocks"
+  },
+  {
+   "start": 60.39,
+   "text": "using a technique called interleaving.",
+   "spoken": "using a technique called interleaving"
+  },
+  {
+   "start": 63.05,
+   "text": "This means damage concentrated in one area",
+   "spoken": "this means damage concentrated in one area"
+  },
+  {
+   "start": 65.9,
+   "text": "can affect several blocks instead of wiping out one entire block,",
+   "spoken": "can affect several blocks instead of wiping out one entire block"
+  },
+  {
+   "start": 69.82,
+   "text": "making recovery easier.",
+   "spoken": "making recovery easier"
+  },
+  {
+   "start": 72,
+   "text": "Depending on the protection level,",
+   "spoken": "depending on the protection level"
+  },
+  {
+   "start": 73.8,
+   "text": "a QR code can recover roughly 7% to 30% of damaged codewords.",
+   "spoken": "a Q R code can recover roughly seven percent to thirty percent of damaged code words"
+  },
+  {
+   "start": 79.3,
+   "text": "Of course, there’s a trade-off.",
+   "spoken": "of course there's a trade off"
+  },
+  {
+   "start": 81.29,
+   "text": "More protection means less room for the original message.",
+   "spoken": "more protection means less room for the original message"
+  },
+  {
+   "start": 84.89,
+   "text": "And if the damage is too extensive, or the patterns needed to locate the code are destroyed,",
+   "spoken": "and if the damage is too extensive or the patterns needed to locate the code are destroyed"
+  },
+  {
+   "start": 90,
+   "text": "scanning can fail.",
+   "spoken": "scanning can fail"
+  },
+  {
+   "start": 91.87,
+   "text": "So, what looks like a simple pattern of black and white squares",
+   "spoken": "so what looks like a simple pattern of black and white squares"
+  },
+  {
+   "start": 95.67,
+   "text": "is actually a message built with its own recovery system.",
+   "spoken": "is actually a message built with its own recovery system"
+  }
+ ],
+ "join": {
+  "QR": 2,
+  "codewords": 2,
+  "codewords.": 2,
+  "Reed-Solomon": 2,
+  "trade-off.": 2,
+  "7%": 2,
+  "30%": 2
+ }
+}

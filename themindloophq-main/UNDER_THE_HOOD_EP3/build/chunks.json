@@ -1,0 +1,137 @@
+{
+ "chunks": [
+  {
+   "start": 0,
+   "text": "At an airport,",
+   "spoken": "at an airport"
+  },
+  {
+   "start": 1.17,
+   "text": "thousands of suitcases move towards dozens of different flights.",
+   "spoken": "thousands of suitcases move towards dozens of different flights"
+  },
+  {
+   "start": 5.31,
+   "text": "But no one is manually directing each bag to its aircraft.",
+   "spoken": "but no one is manually directing each bag to its aircraft"
+  },
+  {
+   "start": 9.4,
+   "text": "So what actually decides where every suitcase goes?",
+   "spoken": "so what actually decides where every suitcase goes"
+  },
+  {
+   "start": 13.63,
+   "text": "It all starts at the check-in counter,",
+   "spoken": "it all starts at the check in counter"
+  },
+  {
+   "start": 15.49,
+   "text": "where a baggage tag is attached to your suitcase.",
+   "spoken": "where a baggage tag is attached to your suitcase"
+  },
+  {
+   "start": 18.54,
+   "text": "That tiny barcode contains a unique identification number,",
+   "spoken": "that tiny barcode contains a unique identification number"
+  },
+  {
+   "start": 22.45,
+   "text": "which is linked to your flight details in the airline’s system.",
+   "spoken": "which is linked to your flight details in the airline's system"
+  },
+  {
+   "start": 25.56,
+   "text": "Three digits name the airline.",
+   "spoken": "three digits name the airline"
+  },
+  {
+   "start": 27.86,
+   "text": "The last six, your bag.",
+   "spoken": "the last six your bag"
+  },
+  {
+   "start": 30.33,
+   "text": "As your bag enters the airport’s hidden baggage network,",
+   "spoken": "as your bag enters the airport's hidden baggage network"
+  },
+  {
+   "start": 33.64,
+   "text": "scanners read this code and identify its destination.",
+   "spoken": "scanners read this code and identify its destination"
+  },
+  {
+   "start": 37.54,
+   "text": "But how does it actually get there?",
+   "spoken": "but how does it actually get there"
+  },
+  {
+   "start": 40.29,
+   "text": "Your suitcase travels through a massive network of conveyor belts and automated sorting machines.",
+   "spoken": "your suitcase travels through a massive network of conveyor belts and automated sorting machines"
+  },
+  {
+   "start": 46.18,
+   "text": "Some use moving trays that tilt,",
+   "spoken": "some use moving trays that tilt"
+  },
+  {
+   "start": 48.48,
+   "text": "while others use mechanical pushers to divert bags onto different routes.",
+   "spoken": "while others use mechanical pushers to divert bags onto different routes"
+  },
+  {
+   "start": 52.9,
+   "text": "Sensors tell them exactly when to move.",
+   "spoken": "sensors tell them exactly when to move"
+  },
+  {
+   "start": 56.2,
+   "text": "If you’re catching a connecting flight,",
+   "spoken": "if you're catching a connecting flight"
+  },
+  {
+   "start": 58.11,
+   "text": "your suitcase is transferred to another baggage system and directed towards your next aircraft.",
+   "spoken": "your suitcase is transferred to another baggage system and directed towards your next aircraft"
+  },
+  {
+   "start": 63.69,
+   "text": "And if you’ve checked in particularly early,",
+   "spoken": "and if you've checked in particularly early"
+  },
+  {
+   "start": 66.22,
+   "text": "your bag might even wait in an automated storage facility until it’s time for departure.",
+   "spoken": "your bag might even wait in an automated storage facility until it's time for departure"
+  },
+  {
+   "start": 71.55,
+   "text": "But there’s one final check.",
+   "spoken": "but there's one final check"
+  },
+  {
+   "start": 73.81,
+   "text": "Airlines also match checked bags with passengers boarding the aircraft.",
+   "spoken": "airlines also match checked bags with passengers boarding the aircraft"
+  },
+  {
+   "start": 78.48,
+   "text": "So, if you don’t board,",
+   "spoken": "so if you don't board"
+  },
+  {
+   "start": 80.09,
+   "text": "your suitcase can be identified and removed.",
+   "spoken": "your suitcase can be identified and removed"
+  },
+  {
+   "start": 83.33,
+   "text": "All this happens behind the scenes, while you’re simply making your way to the boarding gate.",
+   "spoken": "all this happens behind the scenes while you're simply making your way to the boarding gate"
+  }
+ ],
+ "join": {
+  "check-in": 2
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "chunks": [
+  {
+   "start": 0,
+   "text": "You’ve paid for your ticket.",
+   "spoken": "you've paid for your ticket"
+  },
+  {
+   "start": 2.05,
+   "text": "You’ve reached the airport.",
+   "spoken": "you've reached the airport"
+  },
+  {
+   "start": 3.56,
+   "text": "You’re ready to board.",
+   "spoken": "you're ready to board"
+  },
+  {
+   "start": 5.27,
+   "text": "But the airline tells you there’s no seat for you.",
+   "spoken": "but the airline tells you there's no seat for you"
+  },
+  {
+   "start": 8.26,
+   "text": "How is that even possible?",
+   "spoken": "how is that even possible"
+  },
+  {
+   "start": 10.28,
+   "text": "Well,",
+   "spoken": "well"
+  },
+  {
+   "start": 10.91,
+   "text": "airlines sometimes sell more tickets than the number of seats on their aircraft.",
+   "spoken": "airlines sometimes sell more tickets than the number of seats on their aircraft"
+  },
+  {
+   "start": 15.5,
+   "text": "And it’s not a mistake.",
+   "spoken": "and it's not a mistake"
+  },
+  {
+   "start": 17.14,
+   "text": "It’s called overbooking.",
+   "spoken": "it's called overbooking"
+  },
+  {
+   "start": 19.29,
+   "text": "Here’s why they do it.",
+   "spoken": "here's why they do it"
+  },
+  {
+   "start": 21.01,
+   "text": "Not everyone who books a flight actually shows up.",
+   "spoken": "not everyone who books a flight actually shows up"
+  },
+  {
+   "start": 24.37,
+   "text": "Some cancel, miss their connections or simply don’t arrive.",
+   "spoken": "some cancel miss their connections or simply don't arrive"
+  },
+  {
+   "start": 28.68,
+   "text": "For airlines, every empty seat means lost revenue.",
+   "spoken": "for airlines every empty seat means lost revenue"
+  },
+  {
+   "start": 32.78,
+   "text": "Once a plane takes off, that seat is gone for good.",
+   "spoken": "once a plane takes off that seat is gone for good"
+  },
+  {
+   "start": 36.63,
+   "text": "So airlines study years of booking data to estimate how many passengers are likely to miss their flights.",
+   "spoken": "so airlines study years of booking data to estimate how many passengers are likely to miss their flights"
+  },
+  {
+   "start": 43.16,
+   "text": "They look at patterns across routes, booking periods and passenger behaviour.",
+   "spoken": "they look at patterns across routes booking periods and passenger behavior"
+  },
+  {
+   "start": 47.98,
+   "text": "But here’s where it gets interesting.",
+   "spoken": "but here's where it gets interesting"
+  },
+  {
+   "start": 49.99,
+   "text": "Selling too few tickets risks leaving empty seats.",
+   "spoken": "selling too few tickets risks leaving empty seats"
+  },
+  {
+   "start": 53.64,
+   "text": "Selling too many risks having more passengers than the aircraft can carry.",
+   "spoken": "selling too many risks having more passengers than the aircraft can carry"
+  },
+  {
+   "start": 58.16,
+   "text": "So airlines try to find a balance:",
+   "spoken": "so airlines try to find a balance"
+  },
+  {
+   "start": 60.69,
+   "text": "sell just enough extra tickets to keep the aircraft full,",
+   "spoken": "sell just enough extra tickets to keep the aircraft full"
+  },
+  {
+   "start": 64.28,
+   "text": "without creating too many passengers who can’t board.",
+   "spoken": "without creating too many passengers who can't board"
+  },
+  {
+   "start": 67.67,
+   "text": "And sometimes, that calculation goes wrong.",
+   "spoken": "and sometimes that calculation goes wrong"
+  },
+  {
+   "start": 71.11,
+   "text": "Imagine an aircraft with 200 seats,",
+   "spoken": "imagine an aircraft with two hundred seats"
+  },
+  {
+   "start": 73.85,
+   "text": "but 205 passengers arrive to board.",
+   "spoken": "but two hundred five passengers arrive to board"
+  },
+  {
+   "start": 77.08,
+   "text": "Five people now have confirmed tickets, but no seats.",
+   "spoken": "five people now have confirmed tickets but no seats"
+  },
+  {
+   "start": 81.35,
+   "text": "The airline first asks if anyone is willing to take a later flight.",
+   "spoken": "the airline first asks if anyone is willing to take a later flight"
+  },
+  {
+   "start": 85.4,
+   "text": "In return, volunteers may be offered compensation, travel vouchers or other benefits.",
+   "spoken": "in return volunteers may be offered compensation travel vouchers or other benefits"
+  },
+  {
+   "start": 91.28,
+   "text": "But if not enough people agree, some passengers may be denied boarding.",
+   "spoken": "but if not enough people agree some passengers may be denied boarding"
+  },
+  {
+   "start": 95.98,
+   "text": "So the next time you book a flight, remember:",
+   "spoken": "so the next time you book a flight remember"
+  },
+  {
+   "start": 99,
+   "text": "the airline isn’t just predicting where you’re going.",
+   "spoken": "the airline isn't just predicting where you're going"
+  },
+  {
+   "start": 101.98,
+   "text": "It’s also predicting whether you’ll show up.",
+   "spoken": "it's also predicting whether you'll show up"
+  }
+ ],
+ "join": {
+  "200": 2,
+  "205": 3
+ }
+}

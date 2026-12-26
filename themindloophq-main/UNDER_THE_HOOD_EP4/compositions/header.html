@@ -1,0 +1,23 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter'; font-weight: 400; src: url('assets/fonts/Inter-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 700; src: url('assets/fonts/Inter-700.woff2') format('woff2'); }
+    /* Series tag: on screen from the moment the opening title leaves until the platform end scene. Same type as the title lockup's meta line. */
+    #root { position: absolute; inset: 0; pointer-events: none; --cyan: #38E1D3; --fog: #8E97A8; }
+    #hd-wrap { position: absolute; left: 72px; width: 936px; top: 344px; height: 48px; display: flex; justify-content: center; align-items: center; gap: 20px; white-space: nowrap; }
+    #hd-bar { width: 6px; height: 40px; border-radius: 3px; background: var(--cyan); box-shadow: 0 0 16px rgba(56,225,211,.55); }
+    #hd-series { font: 700 36px/48px 'Inter', sans-serif; color: var(--cyan); }
+    #hd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fog); }
+    #hd-ep { font: 400 36px/48px 'Inter', sans-serif; color: var(--fog); }
+  </style>
+  <div id="root" data-composition-id="hd-header" data-width="1080" data-height="1920"
+       data-composition-variables='[{"id":"series","type":"string","label":"Series","default":"Series name"},{"id":"episode","type":"string","label":"Episode","default":"Episode NN"}]'>
+    <div id="hd-wrap"><i id="hd-bar"></i><span id="hd-series" data-var-text="series">Series name</span><i id="hd-dot"></i><span id="hd-ep" data-var-text="episode">Episode NN</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#hd-wrap', { opacity: 0, y: 14, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power3.out' }, 3.0)
+      .fromTo('#hd-bar', { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: 'power3.out' }, 3.1);
+    window.__timelines['hd-header'] = tl;
+  </script>
+</template>
